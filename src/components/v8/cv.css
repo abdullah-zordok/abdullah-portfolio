@@ -1,0 +1,94 @@
+.cv-title, .cv-identity, .cv-meta, .cv-actions, .cv-skills, .cv-entry button, .cv-filters button, .cv-entry h2, .cv-home {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cv-title, .cv-identity, .cv-meta, .cv-filters button { justify-content: space-between }
+.cv-title { margin-block: 38px 32px }
+.cv-title h1 { font-size: clamp(33px, 4vw, 48px); position: relative; isolation: isolate; letter-spacing: -.04em }
+.cv-page[lang=ar] .cv-title h1 { letter-spacing: 0; font-weight: 900; line-height: 1.45 }
+.cv-title .v8-btn { font-size: 15px; padding-inline: 18px; min-height: 46px; gap: 8px }
+.cv-actions bdi { font-size: .85em; font-weight: 600 }
+.cv-identity {
+  --sk-fill: white;
+  --sk-shadow: 5px;
+  position: relative;
+  isolation: isolate;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 5px var(--ink);
+  padding: 28px 36px;
+}
+.cv-status { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border: 1.5px solid; border-radius: 20px }
+.cv-identity h2 { font-size: clamp(30px, 4vw, 42px); margin-block: 10px 5px; font-weight: 800; line-height: 1.3 }
+.cv-identity strong { font-size: 19px }
+.cv-identity p, .cv-entry p, .cv-meta span, .cv-notice { color: var(--muted); line-height: 1.75 }
+.cv-identity p { margin-top: 6px }
+.cv-art { width: 158px; flex: none; margin-inline-end: 22px }
+.cv-page .cv-notice { margin-block: 18px 28px; font-size: 14px }
+.cv-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 54px; align-items: start; margin-bottom: 42px }
+.cv-filters { position: sticky; top: 102px; display: grid; gap: 6px }
+.cv-page button { cursor: pointer }
+.cv-filters button { border-radius: 8px; padding: 12px 16px; font-weight: 700; border: 1.5px solid transparent }
+.cv-filters button:hover, .cv-filters button[aria-pressed=true] { background: var(--blue-tint) }
+.cv-filters button[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 2px var(--ink) }
+.cv-filters svg, .cv-page .cv-home, .cv-entry button { color: var(--blue-text) }
+.cv-entry { padding: 6px 0 26px; margin-bottom: 22px; border-bottom: 1px solid var(--line) }
+.cv-entry h2 { font-size: 25px; font-weight: 800; margin-bottom: 18px; letter-spacing: normal }
+.cv-entry h3 { font-size: 18px; font-weight: 700; margin: 0 }
+.cv-timeline { padding-inline-start: 19px; border-inline-start: 2px solid var(--line); margin-inline-start: 11px }
+.cv-meta span, .cv-entry button, .cv-skills span { font-size: 14px }
+.cv-entry button { font-weight: 700; min-height: 40px; gap: 6px }
+.cv-entry button[aria-expanded=true] svg { transform: rotate(180deg) }
+.cv-entry .cv-extra { font-size: 15px }
+.cv-skills { padding-inline-start: 36px; margin-block-start: 12px }
+.cv-skills span { padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted) }
+.cv-home { width: fit-content; gap: 8px; min-height: 44px; font-weight: 700 }
+@media (max-width:819px) {
+  .cv-title { margin-block: 28px 24px; flex-wrap: wrap; gap: 20px }
+  .cv-title .v8-btn { min-width: auto; font-size: 14px; padding-inline: 12px }
+  .cv-actions { gap: 10px }
+  .cv-identity { padding: 20px; align-items: start }
+  .cv-identity h2 { font-size: 26px }
+  .cv-identity strong { font-size: 16px }
+  .cv-identity p { font-size: 14px }
+  .cv-art { width: 84px; margin: 0 }
+  .cv-layout { display: block; margin-bottom: 20px }
+  .cv-page .cv-notice { margin-block: 16px; font-size: 13px }
+  .cv-filters { position: static; display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 18px }
+  .cv-filters button { font-size: 14px; padding: 8px 9px; min-height: 42px }
+  .cv-filters svg { display: none }
+  .cv-meta { flex-wrap: wrap; gap: 4px 12px }
+  .cv-entry h2 { font-size: 22px }
+  .cv-skills { padding-inline-start: 12px; flex-wrap: wrap }
+  .cv-skills h3 { font-size: 16px }
+}
+@media (max-width:460px) {
+  .cv-art { position: absolute; inset-inline-end: 12px; top: 16px; width: 66px }
+  .cv-page .cv-identity h2 { margin-inline-end: 54px; font-size: 23px }
+  .cv-filters button { flex: 1; font-size: 13px; padding-inline: 3px; justify-content: center }
+  .cv-actions { width: 100% }
+  .cv-actions .v8-btn--primary { flex: 1 }
+}
+@media screen {
+  .cv-page [data-collapsed=true] { display: none }
+}
+@media print {
+  body:has(.cv-page) { background: white }
+  .cv-page .cv-identity[data-sketch=on] { border-block: 2px solid var(--ink) !important }
+  @page { size: A4; margin: 16mm }
+  .cv-page { min-height: 0; print-color-adjust: exact }
+  .cv-page .v8-header, .cv-page .v8-footer, .cv-filters, .cv-actions, .cv-home, .cv-entry button, .cv-identity .sk { display: none }
+  .cv-page .v8-wrap { width: 100% }
+  .cv-title { margin: 0 0 24px }
+  .cv-title h1 { font-size: 34px }
+  .cv-identity { border-block: 2px solid var(--ink) !important; border-radius: 0; padding: 20px 0; box-shadow: none }
+  .cv-identity h2 { font-size: 28px }
+  .cv-art { width: 110px }
+  .cv-layout { display: block; margin: 0 }
+  .cv-page .cv-extra { display: block }
+  .cv-entry { padding-bottom: 26px; margin-bottom: 24px; break-inside: avoid }
+  .cv-entry h2 { font-size: 22px; margin-bottom: 14px }
+  .cv-extra { margin-top: 4px }
+}
+

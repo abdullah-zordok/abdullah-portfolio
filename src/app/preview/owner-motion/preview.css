@@ -1,0 +1,10 @@
+.owner-motion-preview {
+  margin-inline: auto;
+  width: min(100% - 32px, 540px);
+  padding-block: clamp(24px, 7vh, 72px);
+}
+.owner-motion-preview h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 36px);
+  letter-spacing: -0.04em;
+}

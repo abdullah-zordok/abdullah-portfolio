@@ -1,0 +1,27 @@
+.board-motion{width:100%;max-width:540px}.board-viewport{position:relative;aspect-ratio:1;overflow:hidden;contain:layout paint}.board-world{position:absolute;top:0;left:0;width:540px;height:540px;transform-origin:0 0;direction:ltr}.board-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);padding:0 24px}.board-controls button{display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;min-width:76px;border:1px solid var(--soft-line);border-radius:6px;background:white;color:var(--ink);cursor:pointer}.board-motion .slab[hidden]{display:none}.board-motion .empty-video{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;border:18px solid white;background:var(--blue-wash);color:var(--action)}.board-motion .empty-video strong{font-size:30px;color:var(--ink)}.board-motion .empty-video span{font-size:12px;color:var(--muted)}
+.board-motion .slab { position:absolute; inset:0; pointer-events:none; }
+.board-motion .solid { position:absolute; inset:0; width:540px; height:540px; overflow:visible; }
+.board-motion .face,.board-motion .edge { position:absolute; top:0; left:0; transform-origin:0 0; overflow:hidden; border-radius:8px; }
+.board-motion .face { border:3px solid black; background:white; }
+.board-motion .edge { color:white; background:black; font:bold italic 23px/1.1 "Segoe UI",sans-serif; display:flex; align-items:center; padding-left:20px; white-space:nowrap; }
+.board-motion .code-face { background:#374151; padding:32px; }
+.board-motion .code-face pre { font:24px/1.2 Consolas,monospace; color:#fff; margin:0; white-space:pre; }
+.board-motion .code-face span { opacity:0; }
+.board-motion .media-face { background:#101820; }
+.board-motion .media-face svg,.board-motion .graphics-face svg { display:block; width:100%; height:100%; }
+.board-motion .graphics-face { background:white; }
+.board-motion .caption-face { display:flex; align-items:center; justify-content:center; gap:4px; font:bold 24px/1.2 "Segoe UI",sans-serif; white-space:nowrap; }
+.board-motion .caption-face span { border-radius:4px; padding:4px 2px; display:inline-block; }
+.board-motion .caption-face .active { background:var(--action); color:white; }
+.board-motion .tile-face,.board-motion .cta-face { display:grid; place-items:center; background:white; }
+.board-motion .tile-face svg { width:68px; height:68px; fill:none; stroke:var(--ink); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+.board-motion .cta-face { border-radius:60px; font:bold 39px/1.1 "Segoe UI",sans-serif; }
+.board-motion .empty-video svg { width:62px; height:62px; flex:none; }
+.board-motion .owner-media {
+  background: #101820 url('/media/owner-preview/api-intro.jpg') center / cover no-repeat;
+}
+.owner-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.owner-media video[hidden], .board-viewport[data-ready] > .board-still { display: none; }
+.board-still { display: block; width: 100%; height: auto; }
+.board-viewport:not([data-ready]) > .board-still + .board-world { visibility: hidden; }
+

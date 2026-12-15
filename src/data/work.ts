@@ -1,0 +1,81 @@
+const pair = (ar: string, en = ar) => ({ ar, en });
+type Copy = ReturnType<typeof pair>;
+
+function project(
+  id: string, name: Copy, bg: string, host: string, stack: string[],
+  category: Copy, intro: Copy, problem: Copy, solution: Copy, features: Copy,
+) {
+  const path = `/work/${id}`;
+  return {
+    id, name, bg, stack, category, intro, problem, solution, features,
+    url: `https://${host}.vercel.app`,
+    github: `https://github.com/abdullah-zordok/${id}`,
+    logo: `${path}/logo.svg`, desktop: `${path}/desktop.jpg`, mobile: `${path}/mobile.jpg`,
+  };
+}
+
+// The first six appear on the homepage. IDs are also the public URL slugs.
+export const projects = [
+  project('veloce', pair('VÉLOCE'), '#e6ebef', 'veloce-pearl-beta', ['TypeScript', 'Three.js', 'PostgreSQL'],
+    pair('معرض سيارات تفاعلي', '3D car configurator'),
+    pair('جرّب ألوان سيارة كهربائية وعجلاتها في معرض ثلاثي الأبعاد، ثم قارن بين نسختين من تصميمك.', 'Configure an electric car in 3D, then park two builds side by side to compare them.'),
+    pair('تغيير العجلات يؤثر في شكل السيارة ومدى الرحلة. كيف تظهر نتيجة الاختيارين معًا؟', 'A wheel change can affect both the silhouette and the driving range. How can a driver see both effects?'),
+    pair('يتغيّر المجسّم مع كل اختيار، وتستخدم حاسبة الرحلة مواصفات النسخة نفسها لتقدير الشحن.', 'The model follows each selection. The route planner uses the same build to estimate charging stops.'),
+    pair('احفظ نسختين في المرآب وغيّر العجلات في واحدة منهما. عند الحفظ السحابي يتحقق الخادم من التوافق ويصدر مرجعًا للسعر.', 'Save two builds in the garage and change one set of wheels. A cloud save checks compatibility and generates a quote reference.')),
+  project('daar', pair('دَار', 'DAAR'), '#06493e', 'daar-murex', ['React', 'Three.js', 'PostgreSQL'],
+    pair('سوق أثاث ومخطط غرف', 'Furniture marketplace'),
+    pair('تسوّق من داخل غرفة مؤثثة، وجرّب ترتيب القطع في مساحة بمقاساتك.', 'Shop a furnished room and rearrange its pieces in a space with your own dimensions.'),
+    pair('قد يبدو الكرسي مناسبًا في الصورة، لكن هل يتّسع له الركن بجوار المكتبة؟', 'A chair looks right in the photograph. Will it fit beside the bookcase?'),
+    pair('تفتح النقاط على صورة الغرفة تفاصيل القطع. من هناك تنتقل القطعة إلى المخطط لتجربة موضعها قبل إضافتها للسلة.', 'Hotspots connect the room photograph to individual pieces. Place an item in the planner to check its footprint before adding it to the cart.'),
+    pair('اجمع قطعًا من أكثر من صانع في طلب تجريبي وتابع كل شحنة. يعيد المرتجع المقبول القطعة السليمة إلى المخزون مرة واحدة.', 'Combine pieces from different makers in a demo order and track each shipment. A resalable return restores stock exactly once.')),
+  project('atlas', pair('ATLAS'), '#cfe8fc', 'atlas-dun-kappa', ['React', 'D3 Geo', 'PostgreSQL'],
+    pair('تخطيط الرحلات', 'Travel planner'),
+    pair('اختر مدينتين على الخريطة، ووزّع الزيارات على أيام الرحلة، واقسم المصروفات بين المسافرين.', 'Pick two cities on the map, schedule visits by day and split expenses among travellers.'),
+    pair('نقل زيارة ليوم آخر قد يسبب تعارضًا مع موعد انتقال أو يغيّر ميزانية اليوم.', 'Moving a visit to another day can put it in the middle of a transfer or change the daily budget.'),
+    pair('يجمع البرنامج الزيارات والانتقالات في جدول واحد، ويفصل التكلفة المتوقعة عن المبالغ التي دفعها كل مسافر.', 'One itinerary brings visits and transfers together. A separate ledger tracks estimates and what each traveller has paid.'),
+    pair('جرّب تعديل موعد وتسجيل مصروف مشترك، ثم راجع التسويات وصدّر الجدول إلى تطبيق التقويم.', 'Reschedule a visit, record a shared expense, review who owes whom and export the itinerary to a calendar.')),
+  project('roast', pair('ROAST'), '#482519', 'roast-iota-sable', ['React', 'TypeScript', 'PostgreSQL'],
+    pair('متجر قهوة ودليل تحضير', 'Coffee shop & brew guide'),
+    pair('اختر محصولًا حسب نكهتك المفضلة واستخدم وصفة تفاعلية لتحضير أول كوب.', 'Choose beans by flavour and follow a timed recipe for your first cup.'),
+    pair('تكرار كوب ناجح يحتاج إلى تذكّر الجرعة ونسبة الماء وتوقيت كل صبّة.', 'Recreating a favourite cup means remembering the dose, water ratio and timing of each pour.'),
+    pair('يحسب الدليل كمية الماء من وزن البن، ويقسّمها على مراحل يتابعها مؤقت يعمل على الجهاز.', 'The guide converts the dose into a water target and splits it into pours timed on the device.'),
+    pair('جرّب ٢٠ غرامًا بنسبة ١ إلى ١٦ مع ٣٢٠ غرامًا من الماء. سجّل النتيجة وراجع الكمية المتبقية في العبوة.', 'Try 20 g of coffee at a 1 to 16 ratio for a 320 g water target. Log the result and check what remains in the bag.')),
+  project('khatt', pair('خَطّ', 'KHATT'), '#ffe1da', 'khatt-teal', ['React', 'TypeScript', 'Fontkit'],
+    pair('مختبر الخط العربي', 'Arabic type studio'),
+    pair('اكتب عبارة بالعربية وقارن إيقاعها بأكثر من خط قبل تحويلها إلى ملصق.', 'Set a line of Arabic in different typefaces, compare its rhythm and turn it into a poster.'),
+    pair('شكل الحرف يتغيّر حسب موقعه في الكلمة. عيّنة قصيرة من حروف منفردة قد تخفي تفاصيل مهمة.', 'Arabic letters change shape within a word. An isolated glyph sample can hide details that matter in a headline.'),
+    pair('يعرض المحرّر العبارة نفسها بخطوط متعددة، مع تحكّم في الحجم وتباعد السطور وتوليف العنوان مع المتن.', 'The editor compares the same phrase across typefaces and lets you adjust size, leading and the pairing of title and body text.'),
+    pair('اختر توليفة، وجرّبها على ملصق، ثم احفظ المشروع وصدّر التصميم من المتصفح.', 'Choose a pairing, test it on a poster, save the project locally and export the artwork in the browser.')),
+  project('orbit', pair('ORBIT'), '#07273e', 'orbit-eta-cyan', ['Three.js', 'TypeScript', 'WebGL'],
+    pair('مرصد فضائي تفاعلي', 'Solar system explorer'),
+    pair('تجوّل بين الكواكب والأقمار وغيّر سرعة الزمن لمشاهدة حركة المدارات.', 'Explore planets and moons, then speed up time to watch their orbits unfold.'),
+    pair('يصعب إدراك الفرق بين طول اليوم وطول السنة على كوكبين من قراءة الأرقام وحدها.', 'Day lengths and orbital periods are hard to compare from a table of numbers alone.'),
+    pair('يربط المشهد ثلاثي الأبعاد بين حركة الأجرام وبطاقات المقارنة، ويتيح مختبر الزمن إيقاف المشهد وتغييره.', 'A 3D scene connects orbital motion to side-by-side facts. The time lab lets visitors pause the scene or change its pace.'),
+    pair('قارن كوكبين وجرّب محاكاة الكسوف. تُحفظ التجارب والتقدّم على جهازك.', 'Compare two planets and try the eclipse simulation. Experiments and progress stay on the device.')),
+  project('aura', pair('AURA'), '#0c352b', 'aura-ecru-kappa-31', ['TypeScript', 'Zod', 'PostgreSQL'],
+    pair('استكشاف العطور', 'Fragrance discovery'),
+    pair('اكتشف عطورًا تناسب ذوقك وقيّم مجموعة عينات قبل معرفة أسمائها.', 'Find fragrances that match your taste and rate a set of samples before seeing their names.'),
+    pair('قد يتأثر تقييم العطر باسم الزجاجة أو شكلها قبل تجربة الرائحة.', 'A familiar name or bottle can shape a first impression before a scent is tested.'),
+    pair('يبدأ الاختيار بتفضيلات الروائح والمكوّنات المستبعدة. تحصل كل عينة على رمز خلال التقييم.', 'Recommendations start with scent preferences and exclusions. Each sample gets a code for the blind trial.'),
+    pair('رتّب العينات وسجّل تقييمك، ثم اكشف الأسماء وقارن النتيجة باختياراتك الأولى.', 'Rank the samples, record your scores and reveal the names to compare them with your initial shortlist.')),
+  project('forma-studio', pair('Forma Studio'), '#dce8fd', 'forma-studio-black-mu', ['Three.js', 'TypeScript', 'PostgreSQL'],
+    pair('معرض إلكترونيات', 'Electronics showroom'),
+    pair('استعرض الأجهزة في مشهد ثلاثي الأبعاد، وقارن الإصدارات، وصمّم مساحة مكتبك.', 'Inspect devices in 3D, compare variants and lay out your desk.'),
+    pair('قد تبدو كل قطعة مناسبة وحدها، ثم تظهر مشكلة في التوصيل أو المساحة عند جمع الأجهزة.', 'A device can fit on its own and still leave too little room for cables once the rest of the desk is in place.'),
+    pair('يجمع المخطط مقاسات الأجهزة ومسارات التوصيل مع خيارات التخصيص وتكلفة الباقة.', 'The planner combines device dimensions and cable routes with configuration choices and bundle pricing.'),
+    pair('بدّل جهازًا في الباقة واحفظ تخطيط المكتب. يتحقق الخادم من توافق المكوّنات والسعر والمخزون التجريبي عند الحفظ.', 'Swap a device and save the desk layout. The server checks compatibility, pricing and demo inventory on save.')),
+  project('storepilot', pair('StorePilot'), '#073d77', 'storepilot-alpha', ['React', 'Papa Parse', 'PostgreSQL'],
+    pair('تحليلات المتاجر', 'Retail analytics'),
+    pair('اقرأ المبيعات وهوامش الربح وحركة المخزون من ملف CSV داخل المتصفح.', 'Explore sales, margins and stock from a CSV file in the browser.'),
+    pair('تحديد الكمية المطلوب شراؤها يحتاج إلى ربط المبيعات بالمرتجعات ومدة وصول التوريد.', 'A reorder decision depends on more than sales volume. Returns and supplier lead times change how much stock is needed.'),
+    pair('تجمع اللوحة صافي الوحدات المباعة مع المخزون المتاح ومدة التوريد لاقتراح كمية لكل صنف.', 'The dashboard combines net units sold, current stock and lead time to suggest a reorder quantity for each item.'),
+    pair('ابدأ بالعينة أو استورد ملفًا محليًا. عند اختيار الحفظ يرسل التطبيق مجاميع التقرير فقط ويحتفظ بالملف على جهازك.', 'Start with sample data or import a file. Saving an imported report sends only the selected totals and keeps the file on your device.')),
+  project('flowdesk', pair('FlowDesk'), '#c9f2e8', 'flowdesk-six-kappa', ['React', 'TypeScript', 'PostgreSQL'],
+    pair('إدارة مشاريع الوكالات', 'Agency workspace'),
+    pair('تابع فرصة تجارية من عرض السعر إلى تسليم المشروع وتحصيل آخر دفعة.', 'Follow a lead from its first quote through delivery and the final payment.'),
+    pair('عندما يضيف العميل طلبًا بعد الموافقة على العرض، يحتاج الفريق إلى تتبّع أثره على المهام والمستحقات.', 'When a client changes an approved brief, the team needs to track the effect on tasks and outstanding invoices.'),
+    pair('يربط سجل المشروع العرض المعتمد بمهام التنفيذ والفواتير. تظهر التعديلات المقبولة في قيمة العقد والرصيد.', 'The project record links the accepted quote to tasks and invoices. Approved changes update the contract value and balance.'),
+    pair('جرّب اعتماد تعديل وتسجيل دفعة جزئية على بيانات تجريبية. راجع المستحقات ثم افتح عرض العميل لمقارنته بلوحة الفريق.', 'Approve a change and record a partial payment using demo data. Check the balance and compare the client view with the team workspace.')),
+];
+
+export type Project = (typeof projects)[number];
