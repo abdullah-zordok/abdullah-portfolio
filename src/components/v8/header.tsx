@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { v8Base, v8Copy, type Locale } from '@/data/portfolio-v8';
 import { V8Icon } from './art';
 import { ProjectLink } from './project-link';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 /** Boxed full-width header. Section links use `prefix` ('' on the home page, the home path elsewhere). */
 export function V8Header({ locale, prefix, switchHref, active, project }: { locale: Locale; prefix: string; switchHref: string; active?: string; project?: boolean }) {
@@ -64,7 +65,8 @@ export function V8Header({ locale, prefix, switchHref, active, project }: { loca
         {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(active || section) === item.id ? 'true' : undefined}>{item.label}</a>)}
       </nav>
       <LanguageLink className="v8-lang" href={section ? switchHref + '#' + section : switchHref} lang={locale === 'en' ? 'ar' : 'en'} hrefLang={locale === 'en' ? 'ar' : 'en'}><V8Icon name="globe" size={16} />{t.switchLabel}</LanguageLink>
-      <button ref={trigger} type="button" className="v8-menu-btn" aria-expanded={open} aria-controls="v8-mobile-menu" onClick={() => setOpen(!open)}>
+      <ThemeToggle locale={locale} />
+      <button ref={trigger} type="button" className="v8-menu-btn" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="v8-mobile-menu" onClick={() => setOpen(!open)}>
         <span>{open ? t.close : t.menu}</span><V8Icon name={open ? 'close' : 'menu'} size={22} />
       </button>
       <nav aria-label={t.mainNav} id="v8-mobile-menu" className="v8-menu" hidden={!open} onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setOpen(false); }}>

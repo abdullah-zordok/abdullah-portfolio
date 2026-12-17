@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { SectionReveals } from '@/components/motion/section-reveals';
-import { selectedProjects, v8Base, v8Copy, v8Projects, v8WorkHref, workIndex, type Locale } from '@/data/portfolio-v8';
+import { v8Base, v8Copy, v8Projects, v8WorkHref, workIndex, type Locale } from '@/data/portfolio-v8';
 import { ProjectGallery } from './gallery';
 import { Scribble, V8Icon } from './art';
 import { V8Header } from './header';
@@ -16,7 +16,7 @@ export function V8Project({ locale, id }: { locale: Locale; id: string }) {
   const prev = v8Projects[(index + v8Projects.length - 1) % v8Projects.length];
   const next = v8Projects[(index + 1) % v8Projects.length];
   const archiveHref = `${workIndex[locale]}#project-${id}`;
-  const backHref = index < selectedProjects.length ? `${base}#project-${id}` : archiveHref;
+  const backHref = `${base}#project-${id}`;
 
   return <div className="v8" lang={locale} dir={rtl ? 'rtl' : 'ltr'} id="top">
     <V8Header locale={locale} prefix={base} switchHref={v8WorkHref(rtl ? 'en' : 'ar', id)} active="work" project />
@@ -24,23 +24,15 @@ export function V8Project({ locale, id }: { locale: Locale; id: string }) {
       <ProjectLink className="v8-back" href={backHref} archiveHref={archiveHref}>
         <V8Icon name="arrow" className="v8-back-icon" />{t.back}
       </ProjectLink>
-      <div className="v8-detail-head">
-        <div>
-          <div className="v8-project-title">
-            <Image src={project.logo} unoptimized loading="eager" width={60} height={60} alt=""
-              style={{ background: project.bg, viewTransitionName: `illustration-${project.id}` }} />
-            <h1><bdi>{project.name[locale]}</bdi><Scribble flip={rtl} /></h1>
-          </div>
-          <p className="v8-muted">{project.intro[locale]}</p>
+      <header className="v8-detail-head">
+        <div className="v8-project-title">
+          <Image src={project.logo} unoptimized loading="eager" width={60} height={60} alt=""
+            style={{ background: project.bg, viewTransitionName: `illustration-${project.id}` }} />
+          <h1><bdi>{project.name[locale]}</bdi><Scribble flip={rtl} /></h1>
+          <span className="project-kind">{project.category[locale]}</span>
         </div>
-        <dl className="v8-facts">
-          <div><dt>{t.category}</dt><dd>{project.category[locale]}</dd></div>
-          <div>
-            <dt>{t.stack}</dt>
-            <dd className="v8-stack">{project.stack.map(tech => <bdi key={tech}>{tech}</bdi>)}</dd>
-          </div>
-        </dl>
-      </div>
+        <p className="v8-muted">{project.intro[locale]}</p>
+      </header>
       <div className="v8-detail-body">
         <div>
           <ProjectGallery key={id} project={project} locale={locale} />
@@ -53,17 +45,19 @@ export function V8Project({ locale, id }: { locale: Locale; id: string }) {
             </a>}
           </div>
         </div>
-        <div className="v8-story">
-          {([
-            ['problem', t.problem, project.problem[locale]],
-            ['solution', t.solution, project.solution[locale]],
-            ['document', t.features, project.features[locale]],
-          ] as const).map(([icon, heading, text]) => <article key={icon} data-reveal>
-            <V8Icon name={icon} size={26} />
-            <h2>{heading}</h2>
-            <p className="v8-muted">{text}</p>
-          </article>)}
-        </div>
+        <section className="v8-story" aria-labelledby="project-guide">
+          <h2 id="project-guide">{project.guide[locale]}</h2>
+          <ol>
+            {project.steps.map((step, i) => <li key={i}>
+              <span aria-hidden="true" dir="ltr">0{i + 1}</span>
+              <p>{step[locale]}</p>
+            </li>)}
+          </ol>
+          <div className="project-tools">
+            <h3>{t.stack}</h3>
+            <div className="v8-stack" dir="ltr">{project.stack.map(tech => <bdi key={tech}>{tech}</bdi>)}</div>
+          </div>
+        </section>
       </div>
       <nav className="v8-pager" data-reveal aria-label={`${t.previous} / ${t.next}`}>
         {[prev, next].map((item, i) => <ProjectLink key={item.id} href={v8WorkHref(locale, item.id)}>

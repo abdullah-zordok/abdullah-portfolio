@@ -26,10 +26,16 @@ export function ProjectGallery({ locale, project }: { locale: Locale; project: W
   }
 
   return <figure className="v8-gallery" data-view={view.key}>
+    {view.key === 'desktop' && <div className="window-rail" dir="ltr">
+      <i/><i/><i/><span>{project.url?.split('/')[2]}</span>
+      <button type="button" aria-label={t.zoom} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        <V8Icon name="zoom" size={17} />
+      </button>
+    </div>}
     <button type="button" className="v8-gallery-art" style={{ background }} aria-label={`${t.zoom} · ${label}`}
       aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
       {artwork()}
-      <span className="zoom"><V8Icon name="zoom" size={18} /></span>
+      {view.key !== 'desktop' && <span className="zoom"><V8Icon name="zoom" size={18} /></span>}
     </button>
     <figcaption>
       <span aria-live="polite">{label}</span>

@@ -1,0 +1,192 @@
+/* Compact control shared by the bilingual header and standalone pages. */
+.theme-toggle {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:40px;
+  height:40px;
+  padding:0;
+  border:1px solid #c6d8ea;
+  border-radius:11px;
+  background:#f7fbff;
+  color:#0065c4;
+  cursor:pointer;
+}
+.theme-toggle:hover { background:#e5f2ff; border-color:#91bdec }
+.theme-sun { display:none }
+[data-theme="dark"] .theme-sun { display:block }
+[data-theme="dark"] .theme-moon { display:none }
+.preview-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem }
+.v8-missing .theme-toggle { position:absolute; top:20px; inset-inline-end:20px }
+@media (prefers-reduced-motion:no-preference) {
+  .theme-toggle svg { transition:transform .22s ease-out }
+  .theme-toggle:hover svg { transform:rotate(-14deg) }
+  .theme-toggle:active svg { transform:scale(.86) }
+}
+@media (min-width:820px) {
+  .v8 .v8-bar { gap:12px }
+}
+@media (min-width:820px) and (max-width:990px) {
+  .v8 .v8-bar { gap:8px; padding-inline:12px }
+  .v8 .v8-nav { gap:clamp(10px,1.65vw,16px); font-size:14px }
+  .v8 .v8-mark { font-size:19px }
+  .v8 .v8-bar .v8-lang { padding-inline:8px }
+}
+@media (max-width:440px) {
+  .v8 .v8-bar { gap:7px; padding-inline:10px }
+  .v8-bar .v8-menu-btn { width:40px; justify-content:center; margin-inline-end:0 }
+  .v8-menu-btn span { display:none }
+}
+@media (max-width:359px) {
+  .v8 .v8-bar { gap:4px; padding-inline:7px }
+  .v8 .v8-bar .v8-lang { padding-inline:6px }
+}
+@media print { .theme-toggle { display:none } }
+
+/* Charcoal paper. Keep print and the full-size artwork viewer in their original colors. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme:dark;
+    --bg:#16181b;
+    --ink:#e6e8ec;
+    --action:#8fbfff;
+    --blue-soft:#334d69;
+    --blue-text:#93c4ff;
+    --interactive:#292e34;
+    --control-line:#414851;
+    background:var(--bg);
+
+    & ::selection { color:white; background:#35587b }
+    & .skip-link { background:var(--interactive); color:var(--ink) }
+    & .v8 {
+      --paper:var(--bg);
+      --surface:#202327;
+      --ink:#e6e8ec;
+      --muted:#afb5be;
+      --outline:#3e444b;
+      --depth:#101215;
+      --line:#34383e;
+      --blue:#73aff5;
+      --blue-text:#93c4ff;
+      --blue-tint:#283848;
+      --media:#191c21;
+      --grid:#ffffff09;
+      --sheet:#1b2026;
+
+      /* Match each logo's own dark ink without changing the light backgrounds. */
+      --cover-veloce:#35292b;
+      --cover-daar:#123b33;
+      --cover-atlas:#1b3347;
+      --cover-roast:#3e2b23;
+      --cover-khatt:#412928;
+      --cover-orbit:#142c40;
+      --cover-aura:#18342b;
+      --cover-forma-studio:#213450;
+      --cover-storepilot:#173c5b;
+      --cover-flowdesk:#1a3937;
+    }
+
+    & .v8 .v8-bar { box-shadow:0 2px #0e101340,0 8px 22px #08090c22 }
+    & .v8-nav, & .v8-menu-btn, & .v8-menu a { color:#d0d4db }
+    & .v8-nav a:is([aria-current],:hover), & .v8-menu a[aria-current] { color:var(--blue-text) }
+    & .theme-toggle, & .v8 .v8-lang, & .v8 .v8-btn--secondary, & .v8-footer .v8-top,
+    & .v8-gallery .zoom, & .gallery-tabs button, & .v8-gallery .close, & .v8-tile-arrow,
+    & .peek svg {
+      color:var(--blue-text);
+      border-color:var(--control-line);
+      background:var(--interactive);
+    }
+    & .v8 .v8-btn--primary { color:#f4f8ff; background:#2068b4; border-color:#407dbd; box-shadow:0 3px #123e6d }
+    & .v8 .v8-btn--primary:hover { background:#226fc1 }
+    & .v8 .v8-btn--secondary { box-shadow:0 2px var(--depth) }
+    & .v8 .v8-btn:active { box-shadow:none }
+    & .theme-toggle:hover, & .v8 .v8-lang:hover, & .v8 .v8-btn--secondary:hover,
+    & .v8-footer .v8-top:hover, & .v8-gallery-art:hover .zoom, & .gallery-tabs button:hover,
+    & .v8-gallery .close:hover, & .v8-tile:is(:hover,:focus-visible) .v8-tile-arrow,
+    & .gallery-tabs button[aria-pressed=true], & .peek[aria-pressed=true] svg {
+      color:#dcecff;
+      background:#30445c;
+      border-color:#6696c6;
+    }
+
+    /* The graph lines fade into the paper behind the introduction. */
+    & .v8-hero-band {
+      --grid:#ffffff0a;
+      --blue:#79b2f7;
+      --blue-text:#a2caff;
+      --portrait-side:26%;
+    }
+    & [dir=rtl] .v8-hero-band { --portrait-side:26% }
+    & [dir=ltr] .v8-hero-band { --portrait-side:74% }
+    & .v8-hero-band::before {
+      background-color:var(--sheet);
+      background-image:
+        radial-gradient(ellipse 56% 86% at var(--portrait-side) 54%,transparent 30%,#1b2026c9),
+        linear-gradient(var(--grid) 1px,transparent 1px),
+        linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+      background-size:100% 100%,36px 36px,36px 36px;
+    }
+    @media (max-width:819px) {
+      & .v8[dir] .v8-hero-band { --portrait-side:50% }
+    }
+    & .v8-hero .v8-last { color:#7db5fa }
+    & .v8-hero .v8-bio, & .v8-role { color:#bdc4ce }
+    & .v8-role { background:#23292f; box-shadow:none }
+    & .v8-code-sticker { color:#a2caff; background:#262d35; border-color:#596776 }
+    & .v8-disc { background-color:#356797; box-shadow:0 .8cqw #101820 }
+    & .v8-disc, & .v8-portrait::after { border-color:#4a77a3 }
+    & .v8-photo-in img { filter:drop-shadow(.38cqw 0 #a1bbd7) drop-shadow(-.38cqw 0 #a1bbd7) drop-shadow(0 -.38cqw #a1bbd7) }
+    & .curl { stroke:#96a7b9 }
+    & .v8-slot, & .v8-work-heading .v8-note, & .note-arrow { color:#a4afbc }
+    & .v8-pending { border-color:var(--outline) }
+    & .v8-strokes path, & .v8-scribble path, & .v8-cta-strokes path { stroke:#e5bb54 }
+
+    & #work { --sec-pill:#253343; --sec-dot:#74b5ff; --sec-mark:#2f5278 }
+    & #feedback { --sec-pill:#392d2a; --sec-dot:#ee9983; --sec-mark:#653d34 }
+    & #services { --sec-pill:#393224; --sec-dot:#e2bd5b; --sec-mark:#68501f }
+    & .v8-grid li[data-peek=true] .v8-tile { --sk-fill:var(--blue-tint) }
+    & .v8-cover { box-shadow:0 0 0 1px #ffffff05 }
+    & .v8-tile-name { color:#dfe3e9 }
+    & .v8-preview, & .v8-gallery:not([data-view=logo]) > .v8-gallery-art img { filter:brightness(.83) }
+    & .v8-tile-arrow, & .peek svg { background:transparent; border-color:#383f48 }
+    & .v8-fb, & .v8-svc { --outline:#393e44; --depth:#111316 }
+    & .v8-fb-media {
+      background:#27333f radial-gradient(#ffffff17 .85px,transparent .95px) 0 0/13px 13px;
+      border-color:var(--outline);
+    }
+    & .v8-fb:nth-child(2) .v8-fb-media { background-color:#392d2b }
+    & .v8-fb:nth-child(3) .v8-fb-media { background-color:#213533 }
+    & .v8-fb-media svg { stroke:#d0d8e0 }
+    & .v8-fb-media svg [fill="#fff"] { fill:#24282d }
+    & .v8-fb-media svg [fill="#111318"] { fill:#d0d8e0 }
+    & .v8-fb-media svg [stroke="#fff"] { stroke:#24282d }
+    & .v8-fb-media svg [fill="#e8e8e3"] { fill:#51677c }
+    & .v8-fb-text::after { color:#525c67 }
+    & .v8-fb::before { background:#566a80bf; border-color:#8699ac }
+    & .v8-fb:nth-child(2)::before { background:#87594fbf }
+    & .v8-fb:nth-child(3)::before { background:#416e64bf }
+    & .v8-svc-icon { background:#2e4258 }
+    & .v8-svc:nth-child(2) .v8-svc-icon { background:#49352f }
+    & .v8-svc:nth-child(3) .v8-svc-icon { background:#23443f }
+    & .v8-svc-icon svg { stroke:#d0d8e0 }
+    & .v8-svc-icon svg [fill=white] { fill:#21272e }
+    & .v8-cta { --sk-fill:var(--sheet) }
+    & .v8-cta .sk { z-index:-2 }
+    & .v8-cta::before, & .v8-detail-head::before {
+      background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    }
+    & .v8-cta .v8-slot { background:var(--surface); border-color:var(--outline) }
+    & .v8-footer { background:#131518; color:var(--muted); border-color:var(--line) }
+
+    & .v8-detail-head { background:var(--sheet) }
+    & .v8-detail-head .v8-stack bdi, & .v8-pager a { background:var(--surface); border-color:var(--line) }
+    & .v8-pager a:hover { background:var(--blue-tint) }
+    & .v8-story article>svg { color:var(--blue-text) }
+    & .window-rail span { background:var(--media); color:var(--muted) }
+    & .v8-gallery dialog { background:var(--surface) }
+    & .v8-gallery dialog::backdrop { background:#080a0cd6 }
+    & .cv-identity { --sk-fill:var(--surface); border-color:var(--outline); box-shadow:0 4px var(--depth) }
+    & .cv-art { color:#23272b; --blue-tint:#c7d6e6 }
+    & .cv-filters button[aria-pressed=true] { border-color:var(--blue); box-shadow:0 2px var(--depth) }
+  }
+}

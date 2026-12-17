@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
+import { initialTheme } from '@/components/theme';
 import './globals.css';
+import './theme.css';
 
 export const metadata: Metadata = {
   title: 'Portfolio — Design Foundation',
@@ -15,5 +17,12 @@ FIRST VIEWPORT: Boxed header; name with yellow scribble; cut-out portrait over a
 FORM: v8.2 storyboard approved 2026-12-02; owner portrait supplied; all other personal content is placeholder. -->`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={GeistSans.variable}><div hidden dangerouslySetInnerHTML={{ __html: directionContract }} /><a className="skip-link" href="#main">Skip to content</a>{children}</body></html>;
+  return <html lang="en" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: initialTheme }} /></head>
+    <body className={GeistSans.variable}>
+      <div hidden dangerouslySetInnerHTML={{ __html: directionContract }} />
+      <a className="skip-link" href="#main">Skip to content</a>
+      {children}
+    </body>
+  </html>;
 }

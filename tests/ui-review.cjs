@@ -19,13 +19,15 @@ async function run() {
           const rect = s => document.querySelector(s).getBoundingClientRect();
           return {
             fits: document.documentElement.scrollWidth <= innerWidth,
-            bottom: rect('#project-daar').bottom,
+            bottom: rect('#project-veloce .v8-cover').bottom,
+            columns: getComputedStyle(document.querySelector('.v8-grid')).gridTemplateColumns.split(' ').length,
             centered: Math.abs(rect('.v8-bio').x + rect('.v8-bio').width / 2 - innerWidth / 2) < 1,
             visible: rect('.v8-lang').height > 0,
             heading: rect('#work-title').height,
           };
         });
         assert.ok(bounds.fits && bounds.visible, prefix + ' ' + width);
+        assert.equal(bounds.columns, width < 820 ? 2 : 3);
         if (width < 820) assert.ok(bounds.centered && bounds.heading < 60);
         if (width === 320 || width === 390) assert.ok(bounds.bottom <= (width === 320 ? 720 : 844) - 4, JSON.stringify(bounds));
       }

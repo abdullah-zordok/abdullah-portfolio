@@ -28,7 +28,13 @@ async function check() {
       await portrait.evaluate(el => el.querySelector('img').decode());
       const initial = await portrait.boundingBox();
       const idleAnimations = () => page.evaluate(() => document.getAnimations()
-        .filter(a => a instanceof CSSAnimation).map(a => a.animationName));
+        .filter(a => a instanceof CSSAnimation && a.playState !== 'finished').map(a => a.animationName));
+      // The opening drawing plays once. Scrolling must never restart it.
+      await page.waitForFunction(() => window.heroAnimations.includes('ray-in') &&
+        window.heroAnimations.includes('ink-in') &&
+        document.querySelector('.v8-hero').getAnimations({subtree:true}).every(a => a.playState === 'finished'));
+      const intro = await page.evaluate(() => window.heroAnimations);
+      assert.deepEqual([...new Set(intro)].sort(), ['ink-in', 'ray-in']);
       assert.deepEqual(await idleAnimations(), [], 'Homepage should be still at rest');
       assert.deepEqual(await page.evaluate(() => window.reveals), []);
       if (mobile) {
@@ -42,7 +48,7 @@ async function check() {
       } else {
         await page.mouse.wheel(0, 440);
       }
-      // At 390×844 part of the second row is already in view when the page loads.
+      // Check a row that starts below the initial viewport.
       const next = mobile ? 'project-khatt' : 'project-roast';
       await page.waitForFunction(id => window.reveals.includes(id), next);
       const delays = await page.locator('.v8-grid li').evaluateAll(items => items.map(el => {
@@ -56,7 +62,7 @@ async function check() {
       await jump(0);
       await page.waitForFunction(id => document.getElementById(id).closest('li').classList.contains('section-waiting'), next);
       assert.deepEqual(await portrait.boundingBox(), initial);
-      assert.deepEqual(await page.evaluate(() => window.heroAnimations), []);
+      assert.deepEqual(await page.evaluate(() => window.heroAnimations), intro);
       assert.deepEqual(await idleAnimations(), []);
       await jump(440);
       await page.waitForFunction(id => window.reveals.filter(item => item === id).length === 2, next);

@@ -40,8 +40,21 @@ async function verifyHomepage() {
     // Phone: first project row above the fold, menu behaviour
     const phone = await open({ width: 390, height: 844 }, { hasTouch: true, isMobile: true });
     await phone.goto(base + '/', { waitUntil: 'networkidle' });
-    const firstRow = await phone.locator('.v8-grid li').nth(1).evaluate(el => el.getBoundingClientRect().bottom);
+    await phone.locator('.v8-btn--primary[href="#work"]').tap();
+    await phone.waitForURL(/#work$/);
+    await phone.waitForFunction(() => document.getElementById('work').getBoundingClientRect().top < 120);
+    const firstRow = await phone.locator('.v8-grid li').first().evaluate(el => el.getBoundingClientRect().bottom);
     assert.ok(firstRow <= 844, 'First project row must be visible at 390x844 (bottom ' + firstRow + ')');
+    const peek = phone.locator('.v8-grid .peek');
+    await peek.first().tap();
+    await phone.waitForFunction(() => getComputedStyle(document.querySelector('#project-veloce .v8-preview')).opacity === '1');
+    await peek.nth(1).tap();
+    assert.equal(await peek.first().getAttribute('aria-pressed'), 'false');
+    assert.equal(await peek.nth(1).getAttribute('aria-pressed'), 'true');
+    await peek.nth(1).tap();
+    assert.equal(await phone.locator('.peek[aria-pressed=true]').count(), 0);
+    assert.ok(phone.url().endsWith('#work'), 'Previewing a card must stay on the homepage');
+    await phone.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
     const trigger = phone.locator('.v8-menu-btn');
     await trigger.click();
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
@@ -65,9 +78,10 @@ async function verifyHomepage() {
     const calm = await open({ width: 1440, height: 900 }, { reducedMotion: 'reduce' });
     await calm.goto(base + '/', { waitUntil: 'networkidle' });
     assert.equal(await calm.locator('.v8-disc').evaluate(el => getComputedStyle(el).animationName), 'none', 'Reduced motion must not animate');
+    assert.equal(await calm.locator('.v8-hero').evaluate(el => el.getAnimations({subtree:true}).length), 0);
 
     assert.deepEqual(errors, [], 'Page errors: ' + errors.join(' | '));
-    console.log('homepage v8.2: all checks passed');
+    console.log('homepage v8.3: all checks passed');
   } finally {
     await browser.close();
   }
