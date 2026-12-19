@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
-const ids = ['veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
+const ids = ['masarifi', 'veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
 
 async function verify() {
   const browser = await chromium.launch();
@@ -17,6 +17,12 @@ async function verify() {
         const tiles = page.locator('.v8-grid .v8-tile');
         assert.deepEqual(await tiles.evaluateAll(els => els.map(el => el.id)), ids.slice(0, count).map(id => 'project-' + id));
         assert.equal(await tiles.locator('.art-box img').count(), count);
+        const artwork = await tiles.evaluateAll(els => els.map(tile => {
+          const card = tile.closest('[data-project]');
+          const art = tile.querySelector('.v8-card-art');
+          return [card.dataset.project, art.getAttribute('src'), !!getComputedStyle(card).getPropertyValue('--brand').trim()];
+        }));
+        assert.deepEqual(artwork, ids.slice(0, count).map(id => [id, '/work/' + id + '/detail.svg', true]));
       };
       const fit = async () => {
         for (const width of [320, 390, 768, 1440]) {
@@ -27,38 +33,41 @@ async function verify() {
       };
       await page.goto(base + prefix + '/');
       await grid(6);
+      assert.equal(await page.locator('.v8-preview').count(), 0, 'Previews load only on interaction');
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      const tile = page.locator('#project-veloce');
+      const tile = page.locator('#project-masarifi');
       await tile.hover();
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('#project-veloce .v8-preview')).opacity === '1');
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('#project-masarifi .v8-preview')).opacity === '1');
       assert.notEqual(await tile.evaluate(el => getComputedStyle(el).transform), 'none');
       await page.mouse.move(0, 0);
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('#project-veloce .v8-preview')).opacity === '0');
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('#project-masarifi .v8-preview')).opacity === '0');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.v8-all-work').click();
-      await grid(10);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '10 / 10');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-aura');
-      await page.locator('#project-aura').click();
-      await page.waitForURL(/work\/aura$/);
+      await grid(ids.length);
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '11 / 11');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-orbit');
+      await page.locator('#project-orbit').click();
+      await page.waitForURL(/work\/orbit$/);
       await page.locator('.v8-back').click();
-      await page.locator('#project-aura').waitFor();
+      await page.locator('#project-orbit').waitFor();
       await page.waitForFunction(() => {
-        const rect = document.getElementById('project-aura').getBoundingClientRect();
+        const rect = document.getElementById('project-orbit').getBoundingClientRect();
         return rect.top >= 0 && rect.bottom <= innerHeight;
       });
       await page.locator('.v8-all-work').click();
       await grid(6);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 10');
-      const preview = page.locator('#project-veloce .v8-preview');
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 11');
+      const preview = page.locator('#project-masarifi .v8-preview');
       await page.mouse.move(0, 0);
-      await preview.evaluate(img => img.decode());
-      assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '0');
+      if (await preview.count()) assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '0');
       await page.keyboard.press('Tab');
+      await page.locator('#project-masarifi .v8-preview[data-ready="true"]').waitFor();
+      assert.match(await preview.evaluate(img => img.currentSrc), /\/_next\/image\?/);
       assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '1');
       assert.equal(await preview.evaluate(img => getComputedStyle(img).transform), 'none');
       await page.goto(base + prefix + '/work');
-      await grid(10);
+      await grid(ids.length);
+      assert.equal(await page.locator('.v8-preview').count(), 0);
       await fit();
       await page.locator('#project-daar').click();
       await page.waitForURL(/daar\?from=work$/);
@@ -72,6 +81,24 @@ async function verify() {
         const res = await page.goto(base + prefix + '/work/' + id);
         assert.equal(res.status(), 200);
         assert.equal(await page.locator('h1').count(), 1);
+        assert.equal(await page.locator('main').getAttribute('data-project'), id);
+        const banner = page.locator('.v8-detail-head');
+        const artwork = banner.locator('.project-artwork');
+        assert.equal(await artwork.getAttribute('src'), '/work/' + id + '/detail.svg');
+        await artwork.evaluate(img => img.decode());
+        await page.evaluate(() => document.fonts.ready);
+        assert(await banner.evaluate(el => {
+          const art = el.querySelector('.project-artwork').getBoundingClientRect();
+          const title = el.querySelector('.v8-project-title').getBoundingClientRect();
+          return (art.right <= title.left || art.left >= title.right) &&
+            getComputedStyle(el).getPropertyValue('--brand').trim() !== '';
+        }), id + ' banner layout or palette');
+        if (id === 'masarifi') {
+          assert.equal(await banner.locator('.mas-store').count(), 1);
+          await fit();
+          continue;
+        }
+        assert.equal(await banner.locator('.v8-project-links .v8-btn--primary').count(), 1);
         const links = await page.locator('.v8-project-links a').evaluateAll(els => els.map(el => el.href));
         assert(links.includes('https://github.com/abdullah-zordok/' + id), id);
         assert(links.some(link => /^https:\/\/[^/]+\.vercel\.app\/$/.test(link)), id);
@@ -82,11 +109,14 @@ async function verify() {
           const art = page.locator('figure > .v8-gallery-art');
           const source = await art.locator('img').evaluate(async img => {
             await img.decode();
-            return img.getAttribute('src');
+            const src = new URL(img.currentSrc);
+            return src.searchParams.get('url') || src.pathname;
           });
           assert.equal(source, '/work/' + id + '/' + ['logo.svg', 'desktop.jpg', 'mobile.jpg'][i]);
           await art.click();
-          await page.locator('dialog[open] img').evaluate(img => img.decode());
+          const original = page.locator('dialog[open] img');
+          await original.evaluate(img => img.decode());
+          assert.equal(await original.getAttribute('src'), source);
           await page.keyboard.press('Escape');
           await page.locator('dialog[open]').waitFor({state:'hidden'});
         }

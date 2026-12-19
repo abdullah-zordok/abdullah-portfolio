@@ -1,10 +1,6 @@
-import type { Metadata } from 'next';
 import SiteFonts from '@/components/v8/site-fonts';
+import { PortfolioMetrics } from '@/components/v8/metrics';
 
-export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Portfolio design foundation (v8.2). Personal details are placeholders.',
-  robots: { index: false, follow: false },
-};
-
-export default SiteFonts;
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return <SiteFonts>{children}<PortfolioMetrics /></SiteFonts>;
+}

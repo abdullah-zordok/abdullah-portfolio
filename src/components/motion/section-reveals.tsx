@@ -36,15 +36,15 @@ export function SectionReveals() {
     function update() {
       observer.disconnect();
       // Leave the initial viewport still, including cards already readable.
-      for (const element of targets) {
-        element.classList.remove('section-entered', 'section-waiting');
-        if (!motion.matches) continue;
+      for (const element of targets) element.classList.remove('section-entered', 'section-waiting');
+      if (!motion.matches) return;
+      // Measure the entire grid before changing any transforms.
+      const waiting = Array.from(targets).filter(element => {
         const rect = element.getBoundingClientRect();
-        if (rect.top + rect.height * visibleFraction > window.innerHeight) {
-          element.classList.add('section-waiting');
-        }
-        observer.observe(element);
-      }
+        return rect.top + rect.height * visibleFraction > window.innerHeight;
+      });
+      for (const element of waiting) element.classList.add('section-waiting');
+      for (const element of targets) observer.observe(element);
     }
     update();
     motion.addEventListener('change', update);

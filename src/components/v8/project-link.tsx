@@ -1,19 +1,20 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { Suspense, type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
+import { useViewOptions } from './view-options';
 
 type ProjectLinkProps = ComponentProps<typeof Link> & { href: string; archiveHref?: string };
 
-function OriginLink({ archiveHref, href, ...props }: ProjectLinkProps) {
-  const fromArchive = useSearchParams().get('from') === 'work';
-  return <Link {...props} href={fromArchive ? archiveHref ?? href + '?from=work' : href} />;
-}
-
-// Keep project pages static while preserving the listing that opened the project.
-export function ProjectLink({ archiveHref, ...props }: ProjectLinkProps) {
-  return <Suspense fallback={<Link {...props} />}>
-    <OriginLink {...props} archiveHref={archiveHref} />
-  </Suspense>;
+// Carry the originating list through adjacent projects, but start each gallery on desktop.
+export function ProjectLink({ archiveHref, href, ...props }: ProjectLinkProps) {
+  const options = useViewOptions();
+  let destination = href;
+  if (options.get('from') === 'work') {
+    destination = archiveHref ?? href + '?from=work';
+  } else if (options.get('projects') === 'all') {
+    const [path, hash] = href.split('#');
+    destination = path + '?projects=all' + (hash ? '#' + hash : '');
+  }
+  return <Link prefetch={false} {...props} href={destination} />;
 }

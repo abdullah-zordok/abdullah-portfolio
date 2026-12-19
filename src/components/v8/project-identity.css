@@ -1,0 +1,136 @@
+@import './project-palette.css';
+
+.v8 main.v8-detail[data-project] {
+  --action-bg: var(--button, var(--brand));
+  --on-action: white;
+  --blue: var(--brand);
+  --blue-text: var(--brand);
+  --blue-tint: color-mix(in srgb, var(--brand) 9%, var(--surface));
+  --line: color-mix(in srgb, var(--brand) 19%, var(--surface));
+  --outline: color-mix(in srgb, var(--brand) 52%, var(--surface));
+  --depth: color-mix(in srgb, var(--brand) 24%, var(--surface));
+  --media: color-mix(in srgb, var(--brand) 5%, var(--surface));
+  --pressed: color-mix(in srgb, var(--action-bg) 78%, black);
+}
+@media screen {
+  html[data-theme="dark"] .v8 main.v8-detail[data-project] {
+    --action-bg: var(--brand);
+    --on-action: #10191f;
+    --pressed: color-mix(in srgb, var(--brand) 66%, black);
+    --depth: #101416;
+    --line: color-mix(in srgb, var(--brand) 20%, var(--paper));
+    --outline: color-mix(in srgb, var(--brand) 43%, var(--paper));
+    --media: color-mix(in srgb, var(--brand) 6%, var(--paper));
+  }
+}
+
+/* Keep the illustration in its own column, even when the description wraps. */
+.v8 main.v8-detail[data-project] .v8-detail-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32%;
+  align-content: center;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 0;
+  padding: clamp(22px, 2.6vw, 36px);
+  color: var(--heading);
+  background: radial-gradient(ellipse 42% 140% at var(--art-x, 85%) 55%,
+    var(--project-wash), transparent), var(--banner);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+}
+.v8[dir=rtl] .v8-detail { --art-x: 15% }
+.v8 main.v8-detail[data-project] .v8-detail-head::before { content: none }
+.v8-detail .project-artwork {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.v8-detail .project-summary { grid-area: 1 / 1; min-width: 0 }
+.v8-detail .v8-project-links { margin-top: 18px; gap: 10px }
+.v8-detail .v8-project-links .v8-btn { min-height: 45px; padding-inline: 17px; font-size: 14px }
+.v8-detail[data-project]:is([data-project="orbit"], [data-project="aura"]) .v8-project-links {
+  --action-bg: var(--bright);
+  --on-action: #0d2026;
+  --pressed: color-mix(in srgb, var(--action-bg) 55%, black);
+}
+.v8 .v8-detail[data-project] .v8-detail-head :is(a,button):focus-visible { outline-color: var(--heading) }
+.v8-detail[data-project] :is(.v8-story h2, .mas-case h2) {
+  color: color-mix(in srgb, var(--brand) 54%, var(--ink));
+}
+.v8 .v8-detail[data-project] .v8-detail-head .v8-muted { color: inherit; text-wrap: pretty }
+.v8-detail[data-project] .v8-project-title img { border-radius: var(--control-radius) }
+.v8-detail[data-project] .v8-project-title .project-kind {
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 36%, transparent);
+}
+.v8 .v8-detail[data-project="veloce"] h1 bdi { display: inline-block; transform: skew(-9deg); font-weight: 900 }
+.v8 .v8-detail[data-project="roast"] h1 { font-weight: 900; letter-spacing: -.045em }
+.v8 .v8-detail[data-project="aura"] h1 { font-family: Georgia, serif; font-weight: 400; letter-spacing: .09em }
+.v8 .v8-detail[data-project="orbit"] h1 { letter-spacing: .08em }
+
+/* Controls and the numbered guide share the same shapes and interaction states. */
+.v8 .v8-detail[data-project] :is(.v8-back, .v8-pager a, .v8-btn, .window-rail button, .gallery-tabs button,
+  .gallery-controls button, .mas-options button, .mas-next, .mas-screen) {
+  border-radius: var(--control-radius);
+}
+.v8 .v8-detail[data-project] :is(.v8-back, .v8-btn--secondary, .gallery-tabs button, .gallery-controls button) {
+  color: var(--brand);
+  border-color: var(--outline);
+  background: var(--surface);
+}
+.v8 .v8-detail[data-project] :is(.v8-back, .v8-btn--secondary, .gallery-tabs button, .gallery-controls button,
+  .mas-options button, .v8-pager a):hover { background: var(--blue-tint); color: var(--brand) }
+.v8 main.v8-detail[data-project] :is(.v8-btn--primary, .gallery-tabs button[aria-pressed=true], .mas-options button[aria-pressed=true], .mas-next) {
+  color: var(--on-action);
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  box-shadow: 0 3px var(--pressed);
+}
+.v8 main.v8-detail[data-project] :is(.v8-btn--primary, .mas-next):hover {
+  background: color-mix(in srgb, var(--action-bg) 88%, black);
+}
+.v8 main.v8-detail[data-project] :is(.v8-btn, .mas-next, .mas-options button):active { box-shadow: none }
+.v8-detail[data-project] :is(.v8-gallery, .mas-stage) { border-radius: var(--panel-radius) }
+.v8 .v8-detail[data-project] .window-rail span { color: var(--brand); background: var(--media); border-radius: var(--control-radius) }
+.v8-detail[data-project] .window-rail i { background: var(--brand) }
+.v8-detail[data-project] .window-rail i:nth-child(2) { opacity: .58 }
+.v8-detail[data-project] .window-rail i:nth-child(3) { opacity: .3 }
+.v8-detail[data-project] .v8-gallery[data-view=mobile] > .v8-gallery-art img { border-color: var(--brand) }
+.v8-detail[data-project] .v8-story li span {
+  border-color: var(--line);
+  background: var(--blue-tint);
+  color: var(--brand);
+  border-radius: var(--control-radius);
+}
+.v8-detail[data-project] .project-tools .v8-stack bdi {
+  background: var(--media);
+  border-radius: min(var(--control-radius), 8px);
+}
+.v8-detail[data-project] .v8-pager a { border-color: var(--line) }
+.v8-detail[data-project] .v8-pager a:hover { border-color: var(--outline) }
+.v8-detail[data-project] .mas-copy .v8-eyebrow { background: var(--blue-tint); color: var(--brand) }
+
+@media(max-width: 950px) {
+  .v8-detail[data-project] .v8-project-title .project-kind { width: 100%; order: -1; padding: 0; border: 0 }
+}
+@media(max-width: 680px) {
+  .v8 main.v8-detail[data-project] .v8-detail-head { column-gap: 10px; padding: 18px }
+  .v8-detail .project-summary { display: contents }
+  .v8-detail .project-summary > :not(.v8-project-title) { grid-column: 1 / -1 }
+  .v8-detail .project-artwork { transform: scale(1.09) }
+  .v8-detail .mas-store { justify-self: start }
+  .v8-detail .v8-project-links .v8-btn { padding-inline: 9px; font-size: 13px }
+  .v8-detail .v8-project-links { margin-top: 14px }
+  .v8-detail[data-project] .v8-project-title .project-kind { font-size: 12px; line-height: 1.6 }
+  .v8 .v8-detail[data-project] h1 { font-size: clamp(21px, 5.7vw, 32px); overflow-wrap: anywhere }
+  .v8-detail[data-project] .v8-project-title img { width: clamp(30px, 8vw, 42px); padding: 5px }
+}
+@media(max-width: 390px) {
+  .v8 main.v8-detail[data-project] .v8-detail-head { padding: 15px }
+  .v8-detail[data-project="forma-studio"] h1 { max-width: 5em }
+  .v8-detail .v8-project-links .v8-btn { min-width: 0; padding-inline: 7px }
+}

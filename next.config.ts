@@ -4,6 +4,19 @@ import type { NextConfig } from 'next';
 const legacyWork = { a: 'veloce', b: 'daar', c: 'atlas', d: 'roast', e: 'khatt', f: 'orbit' };
 
 const nextConfig: NextConfig = {
+  // Keep the review build and static downloads out of search results.
+  async headers() {
+    return [
+      { source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/fonts/alexandria/alexandria.woff2', headers: [
+        { key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }
+      ] },
+      // Reuse artwork across the grid, case study, language switch and full-screen view.
+      { source: '/work/:file*\\.(svg|webp|jpg)', headers: [
+        { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }
+      ] },
+    ];
+  },
   async redirects() {
     return [
       ...['', '/ar'].flatMap(locale =>

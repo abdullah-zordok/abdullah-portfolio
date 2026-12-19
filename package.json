@@ -10,14 +10,21 @@
     "test": "node docs/prototypes/board-sequence.test.mjs",
     "test:ui": "node tests/homepage.cjs",
     "test:work": "node tests/work.cjs",
+    "test:language": "node tests/language.cjs",
+    "test:accessibility": "node tests/accessibility.cjs",
+    "test:masarifi": "node tests/masarifi.cjs",
+    "test:metrics": "node tests/metrics.cjs",
+    "test:performance": "node tests/performance.cjs",
+    "test:sharing": "node tests/sharing.cjs",
+    "test:links": "node tests/release-links.cjs",
+    "render:share": "node scripts/render-share.cjs",
     "test:owner-preview": "node tests/owner-preview.cjs"
   },
   "dependencies": {
     "geist": "1.8.1",
     "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "roughjs": "4.6.6"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.3",

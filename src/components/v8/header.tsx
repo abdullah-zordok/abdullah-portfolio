@@ -1,48 +1,56 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { v8Base, v8Copy, type Locale } from '@/data/portfolio-v8';
+import { showSection } from '@/data/profile';
 import { V8Icon } from './art';
-import { ProjectLink } from './project-link';
+import { useViewOptions } from './view-options';
+import { rememberPlace, restorePlace } from './reading-position';
 import { ThemeToggle } from '@/components/theme-toggle';
 
 /** Boxed full-width header. Section links use `prefix` ('' on the home page, the home path elsewhere). */
-export function V8Header({ locale, prefix, switchHref, active, project }: { locale: Locale; prefix: string; switchHref: string; active?: string; project?: boolean }) {
-  const LanguageLink = project ? ProjectLink : Link;
+export function V8Header({ locale, prefix, switchHref, active }: { locale: Locale; prefix: string; switchHref: string; active?: string }) {
+  // Give the portrait the first request on home. Inner pages lead with typography.
+  if (prefix) preload('/fonts/alexandria/alexandria.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  const query = useViewOptions().toString();
   const t = v8Copy[locale];
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const [section, setSection] = useState('');
   const trigger = useRef<HTMLButtonElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
+  const languageHref = switchHref + (query ? '?' + query : '') + (section ? '#' + section : '');
+  const previous = useRef(0);
+
+  useLayoutEffect(() => {
+    if (header.current) return restorePlace(header.current, y => { previous.current = y; });
+  }, [locale]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); trigger.current?.focus(); } };
-    const onOutside = (event: Event) => { if (event.target instanceof Node && !bar.current?.contains(event.target)) setOpen(false); };
+    const onOutside = (event: FocusEvent) => { if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false); };
     const wide = matchMedia('(min-width: 820px)');
     const onResize = () => { if (wide.matches) setOpen(false); };
     document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onOutside);
     document.addEventListener('focusin', onOutside);
     wide.addEventListener('change', onResize);
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.removeEventListener('pointerdown', onOutside);
       document.removeEventListener('focusin', onOutside);
       wide.removeEventListener('change', onResize);
     };
   }, [open]);
 
   useEffect(() => {
-    let previous = window.scrollY;
+    previous.current = window.scrollY;
     const sections = prefix ? [] : t.nav.map(item => document.getElementById(item.id));
     function update() {
       const y = window.scrollY;
-      if (Math.abs(y - previous) > 4 || y < 120) {
-        header.current?.classList.toggle('away', !open && y > previous && y > 120);
-        previous = y;
+      if (Math.abs(y - previous.current) > 4 || y < 120) {
+        header.current?.classList.toggle('away', !open && y > previous.current && y > 120);
+        previous.current = y;
       }
       if (!prefix) {
         const current = sections.filter(el => el && el.getBoundingClientRect().top < innerHeight * 0.38).pop();
@@ -56,15 +64,21 @@ export function V8Header({ locale, prefix, switchHref, active, project }: { loca
   }, [prefix, t, open]);
 
   const home = prefix || v8Base[locale];
-  const items = [...t.nav.slice(0, -1), { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)];
+  const items = [...t.nav.slice(0, -1), { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)]
+    .filter(item => showSection(item.id));
   const href = (id: string) => id === 'cv' ? (locale === 'ar' ? '/ar/cv' : '/cv') : prefix + '#' + id;
   return <header className="v8-header" ref={header}>
-    <div className="v8-bar" ref={bar}>
-      <Link href={prefix ? home : '#top'} className="v8-mark" onClick={() => setOpen(false)} aria-label={t.homeLabel}><V8Icon name="brand" size={29} />Portfolio<span>.</span></Link>
+    {open && <button type="button" className="v8-menu-shade" tabIndex={-1} aria-label={t.close}
+      onClick={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }} />}
+    <div className="v8-bar">
+      <Link prefetch={false} href={prefix ? home : '#top'} className="v8-mark" onClick={() => setOpen(false)} aria-label={t.homeLabel}><V8Icon name="brand" size={29} />Portfolio<span>.</span></Link>
       <nav className="v8-nav" aria-label={t.mainNav}>
         {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(active || section) === item.id ? 'true' : undefined}>{item.label}</a>)}
       </nav>
-      <LanguageLink className="v8-lang" href={section ? switchHref + '#' + section : switchHref} lang={locale === 'en' ? 'ar' : 'en'} hrefLang={locale === 'en' ? 'ar' : 'en'}><V8Icon name="globe" size={16} />{t.switchLabel}</LanguageLink>
+      <Link prefetch={false} className="v8-lang" href={languageHref} scroll={false} onNavigate={() => rememberPlace(switchHref)}
+        lang={locale === 'en' ? 'ar' : 'en'} hrefLang={locale === 'en' ? 'ar' : 'en'}>
+        <V8Icon name="globe" size={16} />{t.switchLabel}
+      </Link>
       <ThemeToggle locale={locale} />
       <button ref={trigger} type="button" className="v8-menu-btn" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="v8-mobile-menu" onClick={() => setOpen(!open)}>
         <span>{open ? t.close : t.menu}</span><V8Icon name={open ? 'close' : 'menu'} size={22} />

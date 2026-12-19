@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <radialGradient id="planet" cx=".27" cy=".22" r=".78"><stop stop-color="#fff4ca"/><stop offset=".5" stop-color="#e9ac66"/><stop offset=".78" stop-color="#a26343"/><stop offset="1" stop-color="#292334"/></radialGradient>
+  <clipPath id="face"><circle r="61"/></clipPath>
+</defs>
+<g stroke="#8eddef" opacity=".3" transform="rotate(-20 152 96)">
+  <ellipse cx="160" cy="97" rx="185" ry="61"/><ellipse cx="160" cy="97" rx="208" ry="84"/>
+</g>
+<circle cx="42" cy="66" r="7" fill="#5bdff9"/><circle cx="267" cy="133" r="5" fill="#ffc484"/>
+<g transform="translate(160 98) rotate(-20)">
+  <ellipse rx="134" ry="32" stroke="#6acde7" stroke-width="2"/><ellipse rx="111" ry="26" stroke="#e3caa9" stroke-width="12" opacity=".6"/>
+  <circle r="61" fill="url(#planet)"/>
+  <g clip-path="url(#face)">
+    <path d="M-75-45Q0-24 75-46m-150 24Q0 1 75-22M-75 5Q0 31 75 4M-75 40Q0 62 75 40" stroke="#6e4139" stroke-width="7" opacity=".32"/>
+    <path d="M-75-32Q0-9 75-32M-75-11Q0 14 75-11M-75 35Q0 59 75 35" stroke="#ffe4ac" stroke-width="3" opacity=".45"/>
+  </g>
+  <path d="M-134 0a134 32 0 0 0 268 0" stroke="#99e4f9" stroke-width="2"/>
+  <path d="M-111 0a111 26 0 0 0 222 0" stroke="#d7b791" stroke-width="12"/>
+  <path d="M-109 0a109 24 0 0 0 218 0" stroke="#fff2bc" stroke-width="2"/>
+</g>
+</svg>

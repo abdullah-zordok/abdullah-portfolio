@@ -16,7 +16,7 @@ async function verifyHomepage() {
     const page = await open({ width: 1440, height: 900 });
     const response = await page.goto(base + '/', { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, 'Homepage must serve');
-    await page.getByRole('heading', { level: 1, name: /first name.*last name/i }).waitFor();
+    await page.getByRole('heading', { level: 1, name: /abdullah.*zordok/i }).waitFor();
     for (const id of ['work', 'feedback', 'services', 'contact']) assert.equal(await page.locator('#' + id).count(), 1, 'Missing section: ' + id);
     assert.equal(await page.locator('video, iframe, audio').count(), 0, 'No media players until real files exist');
     const primary = page.locator('.v8-btn--primary[href="#work"]');
@@ -40,6 +40,20 @@ async function verifyHomepage() {
     // Phone: first project row above the fold, menu behaviour
     const phone = await open({ width: 390, height: 844 }, { hasTouch: true, isMobile: true });
     await phone.goto(base + '/', { waitUntil: 'networkidle' });
+    assert.equal(await phone.evaluate(() => performance.getEntriesByType('resource')
+      .filter(entry => decodeURIComponent(entry.name).includes('/desktop.jpg')).length), 0);
+    const trigger = phone.locator('.v8-menu-btn');
+    await trigger.tap();
+    const behind = await phone.locator('.v8-actions a').first().boundingBox();
+    await phone.touchscreen.tap(behind.x + 20, behind.y + 15);
+    await phone.locator('#v8-mobile-menu').waitFor({ state: 'hidden' });
+    assert.deepEqual(await phone.evaluate(() => [location.hash, scrollY]), ['', 0], 'Dismiss without activating the page underneath');
+    await phone.setViewportSize({ width: 667, height: 320 });
+    await trigger.tap();
+    await phone.locator('#v8-mobile-menu a').last().scrollIntoViewIfNeeded();
+    assert.ok(await phone.locator('#v8-mobile-menu a').last().evaluate(link => link.getBoundingClientRect().bottom <= innerHeight));
+    await phone.keyboard.press('Escape');
+    await phone.setViewportSize({ width: 390, height: 844 });
     await phone.locator('.v8-btn--primary[href="#work"]').tap();
     await phone.waitForURL(/#work$/);
     await phone.waitForFunction(() => document.getElementById('work').getBoundingClientRect().top < 120);
@@ -47,7 +61,7 @@ async function verifyHomepage() {
     assert.ok(firstRow <= 844, 'First project row must be visible at 390x844 (bottom ' + firstRow + ')');
     const peek = phone.locator('.v8-grid .peek');
     await peek.first().tap();
-    await phone.waitForFunction(() => getComputedStyle(document.querySelector('#project-veloce .v8-preview')).opacity === '1');
+    await phone.waitForFunction(() => getComputedStyle(document.querySelector('#project-masarifi .v8-preview')).opacity === '1');
     await peek.nth(1).tap();
     assert.equal(await peek.first().getAttribute('aria-pressed'), 'false');
     assert.equal(await peek.nth(1).getAttribute('aria-pressed'), 'true');
@@ -55,7 +69,6 @@ async function verifyHomepage() {
     assert.equal(await phone.locator('.peek[aria-pressed=true]').count(), 0);
     assert.ok(phone.url().endsWith('#work'), 'Previewing a card must stay on the homepage');
     await phone.evaluate(() => window.scrollTo({top:0,behavior:'instant'}));
-    const trigger = phone.locator('.v8-menu-btn');
     await trigger.click();
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
     assert.equal(await phone.locator('#v8-mobile-menu a[href="#services"]').count(), 1, 'Services must be in the phone menu');
@@ -69,6 +82,28 @@ async function verifyHomepage() {
     assert.equal(await ar.locator('.v8').getAttribute('dir'), 'rtl');
     assert.equal((await ar.goto(base + '/ar/work/atlas', { waitUntil: 'networkidle' })).status(), 200);
     assert.ok(await ar.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Arabic project page overflows');
+    for (const width of [320, 390]) {
+      await ar.setViewportSize({ width, height: 844 });
+      const tabs = ar.locator('.gallery-tabs');
+      const top = () => tabs.evaluate(el => Math.round(el.getBoundingClientRect().top + scrollY));
+      const initial = await top();
+      for (const i of [2, 0, 1]) {
+        await tabs.locator('button').nth(i).click();
+        assert.equal(await top(), initial, 'Changing the artwork must not move the tabs');
+      }
+      const opener = ar.locator('.window-rail button');
+      await opener.click();
+      const viewport = ar.locator('dialog[open] .v8-gallery-viewport');
+      await viewport.locator('img').evaluate(img => img.decode());
+      assert.ok(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight));
+      await ar.locator('.gallery-zoom').click();
+      assert.ok(await viewport.evaluate(el => el.scrollWidth > el.clientWidth));
+      await ar.keyboard.press('ArrowLeft');
+      await ar.locator('figure[data-view=mobile] dialog[open] img').evaluate(img => img.decode());
+      assert.equal(await viewport.getAttribute('data-zoomed'), 'false');
+      await ar.keyboard.press('Escape');
+      await ar.waitForFunction(() => document.activeElement === document.querySelector('.window-rail button'));
+    }
 
     // Old preview address redirects
     await ar.goto(base + '/preview/v8/work/b');

@@ -39,7 +39,7 @@ async function run() {
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       await page.goto(base + prefix + '/work/flowdesk');
       await page.locator('.v8-pager a').last().click();
-      await page.waitForURL(base + prefix + '/work/veloce');
+      await page.waitForURL(base + prefix + '/work/masarifi');
       await page.locator('.v8-pager a').first().click();
       await page.waitForURL(base + prefix + '/work/flowdesk');
       await page.locator('.v8-lang').click();

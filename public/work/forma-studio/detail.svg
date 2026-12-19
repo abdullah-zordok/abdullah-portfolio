@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="metal"><stop stop-color="#18202a"/><stop offset=".4" stop-color="#8596a8"/><stop offset=".85" stop-color="#303b46"/><stop offset="1" stop-color="#101820"/></linearGradient>
+<g id="ear"><rect x="-25" y="-30" width="35" height="61" rx="16" fill="url(#metal)" stroke="#141f2a" stroke-width="3"/><rect x="-5" y="-40" width="27" height="81" rx="13" fill="#27303a" stroke="#131d28" stroke-width="4"/><path d="M-17-17v31" stroke="#a1bcdb" stroke-width="3"/></g></defs>
+<circle cx="160" cy="98" r="92" stroke="#4994e9" opacity=".47" stroke-dasharray="3 5"/>
+<g transform="rotate(-14 160 98)">
+ <path d="M88 114C61-10 260-10 232 114" stroke="#16202d" stroke-width="19"/>
+ <path d="M88 114C61-10 260-10 232 114" stroke="url(#metal)" stroke-width="13"/>
+ <path d="M104 42q49-45 110 1" stroke="#b8cddf" stroke-width="2"/>
+ <use href="#ear" transform="translate(97 125) rotate(-16)"/>
+ <use href="#ear" transform="translate(226 125) scale(-1 1) rotate(-16)"/>
+</g>
+<g fill="#075fda" stroke="#cfe8ff" stroke-width="2"><path d="m59 67 39 24m123 22 42-31" stroke="#468ded"/><circle cx="98" cy="91" r="6"/><circle cx="221" cy="113" r="6"/><circle cx="59" cy="67" r="4"/><circle cx="263" cy="82" r="4"/></g>
+</svg>

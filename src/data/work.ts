@@ -7,7 +7,7 @@ function project(
 ) {
   const path = `/work/${id}`;
   return {
-    id, name, bg: `var(--cover-${id}, ${bg})`, stack, category, intro, guide, steps,
+    kind: 'web' as const, id, name, bg: `var(--cover-${id}, ${bg})`, stack, category, intro, guide, steps,
     url: `https://${host}.vercel.app`,
     github: `https://github.com/abdullah-zordok/${id}`,
     logo: `${path}/logo.svg`, desktop: `${path}/desktop.jpg`, mobile: `${path}/mobile.jpg`,
@@ -16,6 +16,17 @@ function project(
 
 // The first six appear on the homepage. IDs are also the public URL slugs.
 export const projects = [
+  {
+    kind: 'app' as const, id: 'masarifi', name: pair('مصاريفي', 'Masarifi'),
+    appStore: 'https://apps.apple.com/sa/app/masrifi-ratibi/id6834811274',
+    bg: 'var(--cover-masarifi, #d9f1eb)', logo: '/work/masarifi/logo.webp',
+    category: pair('مساعد مالي ذكي', 'AI finance assistant'),
+    intro: pair(
+      'كتير بننسى نسجّل المصاريف الصغيرة. في مصاريفي، تقدر تقول اللي صرفته بصوتك، تراجع التفاصيل، وتسأل المساعد الذكي فلوسك راحت فين.',
+      'Small purchases are easy to forget. With Masarifi, you can say what you spent, check the details and ask the AI assistant where your money went.',
+    ),
+    stack: ['React Native', 'Expo', 'Node.js', 'NestJS', 'PostgreSQL', 'Next.js'],
+  },
   project('veloce', pair('VÉLOCE'), '#e6ebef', 'veloce-az', ['TypeScript', 'Three.js', 'PostgreSQL'],
     pair('معرض سيارات تفاعلي', '3D car configurator'),
     pair("صمّم سيارتك الكهربائية في معرض ثلاثي الأبعاد، وشاهد كيف يتغيّر شكلها وسعرها مع كل اختيار.", "Customise an electric car in 3D and see how each choice changes its look and price."),

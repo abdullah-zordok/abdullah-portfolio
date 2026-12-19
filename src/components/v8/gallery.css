@@ -1,0 +1,122 @@
+/* Keep both the tabs and the browser bar in place when the artwork changes height. */
+.v8-detail .v8-gallery > figcaption {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+
+.v8-gallery .gallery-tabs button,
+.v8-gallery .window-rail button {
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+
+.v8-gallery .window-rail span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.v8-detail .v8-gallery > .v8-gallery-art {
+  margin-block: 4px 6px;
+}
+
+.v8-gallery .gallery-controls {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.gallery-controls span {
+  flex: 1;
+  padding-inline: 4px;
+}
+
+.gallery-controls small {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.v8-gallery .gallery-controls button {
+  position: static;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--blue-text);
+}
+
+.v8-gallery .gallery-controls button:hover,
+.v8-gallery .gallery-controls button:active {
+  background: var(--blue-tint);
+}
+
+/* The image sizes itself against this viewport, in either orientation. */
+.v8-gallery .v8-gallery-viewport {
+  display: flex;
+  background: var(--media);
+  container-type: size;
+  height: min(75dvh, 140vw, 710px);
+  max-height: calc(100dvh - 110px);
+  user-select: none;
+}
+
+.v8-gallery[data-view=logo] .v8-gallery-viewport img {
+  padding: min(6cqw, 6cqh);
+  border-radius: 12px;
+}
+
+.v8-gallery-viewport img {
+  margin: auto;
+  flex: none;
+  max-width: none;
+  height: auto;
+}
+
+.v8-gallery-viewport[data-zoomed=true] { cursor: grab }
+.v8-gallery-viewport[data-zoomed=true]:active { cursor: grabbing }
+.v8-gallery-viewport:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px }
+
+/* Keep the controls stationary while framing wide screenshots on a narrow phone. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .v8 .v8-gallery dialog[open] {
+    width: calc(100vw - 24px);
+    max-width: none;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .v8-gallery dialog::backdrop { background: rgb(10 20 34 / .82) }
+  .v8-gallery .gallery-controls {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .v8-gallery .v8-gallery-viewport {
+    background: transparent;
+    border-radius: 12px;
+  }
+  .v8-gallery-viewport[data-zoomed=false] img { border-radius: 10px }
+  .v8-gallery-viewport[data-zoomed=true] img { border-radius: 4px }
+}
+
+@media (max-width: 440px) {
+  .v8-gallery .gallery-controls { padding: 8px; gap: 4px; font-size: 12px }
+  .v8-gallery .gallery-controls button { width: 40px; height: 40px }
+}
+
+@media (max-width: 369px) {
+  .gallery-controls small { display: none }
+  .v8-gallery .gallery-tabs button { width: 38px }
+}

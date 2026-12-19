@@ -1,0 +1,62 @@
+/* The portfolio navigation stays constant. Each project owns the palette inside main.
+   --accent is readable on paper, --bright on charcoal, --banner behind the artwork. */
+[data-project="masarifi"] {
+  --accent: #006451; --bright: #62dfba; --banner: #093f36; --heading: #f2fff9;
+  --radius: 14px; --glow: #0a916c;
+}
+[data-project="veloce"] {
+  --accent: #b61919; --bright: #ff9181; --banner: #eaf0f4; --heading: #111c28;
+  --radius: 4px; --glow: #99aaba;
+}
+[data-project="daar"] {
+  --accent: #005b48; --bright: #8cdabc; --banner: #f5f1e8; --heading: #123b33;
+  --radius: 10px; --glow: #e6cdb0;
+}
+[data-project="atlas"] {
+  --accent: #004f8e; --bright: #8ccaff; --banner: #e6f3fe; --heading: #092f50;
+  --radius: 9px; --glow: #87c3ed;
+}
+[data-project="roast"] {
+  --accent: #a53706; --bright: #ffac70; --banner: #ff782e; --heading: #24150e;
+  --radius: 5px; --glow: #ffb05a; --button: #30190e;
+}
+[data-project="khatt"] {
+  --accent: #ab1e17; --bright: #ff9686; --banner: #fff2ea; --heading: #341a1a;
+  --radius: 3px; --glow: #f4c0ac;
+}
+[data-project="orbit"] {
+  --accent: #006079; --bright: #66e2fc; --banner: #071727; --heading: #edfcff;
+  --radius: 7px; --glow: #0c5573;
+}
+[data-project="aura"] {
+  --accent: #094937; --bright: #91e1c0; --banner: #091a17; --heading: #f4f9ef;
+  --radius: 3px; --glow: #046448;
+}
+[data-project="forma-studio"] {
+  --accent: #0759ca; --bright: #94c3ff; --banner: #ebf3ff; --heading: #14283f;
+  --radius: 13px; --glow: #aacdfa;
+}
+[data-project="storepilot"] {
+  --accent: #064982; --bright: #88caff; --banner: #edf7ff; --heading: #083159;
+  --radius: 8px; --glow: #b6dff7;
+}
+[data-project="flowdesk"] {
+  --accent: #006457; --bright: #7ee1ce; --banner: #e7f7f3; --heading: #103931;
+  --radius: 10px; --glow: #8addc6;
+}
+
+/* Theme values are resolved on the card or page that declares its project. */
+.v8 [data-project] {
+  --brand: var(--accent, #0758a9);
+  --control-radius: var(--radius, 10px);
+  --panel-radius: calc(var(--control-radius) + 7px);
+  --project-wash: color-mix(in srgb, var(--glow) 56%, var(--banner));
+}
+@media screen {
+  html[data-theme="dark"] .v8 [data-project] {
+    --brand: var(--bright, #93c4ff);
+    --banner: color-mix(in srgb, var(--accent) 26%, #10171e);
+    --heading: #f7faff;
+    --glow: color-mix(in srgb, var(--accent) 72%, #e4f2ff);
+  }
+}

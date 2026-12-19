@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="bag"><stop stop-color="#1a100f"/><stop offset=".24" stop-color="#41302b"/><stop offset="1" stop-color="#160f0d"/></linearGradient>
+<g id="bean"><ellipse rx="12" ry="19" fill="#472317"/><path d="M1-16C-12-6 11 6 0 16" stroke="#d69360" stroke-width="2"/></g></defs>
+<ellipse cx="164" cy="100" rx="134" ry="51" stroke="#572b1c" stroke-width="1.4" stroke-dasharray="4 6" transform="rotate(-17 164 100)"/>
+<g transform="rotate(-12 160 96)">
+ <path d="M103 20H216l-7 116 9 35q-59 13-118 0l9-35Z" fill="url(#bag)" stroke="#190f09" stroke-width="3"/>
+ <path d="M110 28h98m-99 5h99m-99 5h99m-92 125h85" stroke="#8b7066"/>
+ <rect x="118" y="54" width="83" height="92" rx="2" fill="#fff7de"/>
+ <text x="160" y="78" text-anchor="middle" fill="#1b110e" font-family="Arial, sans-serif" font-weight="900" font-size="20">ROAST</text>
+ <circle cx="160" cy="108" r="24" fill="#ff651f"/>
+ <use href="#bean" transform="translate(160 108) rotate(39) scale(.87)"/>
+</g>
+<use href="#bean" transform="translate(61 67) rotate(39)"/><use href="#bean" transform="translate(87 146) rotate(-50) scale(.8)"/><use href="#bean" transform="translate(252 55) rotate(28) scale(.8)"/><use href="#bean" transform="translate(260 128) rotate(-30)"/>
+</svg>

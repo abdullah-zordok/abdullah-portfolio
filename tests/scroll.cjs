@@ -49,7 +49,7 @@ async function check() {
         await page.mouse.wheel(0, 440);
       }
       // Check a row that starts below the initial viewport.
-      const next = mobile ? 'project-khatt' : 'project-roast';
+      const next = mobile ? 'project-roast' : 'project-atlas';
       await page.waitForFunction(id => window.reveals.includes(id), next);
       const delays = await page.locator('.v8-grid li').evaluateAll(items => items.map(el => {
         const value = getComputedStyle(el).getPropertyValue('--reveal-delay').trim();
