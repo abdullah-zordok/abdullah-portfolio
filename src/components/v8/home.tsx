@@ -68,7 +68,7 @@ export function V8Home({ locale }: { locale: Locale }) {
             <Sketch />
             <span className="v8-svc-icon"><ServiceArt kind={icon} /></span>
             <div><p className="v8-svc-title">
-              <a data-metric="open_project" href={v8WorkHref(locale,['daar','masarifi','storepilot'][i])}>{t.services[i][0]} <span aria-hidden="true">{rtl?'↖':'↗'}</span></a>
+              <a data-metric="open_project" href={v8WorkHref(locale,['daar','masarifi','storepilot'][i])}>{t.services[i][0]}&nbsp;<span aria-hidden="true">{rtl?'↖':'↗'}</span></a>
             </p><p className="v8-svc-line">{t.services[i][1]}</p></div>
           </li>)}
         </ul>

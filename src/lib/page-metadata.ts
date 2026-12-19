@@ -29,8 +29,8 @@ export function pageMetadata(locale: Locale, page: 'home' | 'work' | 'cv' | Work
     },
     work: {
       path: '/work', title: ar ? 'كل المشاريع · ملف الأعمال' : 'All projects · Portfolio',
-      description: ar ? 'كل المشاريع في مكان واحد، مع صور لكل مشروع وخطوات لتجربته والتقنيات المستخدمة فيه.' :
-        'Explore all projects with screenshots, guided demos and the technologies behind each build.',
+      description: ar ? 'شوف إزاي حلّيت مشاكل في البيع وإدارة الشغل وتحليل البيانات، وجرّب كل مشروع بنفسك.' :
+        'See how I helped shoppers choose products, agencies track payments and store owners understand profits. Try the projects for yourself.',
     },
     cv: {
       path: '/cv', title: cvCopy[locale].title + ' · ' + cvCopy[locale].sample,
