@@ -2,7 +2,9 @@
 
 Next.js portfolio with eleven project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
 
-Masarifi is a bilingual, screenshot-based tour at /work/masarifi and /ar/work/masarifi. It uses the app's marketing assets, with no microphone access, financial data collection or live AI requests. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections. It is not a general result across screens or devices.
+Masarifi has a bilingual tour at /work/masarifi and /ar/work/masarifi. It keeps the original Home capture and uses portfolio design concepts for the other screens. The demo uses sample data, with no microphone access, financial data collection or live AI requests. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections.
+
+Run `node scripts/masarifi/render.cjs` to render the bilingual layouts from `scripts/masarifi` with the local Alexandria font. The script exports WebP thumbnails, zoom images and the localized button positions in `src/data/masarifi-targets.json`. Keep these together when the layouts change. The voice preview uses an animated overlay in the tour and a still for reduced motion, zoom and the gallery. Test it with `node tests/masarifi.cjs` against the running build.
 
 ## Run
 

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import type { Locale } from '@/data/portfolio-v8';
+import targets from '@/data/masarifi-targets.json';
 import { updateView, useViewOptions } from './view-options';
 import { V8Icon } from './art';
 import { MasarifiGallery, screens } from './masarifi-gallery';
@@ -17,8 +18,8 @@ const tour = {
   },
   chat: {
     next: 'analytics',
-    ar: ['«صرفت كام الشهر ده؟»', 'ربطت المساعد بتقارير التطبيق. من نفس المحادثة تقدر تفتح التقرير اللي اعتمد عليه وتراجع الأرقام.', 'افتح التقرير'],
-    en: ['“How much did I spend this month?”', 'I connected the assistant to the app’s reports. Open the source report from the conversation to check the figures.', 'Open the report'],
+    ar: ['«صرفت كام الشهر ده؟»', 'المساعد حسب 6,701.24 ريال من معاملات ديسمبر. افتح التقرير من الشات أو اختار «مصروفات المطاعم» عشان تشوف تفاصيل بند واحد.', 'افتح التقرير'],
+    en: ['“How much did I spend this month?”', 'December spending comes to SAR 6,701.24. Open the report in the chat or choose “Dining expenses” to explore a single category.', 'Open the report'],
   },
   voice: {
     next: 'coffee',
@@ -27,8 +28,8 @@ const tour = {
   },
   coffee: {
     next: 'answer',
-    ar: ['إنت اللي بتأكد المبلغ', 'في المثال ده المساعد صنّف القهوة تحت المطاعم. تقدر تعدّل المبلغ والحساب والتصنيف قبل الحفظ.', 'اسأل عن مصاريف المطاعم'],
-    en: ['You decide what gets saved', 'The assistant placed the coffee under Restaurants. You can correct the amount, account and category before saving.', 'Ask about restaurant spending'],
+    ar: ['راجع المصروف قبل الحفظ', 'المساعد فهم إن القهوة بـ18 ريال وصنّفها تحت المطاعم. جرّب تشوف إزاي ظهرت في إجمالي مصاريف المطاعم.', 'اسأل عن مصاريف المطاعم'],
+    en: ['Review the expense', 'The assistant picked up the SAR 18 coffee and suggested Dining. See how the coffee contributes to your monthly dining total.', 'Ask about dining expenses'],
   },
   answer: {
     next: 'report',
@@ -48,6 +49,22 @@ const tour = {
 } as const;
 
 type Step = keyof typeof tour;
+const previous = {
+  chat: 'home', voice: 'home', coffee: 'voice', answer: 'chat', analytics: 'chat', report: 'analytics',
+} as const;
+
+// Only the demo uses motion. The still image stays available for zoom and reduced motion.
+function VoicePreview() {
+  const heights = [9,15,22,11,17,32,45,26,18,10,29,37,22,13,35,50,64,38,18,31,53,44,28,61,70,32,16,28,39,63,47,25,21,15,27,36,44,22,12,20,10,14,22,15,7];
+  return <svg aria-hidden="true" className="mas-signal" viewBox="0 0 390 844" direction="ltr">
+    <circle className="mas-echo" cx="195" cy="253" r="71" fill="none" stroke="#baffec" strokeWidth="2"/>
+    <g fill="white" fontSize="40" fontWeight="650" textAnchor="middle" direction="ltr">
+      {Array.from({length:7}, (_,i) => <text key={i} x="195" y="430" style={{animationDelay:i+'s'}}>00:0{i}</text>)}
+    </g>
+    <g fill="#80f4cc">{heights.map((h,i) => <rect key={i} x={39+i*7} y={521-h/2} width="4" height={h}
+      rx="2" style={{animationDelay:-(i%7)*.085+'s'}} />)}</g>
+  </svg>;
+}
 
 export function MasarifiStory({ locale, stack }: { locale: Locale; stack: string[] }) {
   const ar = locale === 'ar';
@@ -58,24 +75,27 @@ export function MasarifiStory({ locale, stack }: { locale: Locale; stack: string
   const active = screen?.id ?? (key === 'coffee' ? 'voice' : key === 'report' ? 'analytics' : 'chat');
   const [title, description, action] = step[locale];
   const dialog = useRef<HTMLDialogElement>(null);
+  const trail = useRef<Step[]>([]);
   const image = {
     src: `/work/masarifi/${screen ? 'screens/' : ''}${key}-${locale}.webp`,
-    width: screen ? 780 : 600, height: screen ? 1688 : 1226,
+    width: 780, height: 1688,
   };
   const alt = screen?.[locale][1] ?? title;
-  function select(id: string) {
+  function select(id: string, back = false) {
+    if (id === key) return;
+    if (id === 'home') trail.current = [];
+    else if (!back) trail.current.push(key);
     updateView({step: id === 'home' ? null : id});
   }
 
-  // Positions follow the controls in the localized demo screenshots.
-  const targets = key === 'home' ? [
+  // Home retains the two controls on the original capture.
+  const homeTargets = [
     {to:'voice', x:ar ? 61.5 : 38.5, y:35.5, label:step[locale][2]},
     {to:'chat', x:50, y:93.3, label:ar ? 'افتح المساعد الذكي' : 'Open AI chat'},
-  ] : key === 'voice' ? [{to:'coffee', x:50, y:31, label:action}]
-    : key === 'chat' ? [{to:'analytics', x:ar ? 47.5 : 52.5, y:ar ? 27.5 : 30, label:action}] : [];
+  ];
 
   return <article className="mas-case">
-    <section className="mas-tour" data-place="demo" aria-labelledby="tour-title">
+    <section id="demo" className="mas-tour" data-place="demo" aria-labelledby="tour-title">
       <div className="mas-copy">
         <span className="v8-eyebrow"><i />{ar ? 'جولة تفاعلية' : 'Interactive tour'}</span>
         <h2 id="tour-title">{ar ? 'من تسجيل صوتي لمحادثة مع المساعد الذكي' : 'From a voice note to an AI conversation'}</h2>
@@ -89,17 +109,28 @@ export function MasarifiStory({ locale, stack }: { locale: Locale; stack: string
         <button type="button" className="mas-next" onClick={() => select(step.next)}>
           {action}<V8Icon name="arrow" className="v8-flip" size={18} />
         </button>
-        <small>{ar ? 'محاكاة ببيانات تجريبية. الموقع مش بيسجّل صوتك.' : 'Demo with sample data. This site never records audio.'}</small>
+        <small>{ar ? 'تصوّر تفاعلي ببيانات تجريبية. الموقع مش بيسجّل صوتك.' : 'Interactive concept with sample data. This site never records audio.'}</small>
       </div>
       <div className="mas-stage">
-        <div className="mas-device" data-native={!!screen}>
+        <div className="mas-device" data-step={key}>
           <picture key={key}>
-            {screen && <source media="(max-resolution: 2dppx)" srcSet={image.src.replace('.webp', '-sm.webp')} />}
+            {key === 'voice' && <source media="(prefers-reduced-motion: no-preference)" srcSet={image.src.replace('.webp', '-demo.webp')} />}
+            <source media="(max-resolution: 2dppx)" srcSet={image.src.replace('.webp', '-sm.webp')} />
             <Image {...image} alt={alt} loading="eager" unoptimized />
           </picture>
-          {targets.map(t => <button type="button" key={t.to} className="mas-target"
+          {key === 'voice' && <VoicePreview />}
+          {key === 'home' ? homeTargets.map(t => <button type="button" key={t.to} className="mas-target"
             data-dest={t.to} aria-label={t.label} onClick={()=>select(t.to)}
-            style={{left:t.x+'%',top:t.y+'%'}} />)}
+            style={{left:t.x+'%',top:t.y+'%'}} />) :
+            targets[locale][key].map(t => <button type="button" key={key+t.to} className="mas-action"
+              data-dest={t.to} aria-label={t.label} onClick={()=>select(t.to)}
+              style={{left:t.x/390*100+'%',top:t.y/844*100+'%',width:t.width/390*100+'%',height:t.height/844*100+'%'}} />)}
+          {key !== 'home' && <button type="button" className="mas-action mas-back"
+            aria-label={ar ? 'رجوع داخل التجربة' : 'Back in demo'} onClick={() => select(trail.current.pop() ?? previous[key], true)} />}
+          {key === 'voice' && <button type="button" className="mas-action mas-mic"
+            aria-label={ar ? 'إنهاء التسجيل التجريبي' : 'Finish sample recording'} onClick={() => select('coffee')} />}
+          {(key === 'chat' || key === 'answer') && <button type="button" className="mas-action mas-chat-mic"
+            aria-label={ar ? 'افتح الميكروفون التجريبي' : 'Open demo microphone'} onClick={() => select('voice')} />}
         </div>
         <button className="mas-screen" type="button" aria-haspopup="dialog" onClick={event=>{
           event.currentTarget.focus({preventScroll:true});

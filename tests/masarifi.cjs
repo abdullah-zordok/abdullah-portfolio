@@ -83,6 +83,22 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:3000';
     await verify(id);
   }
   await options.first().click();
+  const hit = async (selector, step) => {
+    await page.locator('.mas-device ' + selector).click();
+    await verify(step);
+  };
+  await hit('[data-dest=chat]', 'chat');
+  await hit('.mas-chat-mic', 'voice');
+  assert(!await page.locator('.mas-signal').isVisible());
+  assert(!await phone.evaluate(el => el.currentSrc.includes('-demo.webp')));
+  await hit('.mas-mic', 'coffee');
+  await hit('.mas-back', 'voice');
+  await hit('.mas-back', 'chat');
+  await hit('[data-dest=answer]', 'answer');
+  await hit('[data-dest=report]', 'report');
+  await hit('[data-dest=chat]', 'chat');
+  await hit('[data-dest=voice]', 'voice');
+  await hit('[data-dest=home]', 'home');
   for(const id of ['chat','analytics']){
     await page.locator('[data-dest='+id+']').click();
     await verify(id);

@@ -7,8 +7,8 @@ import { V8Icon } from './art';
 
 export const screens = [
   { id: 'home', ar: ['الرئيسية', 'الرصيد ومصروفات اليوم واختصارات التسجيل والتقارير'], en: ['Home', 'Balance, daily expenses and shortcuts to voice and reports'] },
-  { id: 'chat', ar: ['شات الـ AI', 'سؤال للمساعد عن مصاريف الشهر مع زر لمراجعة التقرير'], en: ['AI chat', 'A question about monthly expenses and a link to the underlying report'] },
-  { id: 'voice', ar: ['التسجيل الصوتي', 'شاشة المعاملة الصوتية مع مؤقت التسجيل وزر الإيقاف'], en: ['Voice recording', 'Voice transaction with the recording timer and stop button'] },
+  { id: 'chat', ar: ['شات الـ AI', 'إجابة المساعد عن مصروفات ديسمبر بإجمالي 6,701.24 ريال، ورسم بياني ورابط التقرير'], en: ['AI chat', 'The assistant shows SAR 6,701.24 in December expenses, a chart and a link to the report'] },
+  { id: 'voice', ar: ['التسجيل الصوتي', 'تسجيل تجريبي لمصروف قهوة بقيمة 18 ريال مع النص وزر المراجعة'], en: ['Voice recording', 'Sample voice entry for an SAR 18 coffee, with a transcript and a review button'] },
   { id: 'analytics', ar: ['التحليلات', 'تغيّر صافي الثروة والتدفق المالي خلال الشهر'], en: ['Analytics', 'Net worth and cash flow over the month'] },
   { id: 'cycle', ar: ['دورة الراتب', 'المبلغ المتاح حتى الراتب القادم وحدّ الصرف اليومي'], en: ['Salary cycle', 'Available balance until payday and daily spending limit'] },
   { id: 'transactions', ar: ['المعاملات', 'الدخل والمصروف وسجل المعاملات حسب اليوم'], en: ['Transactions', 'Income, expenses and transactions grouped by date'] },
@@ -43,7 +43,7 @@ export function MasarifiGallery({ locale }: { locale: Locale }) {
     <div className="mas-gallery-heading">
       <div>
         <h2 id="mas-gallery-heading">{title}</h2>
-        <p>{ar ? '١٠ شاشات من التطبيق ببيانات تجريبية' : '10 app screens with sample data'}</p>
+        <p>{ar ? '١٠ شاشات بتصميمات مقترحة وبيانات تجريبية' : '10 screens featuring design concepts and sample data'}</p>
       </div>
       <button type="button" aria-haspopup="dialog" onClick={e => open(0, e.currentTarget)}>
         <V8Icon name="image" size={19} />{ar ? 'عرض الكل' : 'View all 10'}

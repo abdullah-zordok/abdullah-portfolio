@@ -1,0 +1,206 @@
+{
+  "ar": {
+    "chat": [
+      {
+        "to": "analytics",
+        "x": 195,
+        "y": 524,
+        "width": 320,
+        "height": 48,
+        "label": "عرض التقرير"
+      },
+      {
+        "to": "answer",
+        "x": 286,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "مصروفات المطاعم"
+      },
+      {
+        "to": "voice",
+        "x": 104,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "سجّل بصوتك"
+      }
+    ],
+    "answer": [
+      {
+        "to": "report",
+        "x": 195,
+        "y": 529,
+        "width": 320,
+        "height": 48,
+        "label": "عرض التقرير"
+      },
+      {
+        "to": "chat",
+        "x": 286,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "كل المصروفات"
+      },
+      {
+        "to": "voice",
+        "x": 104,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "سجّل بصوتك"
+      }
+    ],
+    "voice": [
+      {
+        "to": "coffee",
+        "x": 195,
+        "y": 719,
+        "width": 346,
+        "height": 60,
+        "label": "إيقاف ومراجعة"
+      },
+      {
+        "to": "home",
+        "x": 195,
+        "y": 775,
+        "width": 346,
+        "height": 21,
+        "label": "إلغاء التسجيل"
+      }
+    ],
+    "coffee": [
+      {
+        "to": "answer",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "حفظ وسؤال المساعد"
+      }
+    ],
+    "analytics": [
+      {
+        "to": "report",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "تفاصيل المصروفات"
+      }
+    ],
+    "report": [
+      {
+        "to": "chat",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "اسأل المساعد"
+      }
+    ]
+  },
+  "en": {
+    "chat": [
+      {
+        "to": "analytics",
+        "x": 195,
+        "y": 524,
+        "width": 320,
+        "height": 48,
+        "label": "View full report"
+      },
+      {
+        "to": "answer",
+        "x": 104,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "Dining expenses"
+      },
+      {
+        "to": "voice",
+        "x": 286,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "Log by voice"
+      }
+    ],
+    "answer": [
+      {
+        "to": "report",
+        "x": 195,
+        "y": 555,
+        "width": 320,
+        "height": 48,
+        "label": "View full report"
+      },
+      {
+        "to": "chat",
+        "x": 104,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "All expenses"
+      },
+      {
+        "to": "voice",
+        "x": 286,
+        "y": 713,
+        "width": 173,
+        "height": 42,
+        "label": "Log by voice"
+      }
+    ],
+    "voice": [
+      {
+        "to": "coffee",
+        "x": 195,
+        "y": 719,
+        "width": 346,
+        "height": 60,
+        "label": "Stop and review"
+      },
+      {
+        "to": "home",
+        "x": 195,
+        "y": 775,
+        "width": 346,
+        "height": 21,
+        "label": "Cancel recording"
+      }
+    ],
+    "coffee": [
+      {
+        "to": "answer",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "Save and ask AI"
+      }
+    ],
+    "analytics": [
+      {
+        "to": "report",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "Spending breakdown"
+      }
+    ],
+    "report": [
+      {
+        "to": "chat",
+        "x": 195,
+        "y": 785,
+        "width": 354,
+        "height": 54,
+        "label": "Ask the assistant"
+      }
+    ]
+  }
+}
