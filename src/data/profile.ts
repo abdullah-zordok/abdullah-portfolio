@@ -13,22 +13,22 @@ type Identity = {
 export const identities: Record<Locale, Identity> = {
   ar: {
     first: 'عبدالله', last: 'زردق', footerName: 'عبدالله زردق',
-    role: 'مطوّر Full-Stack',
-    experience: '٥ سنين خبرة',
+    role: 'مهندس برمجيات',
+    experience: 'أكتر من ٥ سنين خبرة',
     bio: [
-      'بساعد الشركات وأصحاب المشاريع ',
-      'يوفّروا وقت وفلوس',
-      '. ببني مواقع ومتاجر وأنظمة مخصّصة، وبدمج الذكاء الاصطناعي لأتمتة المهام وتحليل البيانات.',
+      'ببني مواقع وتطبيقات تساعد شركتك ',
+      'توفّر وقت وفلوس وتبيع أكتر',
+      '. بسرّع متجرك وبربط أنظمتك بالذكاء الاصطناعي لأتمتة المهام وتحليل البيانات.',
     ],
   },
   en: {
     first: 'Abdullah', last: 'Zordok', footerName: 'Abdullah Zordok',
-    role: 'Full-Stack Developer',
-    experience: '5 years',
+    role: 'Software Engineer',
+    experience: '5+ years',
     bio: [
       'I help businesses ',
-      'save time and cut costs',
-      ' with websites, online stores and custom software. I use AI to automate routine tasks and analyze data.',
+      'save time, cut costs and sell more',
+      '. I build fast websites and apps, connect systems and use AI to automate tasks and analyze data.',
     ],
   },
 };

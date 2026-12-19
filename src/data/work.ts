@@ -1,8 +1,8 @@
 const pair = (ar: string, en = ar) => ({ ar, en });
 type Copy = ReturnType<typeof pair>;
 
-function project(
-  id: string, name: Copy, bg: string, host: string, stack: string[],
+function project<Id extends string>(
+  id: Id, name: Copy, bg: string, host: string, stack: string[],
   category: Copy, intro: Copy, guide: Copy, ...steps: [Copy, Copy, Copy]
 ) {
   const path = `/work/${id}`;
@@ -17,7 +17,7 @@ function project(
 // The first six appear on the homepage. IDs are also the public URL slugs.
 export const projects = [
   {
-    kind: 'app' as const, id: 'masarifi', name: pair('مصاريفي', 'Masarifi'),
+    kind: 'app' as const, id: 'masarifi' as const, name: pair('مصاريفي', 'Masarifi'),
     appStore: 'https://apps.apple.com/sa/app/masrifi-ratibi/id6834811274',
     bg: 'var(--cover-masarifi, #d9f1eb)', logo: '/work/masarifi/logo.webp',
     category: pair('مساعد مالي ذكي', 'AI finance assistant'),
@@ -150,3 +150,62 @@ export const projects = [
 ];
 
 export type Project = (typeof projects)[number];
+
+// Keep the invitations out of the project objects sent to the interactive gallery.
+export const projectContacts = {
+  masarifi: {
+    title: pair('مساعد لتطبيقك؟', 'AI for your app?'),
+    note: pair('ابعتلي سؤال بيتكرّر من عملائك. نربط مساعد ذكي بتقارير تطبيقك عشان يجاوبهم ويورّيهم مصدر كل رقم.',
+      'Send me a question your users often ask. I can connect an AI assistant to your reports so they can check the numbers behind each answer.'),
+  },
+  veloce: {
+    title: pair('معرض تفاعلي؟', 'A 3D showroom?'),
+    note: pair('نبدأ بموديل واحد من معرضك. قولّي إيه التجهيزات اللي بتغيّر السعر، ونخلّي العميل يجرّبها ويقارن قبل الحجز.',
+      'Let’s start with one car. Tell me which options affect the price and I’ll help buyers compare builds before they book.'),
+  },
+  daar: {
+    title: pair('متجر أثاث؟', 'Selling furniture?'),
+    note: pair('ابعتلي صورة قطعة من متجرك ومقاساتها. نخلّي العميل يجرّبها في مخطّط غرفته عشان يتأكّد إنها تناسبه قبل الطلب.',
+      'Send me a photo and the dimensions of one piece. We can let shoppers try it in their room layout before they order.'),
+  },
+  atlas: {
+    title: pair('بتنظّم رحلات؟', 'Planning tours?'),
+    note: pair('ابعتلي برنامج رحلة ليوم واحد. نحوّله لخريطة تفاعلية توضّح للمسافر هيروح فين، والطريق هياخد وقت قد إيه.',
+      'Share a one-day itinerary. I’ll help you turn it into an interactive map that shows travelers each stop and how long it takes to get there.'),
+  },
+  roast: {
+    title: pair('عندك محمصة؟', 'Selling coffee?'),
+    note: pair('احكيلي عن نوع بن بتحبّه وطريقة تحضيره. نضيف لصفحة المنتج دليل يحسب كمية الميّه ويوقّت كل صبّة لعملائك.',
+      'Tell me about your favorite beans and the recipe you recommend. We can add a guide to your store that calculates water amounts and times each pour.'),
+  },
+  khatt: {
+    title: pair('بتصمّم خطوط؟', 'Designing type?'),
+    note: pair('ورّيني خط من شغلك. نعمل له معاينة تفاعلية يقدر فيها عميلك يكتب نصّه ويقارن الأوزان والتشكيل قبل الشراء.',
+      'Show me one of your typefaces. Let’s give buyers a place to try their own text, compare weights and check vowel marks before licensing it.'),
+  },
+  orbit: {
+    title: pair('بتشرح فكرة؟', 'Hard to explain?'),
+    note: pair('احكيلي عن فكرة صعب توصلها لطلابك بالصور. نحوّلها لمحاكاة يقدروا يتحكّموا في سرعتها ويشوفوا كل مرحلة بالتفصيل.',
+      'Which concept is hard to teach with pictures? Let’s build a simulation your students can slow down and explore one stage at a time.'),
+  },
+  aura: {
+    title: pair('بتبيع عطور؟', 'Selling scents?'),
+    note: pair('قولّي إزاي عملاؤك بيجرّبوا العيّنات. نعمل اختبار يخلّي كل عميل يقيّم الروائح ويلاقي عطره المفضّل قبل ما يشتري الزجاجة.',
+      'Tell me how customers sample your fragrances. We can build a blind test that helps them find a favorite before buying a full bottle.'),
+  },
+  'forma-studio': {
+    title: pair('متجر أجهزة؟', 'Selling tech?'),
+    note: pair('إيه أكتر ملحق عملاؤك بيطلبوه بالغلط؟ نضيف فحص توافق لصفحة المنتج عشان يختاروا الملحق المناسب وتتجنّب تكلفة الإرجاع.',
+      'Which accessory do shoppers often order by mistake? Let’s add a compatibility check before checkout to help prevent costly returns.'),
+  },
+  storepilot: {
+    title: pair('مكسبك فين؟', 'What’s profitable?'),
+    note: pair('قولّي إيه القرار اللي محتاج تاخده في التسعير. نعمل لوحة تقارن مبيعات كل منتج بتكلفته عشان تعرف أنهي منتج بيكسبك أكتر.',
+      'Which pricing decision are you weighing up? Let’s put sales and costs side by side so you can see which products make the most profit.'),
+  },
+  flowdesk: {
+    title: pair('بتتابع التحصيل؟', 'Chasing invoices?'),
+    note: pair('احكيلي إيه اللي بيعطّل التحصيل عندك. نربط عروض الأسعار بالموافقات والدفعات عشان فريقك يعرف مين عليه كام.',
+      'Tell me where payments get held up. We can connect quotes, approvals and payments so your team knows who owes what.'),
+  },
+} satisfies Record<Project['id'], { title: Copy; note: Copy }>;

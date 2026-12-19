@@ -7,6 +7,7 @@ import { ProjectGallery } from './gallery';
 import { V8Icon } from './art';
 import { V8Header } from './header';
 import { ContactLink, V8Footer } from './parts';
+import { ContactSection } from './contact';
 import { ProjectLink } from './project-link';
 import { MasarifiStory } from './masarifi-story';
 import './project-identity.css';
@@ -24,7 +25,7 @@ export function V8Project({ locale, id }: { locale: Locale; id: string }) {
   const backHref = `${base}#project-${id}`;
 
   return <div className="v8" lang={locale} dir={rtl ? 'rtl' : 'ltr'} id="top">
-    <V8Header locale={locale} prefix={base} switchHref={v8WorkHref(rtl ? 'en' : 'ar', id)} active="work" />
+    <V8Header locale={locale} prefix={base} switchHref={v8WorkHref(rtl ? 'en' : 'ar', id)} active="work" localContact />
     <main id="main" className="v8-wrap v8-detail" data-project={project.id}>
       <ProjectLink className="v8-back" href={backHref} archiveHref={archiveHref}>
         <V8Icon name="arrow" className="v8-back-icon" />{t.back}
@@ -80,6 +81,7 @@ export function V8Project({ locale, id }: { locale: Locale; id: string }) {
           <span><small>{i ? t.next : t.previous}</small><bdi>{item.name[locale]}</bdi></span>
         </ProjectLink>)}
       </nav>
+      <ContactSection locale={locale} project={project} />
       <SectionReveals key={id} />
     </main>
     <V8Footer locale={locale} />

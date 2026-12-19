@@ -27,12 +27,13 @@ export function Portrait({ locale }: { locale: Locale }) {
   </div>;
 }
 
-export function ContactLink({ locale, project }: { locale: Locale; project?: string }) {
+export function ContactLink({ locale, project, label }: { locale: Locale; project?: string; label?: string }) {
   if (!contactEmail) return null;
-  const t = v8Copy[locale];
-  const subject = project ? '?subject=' + encodeURIComponent(project) : '';
+  const subject = project ? '?subject=' + encodeURIComponent(
+    locale === 'ar' ? `مشروع شبيه بـ ${project}` : `A project like ${project}`
+  ) : '';
   return <a className="v8-btn v8-btn--secondary" data-metric="contact" href={'mailto:' + contactEmail + subject}>
-    <V8Icon name="mail" />{project ? t.contact : t.ctaEmail}
+    <V8Icon name="mail" />{label ?? v8Copy[locale].contact}
   </a>;
 }
 

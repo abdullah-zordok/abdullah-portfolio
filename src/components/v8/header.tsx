@@ -10,8 +10,16 @@ import { useViewOptions } from './view-options';
 import { rememberPlace, restorePlace } from './reading-position';
 import { ThemeToggle } from '@/components/theme-toggle';
 
-/** Boxed full-width header. Section links use `prefix` ('' on the home page, the home path elsewhere). */
-export function V8Header({ locale, prefix, switchHref, active }: { locale: Locale; prefix: string; switchHref: string; active?: string }) {
+type HeaderProps = {
+  locale: Locale;
+  prefix: string;
+  switchHref: string;
+  active?: string;
+  localContact?: boolean;
+};
+
+/** Project details have their own contact section. Other section links lead home. */
+export function V8Header({ locale, prefix, switchHref, active, localContact }: HeaderProps) {
   // On narrow homepages, let the portrait load before the font competes for bandwidth.
   preload('/fonts/alexandria/alexandria.woff2', {
     as: 'font', type: 'font/woff2', crossOrigin: 'anonymous',
@@ -48,16 +56,20 @@ export function V8Header({ locale, prefix, switchHref, active }: { locale: Local
 
   useEffect(() => {
     previous.current = window.scrollY;
-    const sections = prefix ? [] : t.nav.map(item => document.getElementById(item.id));
+    const sections = t.nav
+      .filter(item => !prefix || (localContact && item.id === 'contact'))
+      .map(item => document.getElementById(item.id));
     let currentId: string | undefined;
     function update() {
       const y = window.scrollY;
-      if (!prefix) {
+      if (sections.length) {
         const line = innerHeight * .38;
         let id = '';
         for (const el of sections) {
           if (!el) continue;
-          if (el.getBoundingClientRect().top >= line) break;
+          const rect = el.getBoundingClientRect();
+          // A slight swipe up to reveal the language switch still leaves the entire invitation visible.
+          if (rect.top >= line && !(localContact && y > 0 && rect.bottom <= innerHeight)) break;
           id = el.id;
         }
         if (location.hash === '#contact' && y + innerHeight >= document.documentElement.scrollHeight - 1) id = 'contact';
@@ -74,19 +86,23 @@ export function V8Header({ locale, prefix, switchHref, active }: { locale: Local
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
-  }, [prefix, t, open]);
+  }, [prefix, localContact, t, open]);
 
   const home = prefix || v8Base[locale];
   const items = [...t.nav.slice(0, -1), { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)]
     .filter(item => showSection(item.id));
-  const href = (id: string) => id === 'cv' ? (locale === 'ar' ? '/ar/cv' : '/cv') : prefix + '#' + id;
+  const href = (id: string) => {
+    if (id === 'cv') return locale === 'ar' ? '/ar/cv' : '/cv';
+    if (id === 'contact' && localContact) return '#contact';
+    return prefix + '#' + id;
+  };
   return <header className="v8-header" ref={header}>
     {open && <button type="button" className="v8-menu-shade" tabIndex={-1} aria-label={t.close}
       onClick={() => { setOpen(false); trigger.current?.focus({ preventScroll: true }); }} />}
     <div className="v8-bar">
       <Link prefetch={false} href={prefix ? home : '#top'} className="v8-mark" onClick={() => setOpen(false)} aria-label={t.homeLabel}><V8Icon name="brand" size={29} />Portfolio<span>.</span></Link>
       <nav className="v8-nav" aria-label={t.mainNav}>
-        {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(active || section) === item.id ? 'true' : undefined}>{item.label}</a>)}
+        {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(section || active) === item.id ? 'true' : undefined}>{item.label}</a>)}
       </nav>
       <Link prefetch={false} className="v8-lang" href={languageHref} scroll={false} onNavigate={() => rememberPlace(switchHref)}
         lang={locale === 'en' ? 'ar' : 'en'} hrefLang={locale === 'en' ? 'ar' : 'en'}>
@@ -97,7 +113,7 @@ export function V8Header({ locale, prefix, switchHref, active }: { locale: Local
         <span>{open ? t.close : t.menu}</span><V8Icon name={open ? 'close' : 'menu'} size={22} />
       </button>
       <nav aria-label={t.mainNav} id="v8-mobile-menu" className="v8-menu" hidden={!open} onClick={event => { if (event.target instanceof Element && event.target.closest('a')) setOpen(false); }}>
-        {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(active || section) === item.id ? 'true' : undefined}>{item.label}<V8Icon name="arrow" className="v8-flip" /></a>)}
+        {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(section || active) === item.id ? 'true' : undefined}>{item.label}<V8Icon name="arrow" className="v8-flip" /></a>)}
       </nav>
     </div>
   </header>;

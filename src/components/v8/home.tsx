@@ -1,10 +1,11 @@
 import { WorkSection } from './work-section';
 import { SectionReveals } from '@/components/motion/section-reveals';
 import { v8Base, v8Copy, v8WorkHref, type Locale } from '@/data/portfolio-v8';
-import { contactEmail, identities, linkedIn, showSection } from '@/data/profile';
-import { FeedbackArt, MarkedTitle, PortraitArrow, ServiceArt, Scribble, Strokes, V8Icon } from './art';
+import { identities, linkedIn, showSection } from '@/data/profile';
+import { FeedbackArt, MarkedTitle, PortraitArrow, ServiceArt, Scribble, V8Icon } from './art';
+import { ContactSection } from './contact';
 import { V8Header } from './header';
-import { ContactLink, Portrait, V8Footer } from './parts';
+import { Portrait, V8Footer } from './parts';
 import { Sketch } from './sketch';
 
 export function V8Home({ locale }: { locale: Locale }) {
@@ -74,23 +75,7 @@ export function V8Home({ locale }: { locale: Locale }) {
         </ul>
       </section>}
 
-      {showSection('contact') && <section id="contact" className="v8-wrap v8-section v8-section--cta" aria-labelledby="contact-title">
-        <div className="v8-cta" data-reveal>
-          <div>
-            <h2 id="contact-title"><span className="v8-last">{t.ctaTitle}<Scribble flip={rtl} /></span></h2>
-            <p>{t.ctaNote}</p>
-          </div>
-          <svg aria-hidden="true" className="note-arrow" viewBox="0 0 190 70" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 46 C42 67 103 55 94 25 C86 1 49 47 111 45 Q157 44 182 12 M163 14 L183 10 180 29"/>
-            </svg>
-          {contactEmail ? <ContactLink locale={locale} /> :
-            <a className="v8-btn v8-btn--secondary" data-metric="contact" href={linkedIn} target="_blank" rel="noopener noreferrer">
-              <span>{t.ctaLinkedIn}&nbsp;<span aria-hidden="true">{rtl ? '↖' : '↗'}</span></span>
-            </a>}
-            <Strokes variant="pair" className="v8-cta-strokes" />
-          <Sketch />
-        </div>
-      </section>}
+      <ContactSection locale={locale} />
       <SectionReveals />
     </main>
     <V8Footer locale={locale} />

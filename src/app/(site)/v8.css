@@ -583,6 +583,7 @@ body:has(.v8) .skip-link:not(:focus){clip-path:inset(100%)}
 .v8-hero-band::before{background-color:#edf8ff}
 .v8-role,.v8-eyebrow,.v8-dot,.v8-eyebrow i,.v8-code-sticker,.v8-back,.v8-menu{border-width:1px}
 .v8-role{color:#34516e;font-size:14px;box-shadow:0 2px #cfddec}
+@media(max-width:359px){.v8-home[lang=ar] .v8-role{font-size:12.5px}}
 .v8-dot,.v8-eyebrow i{border-color:transparent}
 .v8-portrait{--edge:1.5px}
 .v8-photo-in img{filter:drop-shadow(.52cqw 0 white) drop-shadow(-.52cqw 0 white) drop-shadow(0 -.52cqw white)}

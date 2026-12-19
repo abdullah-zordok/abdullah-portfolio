@@ -112,6 +112,12 @@
 }
 .v8-detail[data-project] .v8-pager a { border-color: var(--line) }
 .v8-detail[data-project] .v8-pager a:hover { border-color: var(--outline) }
+.v8-detail[data-project] .v8-cta {
+  --sk-fill: var(--media);
+  border-radius: var(--panel-radius);
+}
+.v8 .v8-detail .v8-section .v8-cta h2 { font-size: clamp(26px, 4vw, 44px) }
+.v8-detail[data-project] .note-arrow { color: var(--brand) }
 .v8-detail[data-project] .mas-copy .v8-eyebrow { background: var(--blue-tint); color: var(--brand) }
 
 @media(max-width: 950px) {
