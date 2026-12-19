@@ -29,7 +29,7 @@ export function V8Home({ locale }: { locale: Locale }) {
               {showSection('contact') && <a className="v8-btn v8-btn--secondary" href="#contact">{t.contact}<V8Icon name="mail" /></a>}
             </div>
             <div className="v8-links v8-experience">
-              <span>{rtl ? 'سنة و٧ شهور في' : '1 yr 7 mos at'} <bdi>FoxMind Tech</bdi></span>
+              <span>{rtl ? 'اشتغلت في' : 'Previously at'} <bdi>FoxMind Tech</bdi></span>
               <a href={linkedIn} rel="noopener noreferrer" target="_blank" dir="ltr">LinkedIn ↗</a>
             </div>
             <PortraitArrow />
