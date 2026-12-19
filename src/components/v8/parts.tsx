@@ -29,9 +29,10 @@ export function Portrait({ locale }: { locale: Locale }) {
 
 export function ContactLink({ locale, project }: { locale: Locale; project?: string }) {
   if (!contactEmail) return null;
+  const t = v8Copy[locale];
   const subject = project ? '?subject=' + encodeURIComponent(project) : '';
   return <a className="v8-btn v8-btn--secondary" data-metric="contact" href={'mailto:' + contactEmail + subject}>
-    <V8Icon name="mail" />{v8Copy[locale].contact}
+    <V8Icon name="mail" />{project ? t.contact : t.ctaEmail}
   </a>;
 }
 

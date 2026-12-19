@@ -78,13 +78,15 @@ export function V8Home({ locale }: { locale: Locale }) {
         <div className="v8-cta" data-reveal>
           <div>
             <h2 id="contact-title"><span className="v8-last">{t.ctaTitle}<Scribble flip={rtl} /></span></h2>
-            {!contactEmail && <p>{t.ctaNote}</p>}
+            <p>{t.ctaNote}</p>
           </div>
-          {contactEmail ? <ContactLink locale={locale} /> :
-            <a className="v8-btn v8-btn--secondary" data-metric="contact" href={linkedIn} target="_blank" rel="noopener noreferrer" dir="ltr">LinkedIn ↗</a>}
           <svg aria-hidden="true" className="note-arrow" viewBox="0 0 190 70" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 46 C42 67 103 55 94 25 C86 1 49 47 111 45 Q157 44 182 12 M163 14 L183 10 180 29"/>
             </svg>
+          {contactEmail ? <ContactLink locale={locale} /> :
+            <a className="v8-btn v8-btn--secondary" data-metric="contact" href={linkedIn} target="_blank" rel="noopener noreferrer">
+              <span>{t.ctaLinkedIn}&nbsp;<span aria-hidden="true">{rtl ? '↖' : '↗'}</span></span>
+            </a>}
             <Strokes variant="pair" className="v8-cta-strokes" />
           <Sketch />
         </div>
