@@ -2,9 +2,9 @@
 
 Next.js portfolio with eleven project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
 
-Masarifi has a bilingual tour at /work/masarifi and /ar/work/masarifi. It keeps the original Home capture and uses portfolio design concepts for the other screens. The demo uses sample data, with no microphone access, financial data collection or live AI requests. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections.
+The bilingual Masarifi phone demo at /work/masarifi#demo and /ar/work/masarifi#demo shares one sample ledger across ten interactive screens. The demo stores amounts, categories and the savings goal in session storage for the current tab. Use More → Reset demo to start over. Voice input is simulated and chat replies use local rules and demo totals. No questions are stored, no microphone access is requested and no real payments are made. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections.
 
-Run `node scripts/masarifi/render.cjs` to render the bilingual layouts from `scripts/masarifi` with the local Alexandria font. The script exports WebP thumbnails, zoom images and the localized button positions in `src/data/masarifi-targets.json`. Keep these together when the layouts change. The voice preview uses an animated overlay in the tour and a still for reduced motion, zoom and the gallery. Test it with `node tests/masarifi.cjs` against the running build.
+Run `node tests/masarifi.cjs` against the local server to test both languages. After changing the demo in `src/components/v8/masarifi`, refresh the gallery thumbnails with `node scripts/masarifi/render.cjs`. Both commands use `PREVIEW_URL` and default to `http://127.0.0.1:3000`. The expanded viewer uses the same interactive React components as the embedded phone.
 
 ## Run
 

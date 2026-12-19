@@ -35,46 +35,53 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:3000';
     await decode(thumb);
   }
   await page.locator('.mas-gallery-heading button').click();
-  const checkImage=async i=>{
-    const img=viewer.locator('img');
-    await img.evaluate(el=>el.decode());
-    assert.equal(await img.getAttribute('src'),'/work/masarifi/screens/'+files[i]+'.webp');
-    assert.equal(await viewer.locator('bdi').innerText(),(i+1)+' / 10');
-    assert(await viewer.evaluate(el=>el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight));
+  const verify=async step=>{
+    await page.waitForSelector('.mas-device[data-step="'+step+'"] .ms-app');
+    assert.equal(await page.locator('.mas-device img').count(),0,'The device must be rendered as interactive controls');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  };
+  const checkScreen=async i=>{
+    await verify(keys[i]);
+    assert.equal(await viewer.locator('.mas-controls bdi').innerText(),(i+1)+' / 10');
+    assert(await viewer.evaluate(el=>el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1));
+    assert((await viewer.locator('.ms-app button').count())>=3);
   };
   for(let i=0;i<10;i++){
-    await checkImage(i);
+    await checkScreen(i);
     await viewer.locator('.mas-controls button').last().click();
   }
-  await checkImage(0);
+  await checkScreen(0);
   await page.keyboard.press(locale==='ar'?'ArrowRight':'ArrowLeft');
-  await checkImage(9);
+  await checkScreen(9);
   await page.keyboard.press('Escape');
   await covers.nth(3).click();
-  await checkImage(3);
+  await checkScreen(3);
   await page.keyboard.press(locale==='ar'?'ArrowLeft':'ArrowRight');
-  await checkImage(4);
+  await checkScreen(4);
   await viewer.locator('.mas-close').click();
   assert(await covers.nth(3).evaluate(el=>el===document.activeElement));
   await covers.last().click();
-  await checkImage(9);
+  await checkScreen(9);
   await viewer.locator('.mas-controls button').first().click();
-  await checkImage(8);
+  await checkScreen(8);
   if(width<820){
-    const img=viewer.locator('img');
+    const img=viewer.locator('.mas-device');
     await img.dispatchEvent('touchstart',{touches:[{identifier:0,clientX:160,clientY:200}]});
     await img.dispatchEvent('touchend',{touches:[],changedTouches:[{identifier:0,clientX:locale==='ar'?240:80,clientY:210}]});
-    await checkImage(9);
+    await checkScreen(9);
   }
   await page.keyboard.press('Escape');
   const options=page.locator('.mas-options button');
-  const phone=page.locator('.mas-device img');
-  const verify=async name=>{
-    await decode(phone);
-    const path=keys.includes(name)?'screens/':'';
-    assert.equal(await phone.getAttribute('src'),'/work/masarifi/'+path+name+'-'+locale+'.webp');
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const phone=page.locator('.mas-device');
+  const click=async (selector,step)=>{
+    await phone.locator(selector).click();
+    if(step)await verify(step);
   };
+  const shows=async (selector,text)=>{
+    const actual=await phone.locator(selector).innerText();
+    assert(actual.includes(text),selector+' expected '+text+', got '+actual);
+  };
+  await options.first().click();
   await verify('home');
   await snap('project');
   assert.equal(await options.count(),4);
@@ -83,49 +90,114 @@ const base=process.env.PREVIEW_URL||'http://127.0.0.1:3000';
     await verify(id);
   }
   await options.first().click();
-  const hit = async (selector, step) => {
-    await page.locator('.mas-device ' + selector).click();
-    await verify(step);
-  };
-  await hit('[data-dest=chat]', 'chat');
-  await hit('.mas-chat-mic', 'voice');
-  assert(!await page.locator('.mas-signal').isVisible());
-  assert(!await phone.evaluate(el => el.currentSrc.includes('-demo.webp')));
-  await hit('.mas-mic', 'coffee');
-  await hit('.mas-back', 'voice');
-  await hit('.mas-back', 'chat');
-  await hit('[data-dest=answer]', 'answer');
-  await hit('[data-dest=report]', 'report');
-  await hit('[data-dest=chat]', 'chat');
-  await hit('[data-dest=voice]', 'voice');
-  await hit('[data-dest=home]', 'home');
-  for(const id of ['chat','analytics']){
-    await page.locator('[data-dest='+id+']').click();
-    await verify(id);
+  if(width===390){
+    // Every main screen must be reachable without using the portfolio controls.
+    for(const id of keys){
+      await phone.locator('[data-open=menu]').tap();
+      await phone.locator('.launcher [data-dest='+id+']').tap();
+      await verify(id);
+      assert.equal(await phone.locator('.drawer').count(),0);
+      await phone.locator('.safe').tap();
+      await verify('home');
+    }
   }
-  await page.locator('.mas-next').click();
-  for(const id of ['voice','coffee']){
-    await page.locator('[data-dest='+id+']').click();
-    await verify(id);
+  await click('[data-open=menu]');
+  assert.equal(await phone.locator('.launcher button').count(),10);
+  await click('.launcher [data-dest=cycle]','cycle');
+  await click('footer button','purchase');
+  await phone.locator('.purchase-value input').fill('130');
+  await shows('.comparison.up','282.21');
+  await click('footer button','transactions');
+  await shows('.activity .row:first-child','130.00');
+  await click('nav [data-dest=home]','home');
+  await shows('.total','6,093.76');
+  await click('[data-dest=saving]','saving');
+  await click('.choices button:first-child');
+  await click('footer button');
+  await shows('.savings .amount','5,600.00');
+  await click('.mas-back','home');
+  await click('[data-dest=card]','card');
+  await click('footer button');
+  await phone.locator('.drawer input').fill('500');
+  assert(await phone.locator('.drawer .action').isDisabled());
+  await phone.locator('.drawer input').fill('50');
+  await click('.drawer .action');
+  await shows('.card:nth-child(2)','270.00');
+  await click('.mas-back','home');
+  await click('[data-dest=installments]','installments');
+  await click('footer button');
+  await click('.drawer .action');
+  await shows('.payments .amount','48,000.00');
+  await click('.mas-back','home');
+  await click('[data-open=menu]');
+  await click('.reset');
+  await click('.drawer .action');
+  await shows('.total','6,223.76');
+  await click('[data-dest=chat]','chat');
+  await phone.locator('.composer input').fill(locale==='ar'?'مدخراتي':'savings');
+  await click('.composer .iconbox');
+  await shows('.message','5,500.00');
+  await click('.mas-chat-mic','voice');
+  await click('.mas-mic','coffee');
+  await click('.mas-back','voice');
+  await click('.mas-back','chat');
+  await click('[data-dest=answer]','answer');
+  for(const [prompt,amount] of [
+    [locale==='ar'?'رصيدي كام؟':'What is my balance?', '6,223.76'],
+    [locale==='ar'?'بطاقتي':'card','320.00'],
+    [locale==='ar'?'مصروفات المطاعم':'dining expenses','700.00'],
+  ]){
+    await phone.locator('.composer input').fill(prompt);
+    await click('.composer .iconbox');
+    await shows('.bubble',prompt);
+    await shows('.message',amount);
   }
-  for(const id of ['answer','report','home']){
-    await page.locator('.mas-next').click();
-    await verify(id);
-  }
-  await options.nth(2).click();
+  await click('[data-dest=report]','report');
+  await click('[data-dest=chat]','chat');
+  await click('[data-dest=voice]','voice');
+  await click('[data-dest=home]','home');
+  await click('[data-dest=chat]','chat');
+  await click('[data-dest=analytics]','analytics');
+  await click('.range button:nth-child(3)');
+  await shows('.flow','37,500.00');
   await page.locator('.mas-next').click();
+  await click('[data-dest=voice]','voice');
+  await click('[data-dest=coffee]','coffee');
+  await click('footer button','answer');
+  await shows('.message','718.00');
+  await click('[data-dest=report]','report');
+  await shows('.ring','6,719.24');
   await page.locator('.mas-next').click();
-  await verify('answer');
+  await click('[data-open=expense]');
+  await phone.locator('.drawer input').fill('١٢٫٥');
+  await click('.drawer .action','transactions');
+  await shows('.activity .row:first-child','12.50');
+  await click('header button:last-of-type');
+  await phone.locator('.stack input').fill('12.50');
+  assert.equal(await phone.locator('.activity .row').count(),1);
   await page.locator('.mas-screen').click();
-  await page.getByRole('dialog').waitFor();
+  await viewer.waitFor();
+  await shows('.activity .row:first-child','12.50');
+  await click('nav [data-dest=home]','home');
+  await shows('.total','6,193.26');
+  await click('[data-dest=voice]','voice');
+  await click('.mas-mic','coffee');
+  await click('header button:last-of-type');
+  await phone.locator('.drawer input').fill('20');
+  await click('.drawer .action');
+  await click('footer button','answer');
+  await shows('.message','738.00');
   await page.keyboard.press('Escape');
+  await viewer.waitFor({state:'hidden'});
   assert(await page.locator('.mas-screen').evaluate(el=>el===document.activeElement));
+  await verify('answer');
   await page.evaluate(()=>window.scrollTo(0,0));
   await snap('chat');
   await page.locator('.v8-lang').click();
   await page.waitForURL(url=>url.pathname===dest+'/work/masarifi');
   await page.waitForSelector('.mas-options button:nth-child(2)[aria-pressed=true]');
-  assert.equal(await phone.getAttribute('src'),'/work/masarifi/answer-'+(prefix?'en':'ar')+'.webp');
+  await verify('answer');
+  await shows('.message','738.00');
   await page.locator('.v8-back').click();
   await page.waitForURL(url=>url.hash==='#project-masarifi');
   console.log(width,locale,'OK');

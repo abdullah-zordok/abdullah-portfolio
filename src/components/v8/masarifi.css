@@ -7,7 +7,7 @@
 .mas-next:active,.mas-store:active {translate:0 2px;box-shadow:none}
 .mas-gallery-heading,.mas-controls {display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mas-gallery-heading h2 {font-size:clamp(19px,2.4vw,27px);line-height:1.5;margin:0}
-.mas-gallery button {display:flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;cursor:pointer;padding:0;color:var(--blue-text);font-size:14px;font-weight:650;min-height:44px}
+.mas-gallery :is(.mas-gallery-heading button,.mas-cover,.mas-close,.mas-controls button) {display:flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;cursor:pointer;padding:0;color:var(--blue-text);font-size:14px;font-weight:650;min-height:44px}
 .mas-gallery-heading button {white-space:nowrap}
 .mas-gallery .mas-gallery-heading p {margin-top:4px;color:var(--muted);font-size:13px;line-height:1.6}
 .mas-screens {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px clamp(10px,1.7vw,20px);margin:12px -6px 0;padding:6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:6px;scrollbar-width:thin;scrollbar-color:var(--depth) transparent}
@@ -18,13 +18,13 @@
   .mas-cover:hover img {outline:2px solid var(--blue);outline-offset:2px}
   .mas-cover:hover span,.mas-gallery-heading button:hover {text-decoration:underline;text-underline-offset:4px}
 }
-.mas-gallery button:active {translate:0 2px}
+.mas-gallery :is(.mas-gallery-heading button,.mas-cover,.mas-close,.mas-controls button):active {translate:0 2px}
 html:has(.mas-viewer[open]) {overflow:hidden}
 .mas-viewer {background:none;color:white;border:0;padding:0;margin:auto;max-width:100%;max-height:100%;width:100%;height:100dvh;overflow:hidden}
 .mas-viewer[open] {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
 .mas-viewer::backdrop {background:#05131ff2}
-.mas-viewer img {display:block;height:calc(100dvh - 110px);width:auto;max-width:94vw;object-fit:contain;touch-action:pan-y pinch-zoom}
-.mas-viewer button {min-width:44px;background:var(--surface);border-radius:12px;box-shadow:0 3px var(--depth)}
+
+.mas-viewer :is(.mas-close,.mas-controls button) {min-width:44px;background:var(--surface);border-radius:12px;box-shadow:0 3px var(--depth)}
 .mas-viewer .mas-close {position:absolute;top:14px;inset-inline-end:16px}
 .mas-controls {width:min(94vw,410px);text-align:center;font-size:15px;font-weight:600}
 .mas-controls small {display:block;font-size:12px;color:#d8e7f5;font-weight:450;margin-top:3px}
@@ -34,7 +34,7 @@ html:has(.mas-viewer[open]) {overflow:hidden}
   .mas-gallery .mas-gallery-heading p {font-size:11px}
   .mas-cover img {border-radius:14px}
   .mas-gallery-heading button,.mas-cover span {font-size:12px;gap:5px}
-  .mas-viewer img {height:calc(100dvh - 154px)}
+
   .mas-viewer[open] {padding-top:46px}
 }
 @media(max-width:370px){
@@ -44,7 +44,7 @@ html:has(.mas-viewer[open]) {overflow:hidden}
 }
 @media(max-height:500px) and (orientation:landscape){
   .mas-viewer[open] {flex-direction:row;padding:0}
-  .mas-viewer img {height:94dvh}
+
   .mas-controls {max-width:50vw}
 }
 .mas-tour,.mas-lessons {display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,64px)}
@@ -52,48 +52,25 @@ html:has(.mas-viewer[open]) {overflow:hidden}
 .mas-copy {padding-block:14px}
 .v8 .mas-copy h2 {font-size:clamp(25px,2.5vw,36px);line-height:1.45;margin-block:12px 24px;text-wrap:balance}
 .mas-options {display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.mas-options button,.mas-dialog button,.mas-screen {cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 11px;border-radius:11px;font-size:14px;font-weight:650;background:var(--surface);color:var(--blue-text);border:1px solid var(--outline);box-shadow:0 2px var(--depth)}
+.mas-options button,.mas-screen {cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:6px 11px;border-radius:11px;font-size:14px;font-weight:650;background:var(--surface);color:var(--blue-text);border:1px solid var(--outline);box-shadow:0 2px var(--depth)}
 .mas-options button:active {translate:0 2px;box-shadow:none}
 .mas-example {margin-block:26px 12px; min-height:118px}
 .mas-case h3,.v8 .mas-lessons h2 {font-size:clamp(19px,1.8vw,24px);line-height:1.5;margin:0 0 10px}
 .mas-case p {line-height:1.9;font-size:16px;text-wrap:pretty}
 .mas-copy small {display:block;font-size:13px;color:var(--muted);line-height:1.8}
 .mas-stage {display:grid;place-items:center;position:relative;border:1px solid var(--outline);box-shadow:0 4px var(--depth);border-radius:20px;padding:22px 0;background:radial-gradient(circle,var(--depth) 1px,transparent 1.25px) 0 0/15px 15px,var(--media)}
-.mas-device {position:relative;height:clamp(494px,44vw,562px);aspect-ratio:390/844;filter:drop-shadow(0 7px 7px #0e35482b)}
-.mas-device picture,.mas-device img {display:block;width:100%;height:100%;object-fit:contain}
-.mas-device img {border-radius:24px;outline:5px solid #15222f;background:#f7f7f6}
-.mas-target {position:absolute;transform:translate(-50%,-50%);width:20%;aspect-ratio:1;min-width:44px;min-height:44px;background:transparent;cursor:pointer;border-radius:50%;padding:0;border:0}
-.mas-target::after {content:"";position:absolute;inset:12%;border-radius:inherit;border:2px solid #059775;box-shadow:0 0 0 1px #fff,0 0 0 4px #0597754d}
-.mas-action {position:absolute;transform:translate(-50%,-50%);background:transparent;cursor:pointer;border:0;border-radius:10px;padding:0;min-height:40px}
-.mas-device[data-step=voice] .mas-action {min-height:26px}
-.mas-action:hover,.mas-action:focus-visible {box-shadow:inset 0 0 0 2px #11b896;background:#7af1c620}
-.mas-device .mas-back,.mas-device .mas-chat-mic {transform:none;width:15%;aspect-ratio:1;min-height:32px;border-radius:50%;top:2.4%;inset-inline-start:1.7%}
-.mas-device .mas-chat-mic {top:auto;bottom:3.8%;inset-inline-start:auto;inset-inline-end:16%}
-.mas-device .mas-mic {left:50%;top:30%;width:36.4%;aspect-ratio:1;border-radius:50%}
-.mas-device[data-step=chat] .mas-back,.mas-device[data-step=answer] .mas-back {inset-inline-start:0}
-.mas-signal {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-.mas-target:hover::after {background:#05977530}
-@media(prefers-reduced-motion:no-preference){
-  .mas-target::after {animation:mas-pulse 1.5s ease-out 3}
-  .mas-device img {animation:mas-enter .18s ease-out}
-  .mas-signal {display:block;font-variant-numeric:tabular-nums}
-  .mas-signal text {opacity:0;animation:mas-tick 1s steps(1) forwards}
-  .mas-signal text:last-child {animation:mas-tick 0s 6s reverse forwards}
-  .mas-signal rect {transform-box:fill-box;transform-origin:center;animation:mas-wave .68s ease-in-out 9}
-  .mas-echo {transform-box:fill-box;transform-origin:center;animation:mas-listen 1.5s ease-out 4;opacity:0}
-  .mas-action:first-of-type {animation:mas-hint 1.55s ease-out 2}
+
+.mas-device {position:relative;width:clamp(246px,23vw,288px);aspect-ratio:390/844;border-radius:30px;outline:5px solid #15222f;box-shadow:0 10px 20px #0e354830;overflow:clip;background:#f4f8f6}
+.mas-viewer .mas-device {width:min(94vw,calc((100dvh - 112px) * .46208),430px);flex:none;touch-action:pan-y pinch-zoom}
+.mas-stage:has(.mas-screen:only-child) {min-height:570px}
+@media (max-width:819px) {
+  .mas-viewer .mas-device {width:min(93vw,calc((100dvh - 148px) * .46208),420px)}
 }
-@keyframes mas-tick {from{opacity:1}to{opacity:0}}
-@keyframes mas-wave {45%{transform:scaleY(.28)}75%{transform:scaleY(.72)}}
-@keyframes mas-listen {from{opacity:.55}to{opacity:0;transform:scale(2)}}
-@keyframes mas-hint {20%{box-shadow:0 0 0 2px #1cad927a}to{box-shadow:0 0 0 8px #1cad9200}}
-@keyframes mas-pulse {to{box-shadow:0 0 0 1px #fff,0 0 0 10px #05977500}}
-@keyframes mas-enter {from{opacity:.7;transform:translateY(4px)}}
+@media(max-height:500px) and (orientation:landscape){
+  .mas-viewer .mas-device {width:min(46vw,43dvh)}
+}
 .mas-stage .mas-screen {position:absolute;inset-inline-end:10px;top:10px;width:42px;min-height:42px;padding:0;cursor:zoom-in}
-.mas-dialog {background:transparent;border:0;padding:0;overflow:visible;margin:auto}
-.mas-dialog::backdrop{background:#081522e8}
-.mas-dialog img {display:block;width:auto;height:auto;max-width:90vw;max-height:88dvh;object-fit:contain;border-radius:24px}
-.mas-dialog button {position:fixed;top:14px;inset-inline-end:14px;width:44px;z-index:1}
+
 .mas-lessons {margin-block:40px 26px;padding-top:32px;border-top:var(--ms-line)}
 .mas-result strong {font-size:clamp(20px,2vw,28px);display:inline-block;color:var(--blue-text);margin-bottom:8px}
 .mas-case .project-tools{border-top:var(--ms-line);padding-top:24px}
@@ -109,8 +86,8 @@ html:has(.mas-viewer[open]) {overflow:hidden}
   .v8 .mas-copy h2{margin-block:10px 15px;font-size:23px}
   .mas-example{margin-block:20px 9px;min-height:0}
   .mas-case p {font-size:15px;line-height:1.75}
-  .mas-device{height:auto;width:min(71%,252px)}
-  .mas-stage .mas-screen{inset-inline-end:6px;top:6px;width:36px;min-height:36px}
+  .mas-device{width:min(82%,300px)}
+  .mas-stage .mas-screen{inset-inline-end:4px;top:3px;width:32px;min-height:32px}
   .mas-next{min-height:46px}
   .mas-options button{padding:6px;font-size:13px}
   .mas-lessons{margin-block:28px 20px;padding-top:23px}
