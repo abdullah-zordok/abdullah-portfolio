@@ -41,7 +41,15 @@ async function check() {
       }
       await page.click('.v8-nav a[href="' + prefix + '/cv"]');
       await page.waitForSelector('.cv-identity[data-sketch=on]');
-      assert.equal(await page.locator('.cv-entry:visible').count(), 3);
+      assert.equal(await page.locator('.cv-entry:visible').count(), 4);
+      const cv = await page.locator('main').textContent();
+      assert.match(cv, /FoxMind Tech Ltd/);
+      assert.match(cv, lang === 'ar' ? /عبدالله محمود زردق/ : /Abdullah Mahmoud Zordok/);
+      assert.doesNotMatch(cv, /sample|placeholder|نموذج مؤقت|سنة وسبعة شهور|1 year and 7 months/i);
+      const ids = ['masarifi', 'storepilot', 'flowdesk', 'daar'];
+      assert.deepEqual(await page.locator('.cv-case:visible').evaluateAll(links => links.map(a => a.pathname)),
+        ids.map(id => prefix + '/work/' + id));
+      assert.equal(await page.locator('.cv-links a[href*="linkedin.com/in/abdullah-zordok"]').count(), 1);
       for (const width of [320, 390, 768, 820, 1024, 1440]) {
         await page.setViewportSize({width, height:844});
         assert.ok(await page.evaluate(() =>
@@ -51,12 +59,12 @@ async function check() {
       const download = page.waitForEvent('download');
       await page.click('.cv-actions [download]');
       const file = await download;
-      assert.equal(file.suggestedFilename(), 'sample-' + lang + '.pdf');
+      assert.equal(file.suggestedFilename(), 'abdullah-zordok-cv-' + lang + '.pdf');
       const buf = await fs.readFile(await file.path());
       assert.equal(buf.toString('ascii', 0, 5), '%PDF-');
       assert.ok(buf.equals(await fs.readFile(path.resolve(__dirname, '../public/cv', file.suggestedFilename()))));
       const buttons = page.locator('.cv-filters button');
-      for (const i of [1,2,3]) {
+      for (const i of [1,2,3,4]) {
         await buttons.nth(i).click();
         assert.equal(await page.locator('.cv-entry:visible').count(), 1);
         assert.equal(await buttons.nth(i).getAttribute('aria-pressed'), 'true');
@@ -67,7 +75,9 @@ async function check() {
       await toggle.click();
       assert.ok(!await page.locator('#cv-education').isVisible());
       await page.emulateMedia({media:'print'});
-      assert.equal(await page.locator('.cv-entry:visible').count(), 3);
+      assert.equal(await page.locator('.cv-entry:visible').count(), 4);
+      assert.equal(await page.locator('.cv-case:visible').count(), 0);
+      assert.equal(await page.locator('.cv-live:visible').count(), ids.length);
       assert.equal(await page.locator('.cv-extra:visible').count(), 2);
       await page.emulateMedia({media:'screen'});
     }

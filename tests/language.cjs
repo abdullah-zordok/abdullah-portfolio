@@ -112,7 +112,7 @@ async function verify() {
 
       await page.goto(base + '/ar/cv');
       await checkLanguage(page, 'ar');
-      const education = page.locator('.cv-filters button').nth(3);
+      const education = page.locator('.cv-filters [data-filter="education"]');
       const toggle = page.locator('button[aria-controls="cv-education"]');
       await education.click();
       await toggle.click();
@@ -121,14 +121,14 @@ async function verify() {
       assert.equal(await page.locator('.cv-entry:visible').count(), 1);
       assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
       assert(await page.locator('#cv-education').isVisible());
-      await page.locator('.cv-filters button').nth(2).click();
+      await page.locator('.cv-filters [data-filter="skills"]').click();
       await switchAt(page, '.cv-skills:first-of-type', '/ar/cv');
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'skills');
       await page.reload();
-      await page.waitForSelector('.cv-filters button:nth-child(3)[aria-pressed=true]');
+      await page.waitForSelector('.cv-filters [data-filter="skills"][aria-pressed=true]');
       assert.equal(await page.locator('.cv-entry:visible').count(), 1);
       await page.emulateMedia({ media: 'print' });
-      assert.equal(await page.locator('.cv-entry:visible').count(), 3);
+      assert.equal(await page.locator('.cv-entry:visible').count(), 4);
 
       console.log(width, 'language, position and page state OK');
       await page.close();

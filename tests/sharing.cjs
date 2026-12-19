@@ -46,7 +46,7 @@ async function main(){
       images.add(image);
     }
     assert.equal(images.size,routes.length*2);
-    for(const extra of ['/preview/owner-motion','/cv/sample-ar.pdf','/cv/sample-en.pdf','/ar/work/unknown-project']){
+    for(const extra of ['/preview/owner-motion','/cv/abdullah-zordok-cv-ar.pdf','/cv/abdullah-zordok-cv-en.pdf','/ar/work/unknown-project']){
       const res=await page.request.get(base+extra);
       assert.equal(res.status(),extra.includes('unknown')?404:200);
       assert.equal(res.headers()['x-robots-tag'],'noindex, nofollow');

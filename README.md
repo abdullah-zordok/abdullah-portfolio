@@ -1,6 +1,6 @@
 # Bilingual project portfolio
 
-Next.js portfolio with eleven project showcases and an interactive sample CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback and CV entries are still samples.
+Next.js portfolio with eleven project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
 
 Masarifi is a bilingual, screenshot-based tour at /work/masarifi and /ar/work/masarifi. It uses the app's marketing assets, with no microphone access, financial data collection or live AI requests. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections. It is not a general result across screens or devices.
 
@@ -24,7 +24,7 @@ Run `npm test` and `npm run typecheck`. With the production server running, use 
 
 ## Local review
 
-The preview keeps the sample CV and draft sections visible. The optional public layout hides these samples when `NEXT_PUBLIC_PORTFOLIO_MODE=public`. Approved names and project roles belong in `src/data/profile.ts`. Contact uses LinkedIn until `NEXT_PUBLIC_PORTFOLIO_EMAIL` is provided. The sample PDF files under `public/cv` remain directly addressable even when the CV pages are hidden.
+The CV is available in preview and public mode. Setting `NEXT_PUBLIC_PORTFOLIO_MODE=public` hides draft feedback. The CV uses the role, LinkedIn and optional contact email from `src/data/profile.ts`. Set `NEXT_PUBLIC_PORTFOLIO_EMAIL` only for an address intended to appear on the website and in generated PDFs.
 
 Set `PORTFOLIO_SITE_URL` before building to generate absolute canonical, language and social preview links. Without an origin the build omits absolute links. Only HTTPS and local loopback origins are accepted. The root metadata and `next.config.ts` keep indexing disabled, including in the public layout.
 
@@ -48,15 +48,15 @@ npm run test:metrics
 npm run test:performance
 ```
 
-- `npm run render:share` regenerates the bilingual share images from the running design build. `node scripts/render-cv.cjs` refreshes both sample downloads. Rebuild after changing static assets.
-- `npm run test:links -- --external` also checks the live demos and GitHub repositories with public GET requests. The default check only reads the sample downloads.
+- `npm run render:share` regenerates the bilingual share images from the running design build. Pass `-- --cv` to update just the CV cards. Rebuild after changing static assets.
+- `npm run test:links -- --external` also checks the live demos and GitHub repositories with public GET requests. The default check validates the CV downloads and redirects locally.
 - Set `CHROME_CHANNEL=chrome` to run with installed desktop Chrome, and `WEBKIT_EXECUTABLE` for a custom Playwright WebKit cache. These are simulations. A real iOS or Android screen reader still needs separate verification.
 - `test:performance` saves three local runs per page and device class in `.cache/phase5/performance.json`. These measurements are for comparing local builds. Field reporting requires actual visits and separate mobile and desktop 75th percentiles.
 - `npm run test:performance -- --home` limits the test to both homepages, runs five times per device class and saves `.cache/phase5/performance-home.json`. The last column is cumulative browser layout time in milliseconds.
 - `PortfolioMetrics` emits `portfolio:metric` browser events with a device class and either a Web Vital (LCP, INP or CLS) or a link action (open_project, live_demo or contact). A contact event means the contact link was activated. There is no persistence or network transport.
 
-## Interactive sample CV
+## Interactive CV
 
-Open /ar/cv or /cv. The CV and downloadable PDFs contain clearly labelled sample content from src/data/cv.ts. The interactive filters only affect the screen. The print layout includes all entries.
+Open /ar/cv or /cv. Update the bilingual text and selected projects in `src/data/cv.ts`. Project titles, stacks and live links come from `src/data/work.ts`. On screen the project links open the corresponding case studies. Print includes every section and links directly to the apps and demos.
 
-Run node scripts/render-cv.cjs against the running site to refresh the one-page A4 samples in public/cv. Use node tests/cv-gallery.cjs to check both downloads, screen and print states, gallery selection and zoom. PREVIEW_URL defaults to http://127.0.0.1:3000.
+Run `node scripts/render-cv.cjs` against the updated local site to refresh the two tagged A4 PDFs in `public/cv`. Run `node tests/cv-gallery.cjs` to check both downloads, screen and print states, gallery selection and zoom. PREVIEW_URL defaults to http://127.0.0.1:3000.

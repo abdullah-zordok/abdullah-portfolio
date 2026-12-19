@@ -99,10 +99,14 @@ async function render() {
         },{title,subtitle,kind,cards,css});
         await page.screenshot({path:path.join(out,slug+'.jpg'),quality:92});
       }
-      await visit('');
-      await save('home',ar?'ملف الأعمال':'Portfolio',ar?'مواقع ومتاجر':'Websites and stores','home');
+      if (!process.argv.includes('--cv')) {
+        await visit('');
+        await save('home',ar?'ملف الأعمال':'Portfolio',ar?'مواقع ومتاجر':'Websites and stores','home');
+      }
       await visit('/cv');
-      await save('cv',ar?'السيرة الذاتية':'Sample CV',ar?'نموذج مؤقت':'Interactive preview','cv');
+      await save('cv', ar ? 'السيرة الذاتية' : 'Curriculum vitae',
+        await page.locator('.cv-identity h2').innerText(), 'cv');
+      if (process.argv.includes('--cv')) continue;
       await visit('/work');
       const cards = await page.locator('.v8-tile').evaluateAll(tiles=>tiles.map(tile=>({
         slug:tile.id.slice(8), title:tile.querySelector('.v8-tile-name').textContent,

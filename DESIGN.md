@@ -89,15 +89,15 @@ At the owner's request, the approved UI preview was applied to the portfolio. Th
 - A reduced-motion preference change also stops an active sketch redraw. The board geometry and timing are unchanged.
 - Run node tests/ui-review.cjs alongside the usual checks. The default server uses port 3000.
 
-## Approved project layout and interactive sample CV · 2026-12-12
+## Approved project layout and interactive CV
 
 At the owner's request, the interactive concept is now on the main site with the existing palette and fonts. The following details supersede the earlier card and gallery specifications.
 
 - The header returns on upward scroll. The hero includes an ink arrow on larger screens. Services use static line drawings.
 - At the owner's request, the project tiles use the original fading dot pattern behind the illustration only, with 16px spacing on desktop and 13px on mobile. The divider, name and arrow stay clear. Stars, decorative circles and plus signs remain removed. Keep the marks' intrinsic details, movement and hand-drawn frames.
 - Where supported, normal same-origin navigation moves the illustration between the tile and gallery. The gallery offers an illustration, desktop frame, phone frame and a zoom dialog. The project story uses placeholder problem, solution and role sections.
-- The CV link opens /cv or /ar/cv. Sample entries can be filtered and expanded. Print always includes every section. The download is explicitly a sample in the active language. No personal history, skill, employer or qualification is supplied.
-- The two A4 sample files use the CV page's print layout. Regenerate them with node scripts/render-cv.cjs after changes. The script only writes sample-ar.pdf and sample-en.pdf.
+- The CV link opens /cv or /ar/cv. Visitors can filter experience, selected projects, skills and education. Language switching preserves the current filter and disclosure state.
+- Print includes all sections and uses live project links. Regenerate the one-page A4 downloads with `node scripts/render-cv.cjs` after updating the CV or contact details.
 
 ## Homepage hero update · 2026-12-12
 

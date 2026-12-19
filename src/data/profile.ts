@@ -39,5 +39,5 @@ export const showDrafts = process.env.NEXT_PUBLIC_PORTFOLIO_MODE !== 'public';
 
 export function showSection(id: string) {
   if (showDrafts) return true;
-  return ['work', 'services', 'contact'].includes(id);
+  return ['work', 'services', 'cv', 'contact'].includes(id);
 }

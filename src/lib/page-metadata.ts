@@ -33,9 +33,8 @@ export function pageMetadata(locale: Locale, page: 'home' | 'work' | 'cv' | Work
         'See how I helped shoppers choose products, agencies track payments and store owners understand profits. Try the projects for yourself.',
     },
     cv: {
-      path: '/cv', title: cvCopy[locale].title + ' · ' + cvCopy[locale].sample,
-      description: ar ? 'نموذج مؤقت لسيرة ذاتية تفاعلية. استعرض الأقسام أو اطبع النموذج أو حمّله بصيغة PDF.' :
-        'An interactive sample CV with example entries. Filter sections, print the sample or download the PDF.',
+      path: '/cv', title: cvCopy[locale].name + ' · ' + cvCopy[locale].title,
+      description: [identity.role, cvCopy[locale].experienceLabel, cvCopy[locale].summary].join(' · '),
     },
   };
   const { path, title, description } = typeof page === 'string' ? pages[page] : {

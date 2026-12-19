@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...['ar', 'en'].map(lang => ({
+        source: `/cv/sample-${lang}.pdf`,
+        destination: `/cv/abdullah-zordok-cv-${lang}.pdf`,
+        permanent: false,
+      })),
       ...['', '/ar'].flatMap(locale =>
         Object.entries(legacyWork).map(([key, slug]) => ({
           source: `${locale}/work/${key}`,

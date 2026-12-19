@@ -1,16 +1,14 @@
-'use client';
-
-import { updateView, useViewOptions } from './view-options';
 import { SectionReveals } from '@/components/motion/section-reveals';
-import { cvCopy } from '@/data/cv';
-import { v8Base, type Locale } from '@/data/portfolio-v8';
+import { cvCopy, cvProjects, cvSkills } from '@/data/cv';
+import { v8Base, v8WorkHref, type Locale } from '@/data/portfolio-v8';
+import { contactEmail, identities, linkedIn } from '@/data/profile';
+import { projects } from '@/data/work';
 import { V8Header } from './header';
 import { V8Footer } from './parts';
 import { Scribble, V8Icon } from './art';
 import { Sketch } from './sketch';
+import { CVDetails, CVSections, PrintCV } from './cv-controls';
 import './cv.css';
-
-const filters = ['all', 'experience', 'skills', 'education'] as const;
 
 function CVArtwork() {
   return <svg className="cv-art" viewBox="0 0 150 140" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -30,33 +28,31 @@ function CVArtwork() {
   </svg>;
 }
 
+function SelectedProjects({ locale }: { locale: Locale }) {
+  return cvProjects.map(item => {
+    const project = projects.find(p => p.id === item.id)!;
+    const live = project.kind === 'app' ? project.appStore : project.url;
+    return <article key={item.id} className="cv-timeline cv-project">
+      <div className="cv-meta">
+        <h3>
+          <a className="cv-case" href={v8WorkHref(locale, item.id)}>
+            <bdi>{project.name[locale]}</bdi><V8Icon name="arrow" className="v8-flip" />
+          </a>
+          <a className="cv-live" href={live}><bdi>{project.name[locale].replace(/[\u064b-\u0652]/g, '')}</bdi></a>
+        </h3>
+        <span dir="ltr" lang="en">{project.stack.join(', ')}</span>
+      </div>
+      <p>{item[locale]}</p>
+      {item.result && <p className="cv-result">{item.result[locale]}</p>}
+    </article>;
+  });
+}
+
 export function CVPage({ locale }: { locale: Locale }) {
   const rtl = locale === 'ar';
   const t = cvCopy[locale];
-  const options = useViewOptions();
-  const filter = filters.find(key => key === options.get('filter')) ?? 'all';
-
-  function entry(key: 'experience' | 'education') {
-    const job = key === 'experience';
-    const expanded = job ? options.get(key) !== 'closed' : options.get(key) === 'open';
-    return <section className="cv-entry" data-place={key} data-reveal data-collapsed={filter !== 'all' && filter !== key}>
-      <h2><V8Icon name={job ? 'desktop' : 'document'} size={24} />{t[key]}</h2>
-      <div className="cv-timeline">
-        <div className="cv-meta">
-          <h3>{job ? t.role : t.degree}</h3><span>{t.period}</span>
-        </div>
-        <p>{job ? t.employer : t.school}</p>
-        <button type="button" aria-expanded={expanded} aria-controls={'cv-' + key}
-          onClick={() => updateView({ [key]: expanded === job ? (job ? 'closed' : 'open') : null })}>
-          {job ? t.duties : t.courses}
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
-          </svg>
-        </button>
-        <p id={'cv-' + key} className="cv-extra" data-collapsed={!expanded}>{job ? t.experienceNote : t.educationNote}</p>
-      </div>
-    </section>;
-  }
+  const { all, experience, skills, education, projects } = t;
+  const github = 'https://github.com/abdullah-zordok';
 
   return <div id="top" className="v8 cv-page" dir={rtl ? 'rtl' : 'ltr'} lang={locale}>
     <V8Header locale={locale} prefix={v8Base[locale]} switchHref={rtl ? '/cv' : '/ar/cv'} active="cv" />
@@ -64,8 +60,8 @@ export function CVPage({ locale }: { locale: Locale }) {
       <div className="cv-title" data-place="title">
         <h1>{t.title}<Scribble flip={rtl} /></h1>
         <div className="cv-actions">
-          <button className="v8-btn v8-btn--secondary" onClick={() => window.print()} type="button">{t.print}</button>
-          <a className="v8-btn v8-btn--primary" href={`/cv/sample-${locale}.pdf`} download>
+          <PrintCV>{t.print}</PrintCV>
+          <a className="v8-btn v8-btn--primary" href={`/cv/abdullah-zordok-cv-${locale}.pdf`} download>
             <V8Icon name="download" />{t.download} <bdi lang="en">PDF</bdi>
           </a>
         </div>
@@ -73,36 +69,45 @@ export function CVPage({ locale }: { locale: Locale }) {
       <section className="cv-identity" data-place="identity">
         <Sketch />
         <div>
-          <span className="cv-status">{t.sample}</span>
           <h2>{t.name}</h2>
-          <strong>{t.role}</strong>
+          <div className="cv-role"><strong>{identities[locale].role}</strong><span>{t.experienceLabel}</span></div>
           <p>{t.summary}</p>
+          <div className="cv-links">
+            {contactEmail && <a dir="ltr" href={'mailto:' + contactEmail}><V8Icon name="mail" />{contactEmail}</a>}
+            <a dir="ltr" lang="en" href={linkedIn}><V8Icon name="network" />LinkedIn<span>.com/in/abdullah-zordok</span></a>
+            <a dir="ltr" lang="en" href={github}><V8Icon name="brand" />GitHub<span>.com/abdullah-zordok</span></a>
+          </div>
         </div>
         <CVArtwork />
       </section>
-      <p className="cv-notice">{t.notice}</p>
-      <div className="cv-layout">
-        <div role="group" aria-label={t.sections} className="cv-filters">
-          {filters.map(key => <button key={key} type="button" aria-pressed={key === filter}
-            onClick={() => updateView({ filter: key === 'all' ? null : key })}>
-            {t[key]}<V8Icon name="arrow" className="v8-flip" />
-          </button>)}
-        </div>
-        <div className="cv-sections" aria-live="polite">
-          {entry('experience')}
-          <section className="cv-entry" data-place="skills" data-reveal data-collapsed={filter !== 'all' && filter !== 'skills'}>
-            <h2><V8Icon name="brand" size={24} />{t.skills}</h2>
-            {t.skillGroups.map((name, i) => <div className="cv-skills" key={name}>
-              <h3>{name}</h3><span>{i ? t.tool : t.skill}</span>
-            </div>)}
-          </section>
-          {entry('education')}
-          <a className="cv-home" href={v8Base[locale]}><V8Icon name="arrow" className="v8-back-icon" />{t.back}</a>
-        </div>
-      </div>
+      <CVSections label={t.sections} labels={{ all, experience, projects, skills, education }} entries={{
+        experience: <>
+          <article className="cv-timeline">
+            <div className="cv-meta">
+              <h3><bdi lang="en">FoxMind Tech Ltd</bdi> · {t.companyRole}</h3>
+              <span>{t.period}</span>
+            </div>
+            <CVDetails section="experience" label={t.duties}>{t.experienceNote}</CVDetails>
+          </article>
+          <article className="cv-timeline">
+            <h3>{t.freelance}</h3>
+            <p>{t.freelanceNote}</p>
+          </article>
+        </>,
+        projects: <SelectedProjects locale={locale} />,
+        skills: cvSkills.map(group => <div className="cv-skills" key={group.en}>
+          <h3>{group[locale]}</h3>
+          {group.description ? <span>{group.description[locale]}</span> : <span dir="ltr" lang="en">{group.tools}</span>}
+        </div>),
+        education: <div className="cv-timeline">
+          <h3>{t.school}</h3>
+          <CVDetails section="education" label={t.courses}>{t.educationNote}</CVDetails>
+        </div>,
+      }}>
+        <a className="cv-home" href={v8Base[locale]}><V8Icon name="arrow" className="v8-back-icon" />{t.back}</a>
+      </CVSections>
       <SectionReveals />
     </main>
     <V8Footer locale={locale} />
   </div>;
 }
-

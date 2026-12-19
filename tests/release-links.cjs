@@ -6,7 +6,9 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
 
 async function verify() {
   for (const lang of ['en', 'ar']) {
-    const file = '/cv/sample-' + lang + '.pdf';
+    const file = '/cv/abdullah-zordok-cv-' + lang + '.pdf';
+    const legacy = await fetch(base + '/cv/sample-' + lang + '.pdf', { method: 'HEAD' });
+    assert.equal(legacy.url, base + file);
     const response = await fetch(base + file);
     assert.equal(response.status, 200);
     assert.match(response.headers.get('content-type'), /application\/pdf/);
@@ -16,6 +18,11 @@ async function verify() {
     assert.equal(pdf.match(/\/Type\s*\/Page\b/g)?.length, 1);
     assert(pdf.includes('/Lang (' + lang + ')'));
     assert(pdf.includes('/StructTreeRoot'));
+    assert.doesNotMatch(pdf, /https?:\/\/(localhost|127\.0\.0\.1)/);
+    for (const id of ['masarifi', 'flowdesk', 'storepilot', 'daar']) {
+      const project = projects.find(p => p.id === id);
+      assert(pdf.includes(project.appStore || project.url));
+    }
     const box = pdf.match(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)/);
     assert(box && Math.abs(Number(box[1])-595)<2 && Math.abs(Number(box[2])-842)<2);
     console.log(file, bytes.length, 'bytes, tagged A4, language OK');
