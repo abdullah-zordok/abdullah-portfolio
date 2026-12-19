@@ -17,7 +17,10 @@ export function V8Home({ locale }: { locale: Locale }) {
       <section className="v8-hero-band">
         <div className="v8-wrap v8-hero">
           <div className="v8-hero-copy" data-place="intro">
-            <p className="v8-role"><span className="v8-dot" />{identity.role}</p>
+            <p className="v8-role">
+              <span className="v8-dot" />
+              <span><bdi>{identity.role}</bdi> · {identity.experience}</span>
+            </p>
             <h1 className="v8-name">{identity.first}{rtl ? ' ' : <br />}<span className="v8-last">{identity.last}<Scribble flip={rtl} /></span></h1>
             <p className="v8-bio">{identity.bio.map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</p>
             <div className="v8-actions">

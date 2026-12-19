@@ -4,6 +4,7 @@ type Identity = {
   first: string;
   last: string;
   role: string;
+  experience: string;
   bio: string[];
   footerName: string;
 };
@@ -13,19 +14,21 @@ export const identities: Record<Locale, Identity> = {
   ar: {
     first: 'عبدالله', last: 'زردق', footerName: 'عبدالله زردق',
     role: 'مطوّر Full-Stack',
+    experience: '٥ سنين خبرة',
     bio: [
-      'بطوّر للشركات مواقع ومتاجر إلكترونية وأنظمة لإدارة ',
-      'المبيعات والتحصيل',
-      '. وبدمج الذكاء الاصطناعي عشان أوفّر على فريقك وقت وتكلفة إدخال البيانات يدويًا.',
+      'بساعد الشركات وأصحاب المشاريع ',
+      'يوفّروا وقت وفلوس',
+      '. ببني مواقع ومتاجر وأنظمة مخصّصة، وبدمج الذكاء الاصطناعي لأتمتة المهام وتحليل البيانات.',
     ],
   },
   en: {
     first: 'Abdullah', last: 'Zordok', footerName: 'Abdullah Zordok',
     role: 'Full-Stack Developer',
+    experience: '5 years',
     bio: [
-      'I build websites, online stores and systems that help businesses ',
-      'track sales and collect payments',
-      '. I use AI to cut the time and cost of manual data entry.',
+      'I help businesses ',
+      'save time and cut costs',
+      ' with websites, online stores and custom software. I use AI to automate routine tasks and analyze data.',
     ],
   },
 };
