@@ -12,8 +12,11 @@ import { ThemeToggle } from '@/components/theme-toggle';
 
 /** Boxed full-width header. Section links use `prefix` ('' on the home page, the home path elsewhere). */
 export function V8Header({ locale, prefix, switchHref, active }: { locale: Locale; prefix: string; switchHref: string; active?: string }) {
-  // Give the portrait the first request on home. Inner pages lead with typography.
-  if (prefix) preload('/fonts/alexandria/alexandria.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  // On narrow homepages, let the portrait load before the font competes for bandwidth.
+  preload('/fonts/alexandria/alexandria.woff2', {
+    as: 'font', type: 'font/woff2', crossOrigin: 'anonymous',
+    media: prefix ? undefined : '(min-width: 820px)',
+  });
   const query = useViewOptions().toString();
   const t = v8Copy[locale];
   const [open, setOpen] = useState(false);
@@ -46,16 +49,26 @@ export function V8Header({ locale, prefix, switchHref, active }: { locale: Local
   useEffect(() => {
     previous.current = window.scrollY;
     const sections = prefix ? [] : t.nav.map(item => document.getElementById(item.id));
+    let currentId: string | undefined;
     function update() {
       const y = window.scrollY;
+      if (!prefix) {
+        const line = innerHeight * .38;
+        let id = '';
+        for (const el of sections) {
+          if (!el) continue;
+          if (el.getBoundingClientRect().top >= line) break;
+          id = el.id;
+        }
+        if (location.hash === '#contact' && y + innerHeight >= document.documentElement.scrollHeight - 1) id = 'contact';
+        if (id !== currentId) {
+          currentId = id;
+          setSection(id);
+        }
+      }
       if (Math.abs(y - previous.current) > 4 || y < 120) {
         header.current?.classList.toggle('away', !open && y > previous.current && y > 120);
         previous.current = y;
-      }
-      if (!prefix) {
-        const current = sections.filter(el => el && el.getBoundingClientRect().top < innerHeight * 0.38).pop();
-        setSection(location.hash === '#contact' && y + innerHeight >= document.documentElement.scrollHeight - 1
-          ? 'contact' : current?.id ?? '');
       }
     }
     update();

@@ -14,7 +14,21 @@ async function verifyHomepage() {
   try {
     // Desktop, English
     const page = await open({ width: 1440, height: 900 });
+    const checkPortrait = async p => {
+      const portrait = await p.locator('.v8-photo img').evaluate(async img => {
+        await img.decode();
+        return {
+          path: new URL(img.currentSrc).pathname,
+          count: performance.getEntriesByType('resource').filter(r => r.name === img.currentSrc).length,
+          priority: img.fetchPriority,
+        };
+      });
+      assert.match(portrait.path, /\.webp$/);
+      assert.equal(portrait.count, 1, 'Load the selected portrait only once');
+      assert.equal(portrait.priority, 'high');
+    };
     const response = await page.goto(base + '/', { waitUntil: 'networkidle' });
+    await checkPortrait(page);
     assert.equal(response.status(), 200, 'Homepage must serve');
     await page.getByRole('heading', { level: 1, name: /abdullah.*zordok/i }).waitFor();
     for (const id of ['work', 'feedback', 'services', 'contact']) assert.equal(await page.locator('#' + id).count(), 1, 'Missing section: ' + id);
@@ -40,6 +54,7 @@ async function verifyHomepage() {
     // Phone: first project row above the fold, menu behaviour
     const phone = await open({ width: 390, height: 844 }, { hasTouch: true, isMobile: true });
     await phone.goto(base + '/', { waitUntil: 'networkidle' });
+    await checkPortrait(phone);
     assert.equal(await phone.evaluate(() => performance.getEntriesByType('resource')
       .filter(entry => decodeURIComponent(entry.name).includes('/desktop.jpg')).length), 0);
     const trigger = phone.locator('.v8-menu-btn');

@@ -14,6 +14,19 @@
   size-adjust: 113.5%;
 }
 .site-fonts { font-family: Alexandria, 'Alexandria Fallback', sans-serif }
+/* Only the introduction needs adjusted fallback metrics on the homepage. */
+.v8-home { font-family: Alexandria, Arial, sans-serif }
+/* Arabic Arial has a narrower average advance than its Latin counterpart. */
+@font-face {
+  font-family: 'Alexandria Arabic Fallback';
+  src: local('Arial');
+  size-adjust: 139.5%;
+  ascent-override: 69.39%;
+  descent-override: 17.99%;
+  line-gap-override: 0%;
+}
+.v8-home[lang=ar] .v8-bio { font-family: Alexandria, 'Alexandria Arabic Fallback', sans-serif }
+.v8-home[lang=en] .v8-bio { font-family: Alexandria, 'Alexandria Fallback', sans-serif }
 /* Portfolio — scoped to .v8. Colour rule: blue = usable, blue tint = reacting, yellow = hand-drawn only. */
 .v8{--paper:#FFFFFF;--surface:#fff;--ink:#233248;--outline:#647990;--depth:#a9bed2;--muted:#5C5F66;--line:#E3E3DC;--grid:#ECECE5;--blue:#0B84F3;--blue-text:#0970CF;--blue-tint:#EAF3FE;--yellow:#FFC83D;--media:#F1F1EC;
   min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:clip}
@@ -102,7 +115,7 @@
 }
 .v8-photo{position:absolute;inset:0 14%;overflow:hidden;border-radius:0 0 50% 50% / 0 0 42.37% 42.37%}
 .v8-photo-in{position:absolute;left:-33%;top:-49.1%;width:174%;aspect-ratio:2/3}
-.v8-photo-in img{filter:drop-shadow(.65cqw 0 white) drop-shadow(-.65cqw 0 white) drop-shadow(0 -.65cqw white)}
+.v8-photo-in img{position:absolute;inset:0;width:100%;height:100%}
 .v8-portrait::after{content:'';clip-path:inset(39% 0 0);pointer-events:none}
 .v8-strokes{position:absolute;top:3%;right:15%;width:15%;height:auto;scale:-1 1}
 .v8-strokes--low{top:auto;right:auto;bottom:12%;left:9%;width:12%;rotate:7deg;scale:none}

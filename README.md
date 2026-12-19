@@ -14,6 +14,7 @@ Run `npm test` and `npm run typecheck`. With the production server running, use 
 
 ## Replace content later
 
+- After replacing `public/media/owner-portrait/portrait-cutout-full.png`, run `node scripts/prepare-portrait.cjs` and include the new WebP sizes in `src/assets/portrait`. The homepage serves these directly from the static build.
 - Edit bilingual labels in `src/data/portfolio-v8.ts` and project data in `src/data/work.ts`. The first six projects appear on the homepage. Run `npm run test:work` against a running server to check the archive and both languages.
 - Cards and detail banners share `public/work/<id>/detail.svg` and the colors in `src/components/v8/project-palette.css`. The gallery keeps original resolution for the zoom dialog.
 - The site uses a variable Alexandria subset for Arabic and Latin. To rebuild from the original with FontTools and Brotli, run `python -m fontTools.subset public/fonts/alexandria/alexandria.ttf --unicodes=U+0020-007E,U+00A0-00FF,U+0600-0671,U+06F0-06F9,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF --flavor=woff2 --output-file=public/fonts/alexandria/alexandria.woff2`.
@@ -51,6 +52,7 @@ npm run test:performance
 - `npm run test:links -- --external` also checks the live demos and GitHub repositories with public GET requests. The default check only reads the sample downloads.
 - Set `CHROME_CHANNEL=chrome` to run with installed desktop Chrome, and `WEBKIT_EXECUTABLE` for a custom Playwright WebKit cache. These are simulations. A real iOS or Android screen reader still needs separate verification.
 - `test:performance` saves three local runs per page and device class in `.cache/phase5/performance.json`. These measurements are for comparing local builds. Field reporting requires actual visits and separate mobile and desktop 75th percentiles.
+- `npm run test:performance -- --home` limits the test to both homepages, runs five times per device class and saves `.cache/phase5/performance-home.json`. The last column is cumulative browser layout time in milliseconds.
 - `PortfolioMetrics` emits `portfolio:metric` browser events with a device class and either a Web Vital (LCP, INP or CLS) or a link action (open_project, live_demo or contact). A contact event means the contact link was activated. There is no persistence or network transport.
 
 ## Interactive sample CV

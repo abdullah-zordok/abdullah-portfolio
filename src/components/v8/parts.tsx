@@ -1,7 +1,14 @@
-import Image from 'next/image';
+import portraitSmall from '@/assets/portrait/384.webp';
+import portraitMedium from '@/assets/portrait/640.webp';
+import portraitLarge from '@/assets/portrait/750.webp';
+import portraitFull from '@/assets/portrait/832.webp';
 import { v8Copy, type Locale } from '@/data/portfolio-v8';
 import { contactEmail, identities } from '@/data/profile';
 import { Strokes, V8Icon } from './art';
+
+// The first visit can use a versioned static asset without a cold image transform.
+const portraitSources = [portraitSmall, portraitMedium, portraitLarge, portraitFull]
+  .map(image => `${image.src} ${image.width}w`).join(', ');
 
 /** Owner portrait: blue disc, cut-out photo whose head rises above it, yellow hand-drawn strokes. */
 export function Portrait({ locale }: { locale: Locale }) {
@@ -9,7 +16,9 @@ export function Portrait({ locale }: { locale: Locale }) {
     <div className="v8-disc" />
     <div className="v8-photo">
       <div className="v8-photo-in">
-        <Image src="/media/owner-portrait/portrait-cutout-full.png" alt={v8Copy[locale].portraitAlt} fill priority sizes="(max-width: 819px) 315px, 600px" />
+        <img src={portraitMedium.src} srcSet={portraitSources} sizes="(max-width: 819px) 315px, 600px"
+          fetchPriority="high" decoding="async" alt={v8Copy[locale].portraitAlt}
+          width={portraitMedium.width} height={portraitMedium.height} />
       </div>
     </div>
     <Strokes className="v8-strokes" />

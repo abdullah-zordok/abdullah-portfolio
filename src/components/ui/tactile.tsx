@@ -7,14 +7,15 @@ export function Tactile({ children, className = '', kind = 'button', limit: maxT
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   function tilt(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
-    const element = event.currentTarget;
-    const bounds = element.getBoundingClientRect();
-    const limit = maxTilt ?? (kind === 'button' ? 7 : 2.5);
-    const horizontal = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
-    const vertical = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+    if (event.pointerType !== 'mouse') return;
+    const { currentTarget: element, clientX, clientY } = event;
     cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
+      if (!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+      const bounds = element.getBoundingClientRect();
+      const limit = maxTilt ?? (kind === 'button' ? 7 : 2.5);
+      const horizontal = Math.max(-1, Math.min(1, (clientX - bounds.left) / bounds.width * 2 - 1));
+      const vertical = Math.max(-1, Math.min(1, (clientY - bounds.top) / bounds.height * 2 - 1));
       element.style.setProperty('--tilt-x', `${-vertical * limit}deg`);
       element.style.setProperty('--tilt-y', `${horizontal * limit}deg`);
     });

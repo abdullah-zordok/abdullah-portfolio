@@ -15,6 +15,25 @@ import { useEffect, useRef } from 'react';
 const BOIL_MS = 150;
 let nextSeed = 7;
 
+// Read every card's geometry before updating any SVG. Alternating reads and
+// writes forces a new layout for each frame in the project grid.
+type MeasureFrame = () => (() => void) | undefined;
+const measurements = new WeakMap<Element, MeasureFrame>();
+let frameObserver: ResizeObserver | undefined;
+
+function observeFrame(card: HTMLElement, measure: MeasureFrame) {
+  frameObserver ??= new ResizeObserver(entries => {
+    const updates = entries.map(entry => measurements.get(entry.target)?.());
+    for (const update of updates) update?.();
+  });
+  measurements.set(card, measure);
+  frameObserver.observe(card, { box: 'border-box' });
+  return () => {
+    frameObserver?.unobserve(card);
+    measurements.delete(card);
+  };
+}
+
 // Four slightly bowed lines and four rounded corners. Keep the vertices fixed
 // so the ink can move on hover without the card or its hit area moving.
 function makeFrame(w: number, h: number, depth: number, radius: number, seed: number) {
@@ -82,9 +101,11 @@ export function Sketch() {
       corner = radius;
       const pad = 8;
       // the svg box is set in CSS: 8px of bleed on each side plus the shadow depth below
-      svg.setAttribute('viewBox', `${-pad} ${-pad} ${w + pad * 2} ${h + depth + pad * 2}`);
-      draw();
-      card.dataset.sketch = 'on';
+      return () => {
+        svg.setAttribute('viewBox', `${-pad} ${-pad} ${w + pad * 2} ${h + depth + pad * 2}`);
+        draw();
+        card.dataset.sketch = 'on';
+      };
     };
 
     const motion = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)');
@@ -101,13 +122,12 @@ export function Sketch() {
     };
 
     // ResizeObserver delivers the initial measurement too.
-    const observer = new ResizeObserver(resize);
-    observer.observe(card, { box: 'border-box' });
+    const stopObserving = observeFrame(card, resize);
     motion.addEventListener('change', settle);
     card.addEventListener('pointerenter', boil);
     card.addEventListener('pointerleave', settle);
     return () => {
-      observer.disconnect();
+      stopObserving();
       motion.removeEventListener('change', settle);
       window.clearInterval(timer);
       card.removeEventListener('pointerenter', boil);

@@ -11,7 +11,7 @@ export function V8Home({ locale }: { locale: Locale }) {
   const t = v8Copy[locale];
   const identity = identities[locale];
   const rtl = locale === 'ar';
-  return <div className="v8" lang={locale} dir={rtl ? 'rtl' : 'ltr'} id="top">
+  return <div className="v8 v8-home" lang={locale} dir={rtl ? 'rtl' : 'ltr'} id="top">
     <V8Header locale={locale} prefix="" switchHref={v8Base[rtl ? 'en' : 'ar']} />
     <main id="main">
       <section className="v8-hero-band">

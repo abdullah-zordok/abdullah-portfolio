@@ -4,6 +4,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const base = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
 const folder = path.join(__dirname, '../.cache/phase5');
+const homeOnly = process.argv.includes('--home');
 
 async function measure(browser, route, mobile) {
   const page = await browser.newPage({
@@ -11,6 +12,7 @@ async function measure(browser, route, mobile) {
     isMobile:mobile, hasTouch:mobile, deviceScaleFactor:mobile ? 2 : 1, colorScheme:'light',
   });
   const session = await page.context().newCDPSession(page);
+  await session.send('Performance.enable');
   await session.send('Network.enable');
   await session.send('Network.setCacheDisabled',{cacheDisabled:true});
   if (mobile) {
@@ -51,6 +53,8 @@ async function measure(browser, route, mobile) {
       previews:resources.filter(item=>decodeURIComponent(item.name).includes('/desktop.jpg')).length,
     };
   });
+  const { metrics } = await session.send('Performance.getMetrics');
+  result.layoutMs = Math.round(metrics.find(item => item.name === 'LayoutDuration').value * 1000);
   await page.close();
   return result;
 }
@@ -60,13 +64,15 @@ async function measure(browser, route, mobile) {
   try {
     const results=[];
     await fs.mkdir(folder,{recursive:true});
-    for(let round=1;round<=3;round++){
-      for(const route of ['/ar','/ar/work','/ar/work/veloce','/ar/cv','/']) {
+    const routes = homeOnly ? ['/ar','/'] : ['/ar','/ar/work','/ar/work/veloce','/ar/cv','/'];
+    const file = path.join(folder, homeOnly ? 'performance-home.json' : 'performance.json');
+    for(let round=1;round<=(homeOnly ? 5 : 3);round++){
+      for(const route of routes) {
         for(const mobile of [false,true]){
           const row = { round,route,mobile,...await measure(browser,route,mobile) };
           results.push(row);
-          await fs.writeFile(path.join(folder,'performance.json'),JSON.stringify(results,null,2));
-          console.log(round,route,mobile?'mobile':'desktop',row.lcp,row.cls,row.bytes);
+          await fs.writeFile(file,JSON.stringify(results,null,2));
+          console.log(round,route,mobile?'mobile':'desktop',row.lcp,row.cls,row.bytes,row.layoutMs);
         }
       }
     }
