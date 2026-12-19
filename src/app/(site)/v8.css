@@ -473,10 +473,10 @@ html:has(.v8-gallery dialog[open]){overflow:hidden}
 @media(max-width:819px){.v8-project-title{gap:9px}.v8 .v8-project-title h1{font-size:clamp(24px,7.4vw,38px)}}
 .v8[lang=ar] .curl{inset-inline-end:-6%;top:29%}
 @media(max-width:359px){
-.v8-hero{padding-top:10px}.v8-portrait{--d:116px}
+.v8-hero{padding-block:10px 19px}.v8-portrait{--d:116px}
 .v8[lang=en] .v8-hero .v8-bio{font-size:14px;line-height:1.5;margin-inline:-4px}
-.v8[lang=en] .v8-hero{padding-bottom:21px}
-#work{padding-top:16px}
+.v8-home #work{padding-top:12px}
+.v8-home #work .v8-sec-head{margin-bottom:15px}
 .v8-actions{margin:13px 0 14px}
 }
 @media(min-width:820px) and (max-width:960px){.v8[lang=ar] .curl{inset-inline-end:-5%;width:16%}}

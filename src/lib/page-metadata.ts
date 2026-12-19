@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { Locale, WorkProject } from '@/data/portfolio-v8';
 import { cvCopy } from '@/data/cv';
+import { identities } from '@/data/profile';
 
 const origin = process.env.PORTFOLIO_SITE_URL?.trim();
 const socialLocales = { ar: 'ar_EG', en: 'en_US' };
@@ -20,11 +21,11 @@ const site = origin ? siteOrigin(origin) : null;
 export function pageMetadata(locale: Locale, page: 'home' | 'work' | 'cv' | WorkProject): Metadata {
   const ar = locale === 'ar';
   const brand = ar ? 'ملف الأعمال' : 'Portfolio';
+  const identity = identities[locale];
   const pages = {
     home: {
-      path: '', title: ar ? 'ملف الأعمال · مواقع ومتاجر' : 'Portfolio · Websites and stores',
-      description: ar ? 'تصفّح مشاريع مختارة، وشاهد تصميم كل موقع على الكمبيوتر والموبايل، وجرّب النسخة الحية.' :
-        'Browse selected websites and stores, compare desktop and mobile views and try the live projects.',
+      path: '', title: `${identity.footerName} · ${identity.role}`,
+      description: identity.bio.join(''),
     },
     work: {
       path: '/work', title: ar ? 'كل المشاريع · ملف الأعمال' : 'All projects · Portfolio',

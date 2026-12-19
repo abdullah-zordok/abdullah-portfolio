@@ -12,13 +12,21 @@ type Identity = {
 export const identities: Record<Locale, Identity> = {
   ar: {
     first: 'عبدالله', last: 'زردق', footerName: 'عبدالله زردق',
-    role: 'مطوّر مواقع وتطبيقات',
-    bio: ['بساعد الناس والشركات ', 'يختصروا خطوات يومية', '، من تسجيل مصروف بالصوت لمتابعة مبيعات متجر.'],
+    role: 'مطوّر Full-Stack',
+    bio: [
+      'بطوّر للشركات مواقع ومتاجر إلكترونية وأنظمة لإدارة ',
+      'المبيعات والتحصيل',
+      '. وبدمج الذكاء الاصطناعي عشان أوفّر على فريقك وقت وتكلفة إدخال البيانات يدويًا.',
+    ],
   },
   en: {
     first: 'Abdullah', last: 'Zordok', footerName: 'Abdullah Zordok',
     role: 'Full-Stack Developer',
-    bio: ['I build tools that ', 'simplify daily tasks', ', from logging expenses by voice to tracking store sales.'],
+    bio: [
+      'I build websites, online stores and systems that help businesses ',
+      'track sales and collect payments',
+      '. I use AI to cut the time and cost of manual data entry.',
+    ],
   },
 };
 export const projectRoles: Record<string, Partial<Record<Locale, string>>> = {};
