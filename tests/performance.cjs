@@ -5,6 +5,7 @@ const path = require('node:path');
 const base = new URL(process.env.PREVIEW_URL || 'http://127.0.0.1:3000');
 const folder = path.join(__dirname, '../.cache/phase5');
 const homeOnly = process.argv.includes('--home');
+const vitals = process.argv.includes('--vitals');
 
 async function measure(browser, route, mobile) {
   const page = await browser.newPage({
@@ -25,7 +26,10 @@ async function measure(browser, route, mobile) {
     window.trace = { lcp:0, cls:0 };
     let start=-Infinity, previous=-Infinity, score=0;
     new PerformanceObserver(list=>{
-      for(const e of list.getEntries()) trace.lcp=Math.round(e.startTime);
+      for(const e of list.getEntries()) {
+        trace.lcp=Math.round(e.startTime);
+        trace.element=e.element?.tagName+' '+(e.element?.className || e.url);
+      }
     }).observe({type:'largest-contentful-paint',buffered:true});
     new PerformanceObserver(list=>{
       for(const e of list.getEntries()) {
@@ -39,6 +43,10 @@ async function measure(browser, route, mobile) {
         trace.cls=Math.max(trace.cls,score);
       }
     }).observe({type:'layout-shift',buffered:true});
+    new PerformanceObserver(list=>{
+      for(const e of list.getEntries()) if(e.interactionId)
+        trace.click=Math.max(trace.click||0,e.duration);
+    }).observe({type:'event',durationThreshold:16,buffered:true});
   });
   const response = await page.goto(new URL(route,base).href,{waitUntil:'networkidle',timeout:45000});
   if(!response.ok()) throw Error(route+' '+response.status());
@@ -55,6 +63,15 @@ async function measure(browser, route, mobile) {
   });
   const { metrics } = await session.send('Performance.getMetrics');
   result.layoutMs = Math.round(metrics.find(item => item.name === 'LayoutDuration').value * 1000);
+  if(vitals) {
+    result.element=await page.evaluate(()=>trace.element);
+    result.large=await page.evaluate(()=>performance.getEntriesByType('resource')
+      .filter(e=>e.transferSize>12000).map(e=>[new URL(e.name).pathname, e.transferSize,Math.round(e.startTime)]));
+    await page.locator('.theme-toggle:visible').first().click({timeout:3000});
+    await page.waitForSelector('html[data-theme=dark]',{state:'attached',timeout:3000});
+    await page.waitForTimeout(300);
+    result.themeMs=await page.evaluate(()=>trace.click??null);
+  }
   await page.close();
   return result;
 }
@@ -64,8 +81,9 @@ async function measure(browser, route, mobile) {
   try {
     const results=[];
     await fs.mkdir(folder,{recursive:true});
-    const routes = homeOnly ? ['/ar','/'] : ['/ar','/ar/work','/ar/work/veloce','/ar/cv','/'];
-    const file = path.join(folder, homeOnly ? 'performance-home.json' : 'performance.json');
+    const routes = vitals ? ['/ar','/ar/services','/ar/services/n8n-automation','/'] :
+      homeOnly ? ['/ar','/'] : ['/ar','/ar/work','/ar/work/veloce','/ar/cv','/'];
+    const file = path.join(folder, vitals ? 'vitals.json' : homeOnly ? 'performance-home.json' : 'performance.json');
     for(let round=1;round<=(homeOnly ? 5 : 3);round++){
       for(const route of routes) {
         for(const mobile of [false,true]){

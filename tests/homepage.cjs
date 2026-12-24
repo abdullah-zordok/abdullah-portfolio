@@ -12,6 +12,13 @@ async function verifyHomepage() {
     return page;
   };
   try {
+    const checkWhatsApp = async p => {
+      for (const area of ['.v8-actions', '#contact']) {
+        const link = p.locator(area).getByRole('link', { name: /واتساب|WhatsApp/ });
+        assert.equal(await link.getAttribute('href'), 'https://wa.me/966544069689');
+        assert.equal(await link.getAttribute('data-metric'), 'contact');
+      }
+    };
     // Desktop, English
     const page = await open({ width: 1440, height: 900 });
     const checkPortrait = async p => {
@@ -29,10 +36,14 @@ async function verifyHomepage() {
     };
     const response = await page.goto(base + '/', { waitUntil: 'networkidle' });
     await checkPortrait(page);
+    await checkWhatsApp(page);
     assert.equal(response.status(), 200, 'Homepage must serve');
     await page.getByRole('heading', { level: 1, name: /abdullah.*zordok/i }).waitFor();
     for (const id of ['work', 'feedback', 'services', 'contact']) assert.equal(await page.locator('#' + id).count(), 1, 'Missing section: ' + id);
-    assert.equal(await page.locator('video, iframe, audio').count(), 0, 'No media players until real files exist');
+    assert.equal(await page.locator('video, iframe, audio').count(), 5);
+    assert.deepEqual(await page.locator('#feedback video[preload="none"]:not([autoplay])').evaluateAll(
+      videos => videos.map(video => video.getAttribute('src'))
+    ), ['/reviews/expense-ai.mp4', '/reviews/dashboard-original.mp4', '/reviews/speed.mp4', '/reviews/marketing.mp4', '/reviews/delivery.mp4']);
     const primary = page.locator('.v8-btn--primary[href="#work"]');
     assert.equal(await primary.evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)', 'Primary button text must be visible');
     assert.equal(await page.locator('.v8-nav a[href="#services"]').count(), 1, 'Services must be in the header');
@@ -94,6 +105,7 @@ async function verifyHomepage() {
     // Arabic
     const ar = await open({ width: 390, height: 844 });
     assert.equal((await ar.goto(base + '/ar', { waitUntil: 'networkidle' })).status(), 200);
+    await checkWhatsApp(ar);
     assert.equal(await ar.locator('.v8').getAttribute('dir'), 'rtl');
     assert.equal((await ar.goto(base + '/ar/work/atlas', { waitUntil: 'networkidle' })).status(), 200);
     assert.ok(await ar.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Arabic project page overflows');
@@ -138,4 +150,3 @@ async function verifyHomepage() {
 }
 
 verifyHomepage().catch(error => { console.error(error); process.exit(1); });
-

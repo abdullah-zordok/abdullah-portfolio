@@ -1,7 +1,7 @@
 import { SectionReveals } from '@/components/motion/section-reveals';
 import { cvCopy, cvProjects, cvSkills } from '@/data/cv';
 import { v8Base, v8WorkHref, type Locale } from '@/data/portfolio-v8';
-import { contactEmail, identities, linkedIn } from '@/data/profile';
+import { contactEmail, identities, linkedIn, github } from '@/data/profile';
 import { projects } from '@/data/work';
 import { V8Header } from './header';
 import { V8Footer } from './parts';
@@ -52,7 +52,6 @@ export function CVPage({ locale }: { locale: Locale }) {
   const rtl = locale === 'ar';
   const t = cvCopy[locale];
   const { all, experience, skills, education, projects } = t;
-  const github = 'https://github.com/abdullah-zordok';
 
   return <div id="top" className="v8 cv-page" dir={rtl ? 'rtl' : 'ltr'} lang={locale}>
     <V8Header locale={locale} prefix={v8Base[locale]} switchHref={rtl ? '/cv' : '/ar/cv'} active="cv" />

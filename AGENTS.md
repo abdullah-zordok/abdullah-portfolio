@@ -24,3 +24,21 @@ DESIGN.md describes the system. The sections below are earlier history.
 ## Earlier design revision (superseded by v8.2)
 
 The latest requested homepage design uses a typography-led hero with contact-link slots. The owner will add a portrait later. Use a simple full-width header with plain navigation, a thin separator and a small blue top line. Simplify the earlier Remotion styling with lighter borders and less physical depth while retaining tactile buttons, subtle card tilt, short reveals, touch feedback and reduced-motion support. Use Cairo for Arabic and Space Grotesk for English. Projects show only a placeholder logo and name, linking to a simple project detail page with information and a project-link slot. Client feedback supports screenshot, video and audio layouts. Include a Services header link to its section. The latest storyboard is `docs/design/portfolio-storyboard-v3.png`. This revision is currently a design proposal awaiting implementation. All unsupplied content stays clearly labeled placeholder.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

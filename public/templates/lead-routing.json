@@ -1,0 +1,72 @@
+{
+  "name": "Quote request routing | Abdullah Zordok",
+  "active": false,
+  "nodes": [
+    {
+      "id": "04f4117e-0121-4edc-a5e8-3105c0031000",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "04f4117e-0121-4edc-a5e8-3105c0031001",
+      "name": "Sample data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const records = [\n  {\n    \"request\": \"Q1\",\n    \"topic\": \"integration\",\n    \"contactReady\": true\n  },\n  {\n    \"request\": \"Q2\",\n    \"topic\": \"booking\",\n    \"contactReady\": true\n  },\n  {\n    \"request\": \"Q3\",\n    \"topic\": \"booking\",\n    \"contactReady\": false\n  },\n  {\n    \"request\": \"Q1\",\n    \"topic\": \"integration\",\n    \"contactReady\": true\n  }\n];\nreturn records.map(json=>({json}));"
+      }
+    },
+    {
+      "id": "04f4117e-0121-4edc-a5e8-3105c0031002",
+      "name": "Check batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Sample batch only. No persistent writes or outgoing messages.\nfunction route(items) {\n  const seen = new Map();\n  return items.map(({json:r},i)=>{\n    const id=typeof r.request==='string'?r.request.trim():'';\n    const topic=typeof r.topic==='string'?r.topic.trim().toLowerCase():'';\n    const team=topic==='integration'?'automation':topic==='booking'?'web':'review';\n    const signature=JSON.stringify([topic,r.contactReady]);\n    let queue='review';\n    if(id && seen.has(id)){\n      if(seen.get(id)===signature) queue='skip';\n    }else if(id && r.contactReady===true && team!=='review'){\n      seen.set(id,signature);\n      queue=team;\n    }\n    return {json:{request:id,queue},pairedItem:{item:i}};\n  });\n}\nreturn route($input.all());"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Check batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

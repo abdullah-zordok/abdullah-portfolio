@@ -18,20 +18,10 @@ export const v8Copy = {
     workEyebrow: 'Work', workTitle: ['Selected ', 'work', '.'] as const,
     allWork: 'All projects', allTitle: ['All ', 'projects', '.'] as const,
     home: 'Back home',
-    feedbackEyebrow: 'Feedback', feedbackTitle: ['Client ', 'feedback', '.'] as const, feedbackNote: 'No files yet',
-    feedback: [
-      { kind: 'image', tag: 'Image', title: 'Screenshot placeholder', note: 'Image will be added later' },
-      { kind: 'audio', tag: 'Audio', title: 'Audio placeholder', note: 'Recording will be added later' },
-      { kind: 'video', tag: 'Video', title: 'Video placeholder', note: 'Video will be added later' },
-    ] as const,
-    servicesEyebrow: 'Services', servicesTitle: ['How I can ', 'help', ''] as const,
-    services: [
-      ['Websites & stores', 'I speed up apps and stores and make buying easier. DAAR lets shoppers check the fit before ordering.'],
-      ['AI & automation', 'I automate routine tasks so teams get more done. In Masarifi, AI turns a voice note into an expense you can review.'],
-      ['Connected systems', 'I bring sales and costs together so your team can see each product’s margin, as in StorePilot.'],
-    ],
+    feedbackEyebrow: 'Feedback', feedbackTitle: ['Client ', 'feedback', '.'] as const,
+    servicesEyebrow: 'Services', servicesTitle: ['What do you ', 'need', '?'] as const,
     ctaTitle: 'Ready to start?',
-    ctaNote: 'Send me a couple of lines about your idea and your goal. We’ll work out what to build first within your budget.',
+    ctaNote: 'Tell me what you want to build or where your team is losing time. If you already have a site or app, send the link so we can pick a starting point.',
     ctaLinkedIn: 'Message me on LinkedIn', ctaEmail: 'Email me your idea',
     footerName: 'Name placeholder', backToTop: 'Back to top',
     back: 'Back to projects', category: 'Project type', stack: 'Technologies',
@@ -51,20 +41,10 @@ export const v8Copy = {
     workEyebrow: 'الأعمال', workTitle: ['مشاريع ', 'مختارة', ''] as const,
     allWork: 'كل المشاريع', allTitle: ['كل ', 'المشاريع', ''] as const,
     home: 'العودة للرئيسية',
-    feedbackEyebrow: 'الآراء', feedbackTitle: ['آراء ', 'العملاء', ''] as const, feedbackNote: 'لا توجد ملفات بعد',
-    feedback: [
-      { kind: 'image', tag: 'صورة', title: 'لقطة شاشة', note: 'مكان مؤقت للصورة' },
-      { kind: 'audio', tag: 'صوت', title: 'تسجيل صوتي', note: 'مكان مؤقت للتسجيل' },
-      { kind: 'video', tag: 'فيديو', title: 'فيديو', note: 'مكان مؤقت للفيديو' },
-    ] as const,
-    servicesEyebrow: 'الخدمات', servicesTitle: ['إزاي أقدر ', 'أساعدك', '؟'] as const,
-    services: [
-      ['مواقع ومتاجر', 'بسرّع التطبيقات والمتاجر وبسهّل الشراء. في دَار، العميل بيتأكّد إن الأثاث مناسب لمساحته قبل الطلب.'],
-      ['الذكاء الاصطناعي', 'بزوّد إنتاجية فريقك بأتمتة المهام المتكرّرة. في مصاريفي، المساعد بيحوّل كلامك لمصروف تراجعه وتحفظه.'],
-      ['أنظمة متكاملة', 'بربط المبيعات بالتكاليف في لوحة واحدة زي StorePilot، عشان فريقك يعرف هامش ربح كل منتج.'],
-    ],
+    feedbackEyebrow: 'الآراء', feedbackTitle: ['آراء ', 'العملاء', ''] as const,
+    servicesEyebrow: 'الخدمات', servicesTitle: ['محتاج ', 'إيه', '؟'] as const,
     ctaTitle: 'نبدأ مشروعك؟',
-    ctaNote: 'احكيلي عن فكرتك وهدفك في سطرين. هنحدّد سوا أول خطوة تناسب ميزانيتك.',
+    ctaNote: 'احكيلي عايز تبني إيه أو إيه اللي معطّل شغلك. لو عندك موقع أو تطبيق، ابعتلي لينكه ونحدّد سوا أنسب خطوة نبدأ بيها.',
     ctaLinkedIn: 'كلّمني على LinkedIn', ctaEmail: 'ابعتلي فكرتك بالإيميل',
     footerName: 'اسم مؤقت', backToTop: 'لأعلى',
     back: 'العودة للمشاريع', category: 'نوع المشروع', stack: 'التقنيات المستخدمة',
@@ -76,4 +56,3 @@ export const v8Copy = {
 };
 
 export type V8Copy = (typeof v8Copy)['en'] | (typeof v8Copy)['ar'];
-

@@ -60,14 +60,14 @@ function makeFrame(w: number, h: number, depth: number, radius: number, seed: nu
   return { shadow: path(depth, h + depth - 1), line: path(1, h - 1) };
 }
 
-export function Sketch() {
+export function Sketch({ trace = false }: { trace?: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const svg = svgRef.current;
     const card = svg?.parentElement;
     if (!svg || !card) return;
-    const [shade, fill, line] = svg.querySelectorAll('path');
+    const [shade, fill, line, highlight] = svg.querySelectorAll('path');
     const baseSeed = (nextSeed += 13);
     const frames: ReturnType<typeof makeFrame>[] = [];
     let geometry = '';
@@ -82,6 +82,7 @@ export function Sketch() {
       shade.setAttribute('d', frame.shadow);
       fill.setAttribute('d', frame.line);
       line.setAttribute('d', frame.line);
+      highlight?.setAttribute('d', frame.line);
     };
 
     const resize = () => {
@@ -140,5 +141,6 @@ export function Sketch() {
     <g className="sk-shadow-g"><path className="sk-shadow" /></g>
     <path className="sk-fill" />
     <path className="sk-line" strokeWidth={2.4} />
+    {trace && <path className="review-trace" pathLength="1" fill="none" />}
   </svg>;
 }

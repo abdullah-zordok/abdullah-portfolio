@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 3000",
     "build": "next build",
+    "build:cloudflare": "node scripts/build-cloudflare.cjs",
     "start": "next start --hostname 127.0.0.1 --port 3000",
     "typecheck": "tsc --noEmit",
     "test": "node docs/prototypes/board-sequence.test.mjs",
@@ -16,6 +17,8 @@
     "test:metrics": "node tests/metrics.cjs",
     "test:performance": "node tests/performance.cjs",
     "test:sharing": "node tests/sharing.cjs",
+    "test:search": "node tests/search.cjs",
+    "test:visibility": "node tests/visibility.cjs",
     "test:links": "node tests/release-links.cjs",
     "render:share": "node scripts/render-share.cjs",
     "test:owner-preview": "node tests/owner-preview.cjs"

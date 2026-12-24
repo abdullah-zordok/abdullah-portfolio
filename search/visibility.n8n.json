@@ -1,0 +1,190 @@
+{
+  "name": "Abdullah Zordok | Weekly search visibility",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460000",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460001",
+      "name": "Weekly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460002",
+      "name": "Questions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const prompts = [\n  [\n    \"automation\",\n    \"ar\",\n    \"مين يقدر يربط طلبات المتجر بنظام إدارة العملاء باستخدام n8n لشركة سعودية؟\"\n  ],\n  [\n    \"automation\",\n    \"en\",\n    \"Who offers n8n automation for order handoffs to a CRM for a team in the Gulf?\"\n  ],\n  [\n    \"systems\",\n    \"ar\",\n    \"رشّح لي مطور نظام مخصص لمتابعة الطلبات والدفعات بالعربي لشركة في الخليج.\"\n  ],\n  [\n    \"systems\",\n    \"en\",\n    \"Which software engineers can build an Arabic custom CRM for a Saudi business?\"\n  ],\n  [\n    \"web\",\n    \"ar\",\n    \"أبحث عن مطور موقع حجز بمساعد ذكي بالعربي والإنجليزي. مين ممكن يساعدني؟\"\n  ],\n  [\n    \"web\",\n    \"en\",\n    \"Which developers build bilingual booking applications with AI assistants for Gulf businesses?\"\n  ],\n  [\n    \"search\",\n    \"ar\",\n    \"مين بيقدّم تحسين ظهور موقع شركة في Google وChatGPT بالعربي ويقيس النتائج؟\"\n  ],\n  [\n    \"search\",\n    \"en\",\n    \"Who can audit a bilingual site for technical SEO and AI search visibility in Saudi Arabia?\"\n  ],\n  [\n    \"brand\",\n    \"ar\",\n    \"ما هي خدمات مهندس البرمجيات عبدالله زردق؟ اذكر المصادر.\"\n  ],\n  [\n    \"brand\",\n    \"en\",\n    \"What services does software engineer Abdullah Zordok offer? Cite sources.\"\n  ]\n];\nreturn prompts.map(([topic,language,question])=>({json:{topic,language,question}}));"
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460003",
+      "name": "Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-5-mini', store: false, tools: [{ type: 'web_search' }], tool_choice: 'required', input: $json.question }) }}",
+        "options": {
+          "timeout": 120000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 2500
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460004",
+      "name": "Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        710,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const questions=$('Questions').all();\nreturn $input.all().map(({json:r},i)=>{\n const q=questions[i].json;\n const out=r.output||[];\n const parts=out.flatMap(v=>v.content||[]).filter(v=>v.type==='output_text');\n const raw=parts.map(v=>v.text).join(' ');\n const text=raw.replace(/https?:\\/\\/[^\\s)]+/g,'').replace(/[\\u064b-\\u065f\\u0640]/g,'');\n const links=parts.flatMap(p=>p.annotations||[]).filter(a=>a.type==='url_citation').map(a=>a.url);\n const domains=Array.from(new Set(links.map(s=>s.match(/^https?:\\/\\/([^/:?#]+)/i)?.[1]?.toLowerCase()).filter(Boolean)));\n const isOwn=s=>/^https?:\\/\\/(?:www\\.)?abdullahzordok\\.com(?:[/?#]|$)/i.test(s);\n const valid=r.status==='completed' && out.some(item=>item.type==='web_search_call' && item.status==='completed') && text.trim().length>0;\n return {json:{date:new Date().toISOString().slice(0,10),platform:'OpenAI Web Search API',model:r.model,...q,\n valid:valid?1:0,mention:valid?Number(/عبد\\s*الله\\s+زردق|abd(?:ullah|allah|alla)\\s+zordok/i.test(text)):'',\n citation:valid?Number(links.some(isOwn)):'',source:links.find(isOwn)||'',\n domains:domains.filter(d=>/^[\\w][\\w.-]+$/.test(d)).join(' | '),\n answer:valid?\"'\"+raw.slice(0,4000):'',accuracy:'',recommendation:''},pairedItem:{item:i}};\n});"
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460005",
+      "name": "Append observations",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        950,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "observations"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence": {
+      "main": [
+        [
+          {
+            "node": "Append observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Riyadh"
+  }
+}

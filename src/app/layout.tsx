@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: 'Portfolio — Design Foundation',
   description: 'Bilingual portfolio design foundation. Personal details are placeholders.',
   robots: { index: false, follow: false },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {},
+  },
 };
 
 const directionContract = `<!-- THESIS: A typography-led bilingual portfolio with Remotion-style physical edges.

@@ -85,8 +85,8 @@ async function verify() {
       await switchAt(page, '#project-aura', '/ar');
       await switchAt(page, '.v8-fb:nth-child(2)', '/');
       assert.equal(await tiles.count(), 11);
-      await switchAt(page, '.v8-svc:nth-child(2)', '/ar');
-      await switchAt(page, '.v8-svc:nth-child(2)', '/');
+      await switchAt(page, '.offer-web', '/ar');
+      await switchAt(page, '.offer-web', '/');
       await switchAt(page, '#contact', '/ar');
 
       await page.goto(base + '/ar/work');

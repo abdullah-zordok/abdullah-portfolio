@@ -66,10 +66,23 @@ async function verify() {
         });
         assert(fits, locale + ' header at ' + width);
       }
-      for (const route of ['/work', '/work/veloce', '/cv']) {
+      for (const route of ['/services', '/work', '/work/veloce', '/cv']) {
         await page.goto(base + locale + route);
         await theme(page, true);
         assert.equal(await page.locator('.v8').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(22, 24, 27)');
+        if (route === '/services') {
+          const card = page.locator('.offer-details .offer').first();
+          const color = () => card.locator('.sk-fill').evaluate(el => getComputedStyle(el).fill);
+          const darkColor = await color();
+          await toggle.click();
+          await theme(page, false);
+          assert.notEqual(await color(), darkColor);
+          await page.reload();
+          await theme(page, false);
+          await toggle.click();
+          await theme(page, true);
+          assert.equal(await color(), darkColor);
+        }
         if (route === '/work/veloce') {
           const art = page.locator('figure > .v8-gallery-art');
           assert.notEqual(await art.locator('img').evaluate(el => getComputedStyle(el).filter), 'none');

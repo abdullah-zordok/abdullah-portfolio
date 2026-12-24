@@ -34,10 +34,18 @@ export const identities: Record<Locale, Identity> = {
 };
 export const projectRoles: Record<string, Partial<Record<Locale, string>>> = {};
 export const linkedIn = 'https://www.linkedin.com/in/abdullah-zordok/';
+export const github = 'https://github.com/abdullah-zordok';
+export const professionalProfiles = [
+  { name: 'LinkedIn', url: linkedIn },
+  { name: 'GitHub', url: github },
+] as const;
+export const whatsappUrl = 'https://wa.me/966544069689';
 export const contactEmail = process.env.NEXT_PUBLIC_PORTFOLIO_EMAIL?.trim() || '';
+export const contactPhone = process.env.NEXT_PUBLIC_PORTFOLIO_PHONE?.trim() || '';
+export const instagram = process.env.NEXT_PUBLIC_PORTFOLIO_INSTAGRAM?.trim() || '';
 export const showDrafts = process.env.NEXT_PUBLIC_PORTFOLIO_MODE !== 'public';
 
 export function showSection(id: string) {
   if (showDrafts) return true;
-  return ['work', 'services', 'cv', 'contact'].includes(id);
+  return ['work', 'feedback', 'services', 'cv', 'contact'].includes(id);
 }

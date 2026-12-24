@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسودات عبدالله زردق | مراجعة قبل النشر</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#162d47;font:17px/1.95 "Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:32px 18px 72px}h1,h2,h3{line-height:1.5;margin:12px 0}h1{font-size:clamp(26px,5vw,40px)}
+.tag{border-radius:8px;color:#085ea5;background:#e3f1ff;display:inline-block;padding:3px 11px;font-weight:700;font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #bdcfe4;padding:5px 14px;background:#fff;color:#184576;border-radius:10px}
+button[aria-pressed=true]{background:#123b72;color:#fff}article{background:#fff;border:1px solid #d3deeb;border-radius:18px;padding:clamp(18px,4vw,40px);margin-top:18px;box-shadow:0 3px #d4e2f2}
+p{margin:12px 0}a{color:#075ab4;overflow-wrap:anywhere}code{background:#edf4ff;padding:2px 6px;border-radius:4px}footer{margin-top:26px;border-top:1px solid #cfdceb;padding-top:16px;display:flex;align-items:center;gap:14px}
+@media(prefers-color-scheme:dark){body{background:#141920;color:#e8edf5}article,button{background:#202932;color:#eef6ff;border-color:#415467;box-shadow:none}a{color:#8cc5ff}code,.tag,button[aria-pressed=true]{color:#b9deff;background:#183d68}}
+@media print{article[hidden]{display:block}article{break-before:page}nav,footer{display:none}}
+</style>
+<main>
+<span class="tag">عبدالله زردق · مسودات للمراجعة فقط</span>
+<h1>أتمتة المتاجر باستخدام n8n</h1>
+<p>اختار المنصة عشان تشوف النص المقترح. كل الأمثلة ببيانات تجريبية. الصفحة دي محلية، ومفيهاش أي زر نشر أو اتصال بحساباتك.</p>
+<nav aria-label="المسودات"></nav>
+<article data-label="١ · LinkedIn">
+<h2>طلب واحد، ٣ إشعارات. كام طلب المفروض يظهر عند المبيعات؟</h2>
+<p>تخيّل إن عميل طلب من متجرك. أول إشعار وصل لنظام المبيعات وسجّل الطلب، بس الرد اتأخر. المتجر بعت نفس الإشعار مرة تانية، وبعدها وصل تأكيد الدفع.</p>
+<p>لو كل إشعار بينشئ طلب جديد، المبيعات هتشوف ٣ طلبات. ولو تجاهلت أي رسالة فيها نفس رقم الطلب، ممكن تفوّت تأكيد الدفع.</p>
+<p>في المثال اللي جهزته على n8n، رقم الطلب A17 بيحدّد السجل، ومعرّف الإشعار E1 بيكشف التكرار. لما يوصل E2 بتأكيد الدفع، بنحدّث نفس الطلب.</p>
+<p>جرّب القالب المجاني وبدّل ترتيب الإشعارات. إيه اللي هيحصل لو تأكيد الدفع وصل الأول؟</p>
+<p>التجربة بتشتغل داخل دفعة واحدة، من غير ربط أي حسابات. في التشغيل الفعلي بنحتاج سجل يحتفظ بحالة كل إشعار بين المحاولات.</p>
+<a href="https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates">https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates</a>
+</article>
+<article data-label="٢ · DEV.to" dir="ltr" lang="en">
+<h2>How to replay store events in n8n without losing a payment update</h2>
+<p>Try this before wiring a storefront to a CRM. Put these events in one batch and inspect the intended writes. The order stays the same throughout.</p>
+<ol><li><code>A17 / E1 / created</code> creates an open order and marks it for sales follow-up.</li>
+<li><code>A17 / E1 / created</code> repeats delivery. Skip it.</li>
+<li><code>A17 / E2 / paid</code> updates the existing order.</li>
+<li><code>missing / E3 / paid</code> goes to review.</li></ol>
+<h3>Why two identifiers?</h3>
+<p>The order ID answers “Which record should I update?” The event ID answers “Have I handled this notification?” If two stores can issue A17, include the store in each key. If an event ID comes back with a different order or event type, investigate the conflict before updating the record.</p>
+<h3>Run the experiment</h3>
+<p>Import the store template into a new n8n workflow, execute it manually and inspect Check batch. The third output should show <code>state = paid</code> and <code>orderCount = 1</code>. Move E2 to the first row in Sample data. Now it goes to review because there is no open order to update.</p>
+<h3>What changes in production?</h3>
+<p>The example uses in-memory maps that reset on each execution. Live deliveries require persistent event status and a unique constraint on the store and event ID. If a CRM write succeeds but the response is lost, check the existing record before retrying. Test simultaneous delivery and a crash between the CRM write and sales notification separately.</p>
+<p><a href="https://abdullahzordok.com/insights/first-n8n-workflow#templates">Download the two sample workflows and run the checklist</a></p>
+</article>
+<article data-label="٣ · Medium">
+<h2>قبل ما تربط متجرك بـ n8n، احسب الوقت اللي هيرجع لفريقك</h2>
+<p>في خطوة بتاخد من مسؤول المبيعات ٣ دقايق. بيفتح الطلب، ينقل بياناته لنظام العملاء، ويحدّد الشخص اللي هيتابعه. لو الخطوة دي اتكرّرت ٤٠٠ مرة في الشهر، يبقى الفريق بيقضي فيها ٢٠ ساعة.</p>
+<p>هل الأتمتة هتوفر الـ٢٠ ساعة كلها؟ خلينا نحسبها على مثال افتراضي.</p>
+<h3>الوقت اللي هيفضل بعد الربط</h3>
+<p>لو كل طلب هيحتاج دقيقة مراجعة، دي ٦ ساعات و٤٠ دقيقة في الشهر. ولو متابعة الأخطاء وصيانة الربط بتاخد ساعتين، يبقى الوقت المتبقي للشغل ده ٨ ساعات و٤٠ دقيقة. التوفير في المثال ١١ ساعة و٢٠ دقيقة شهريًا.</p>
+<h3>إمتى الرقم ده يبقى مضلّل؟</h3>
+<p>لو حسبت الطلبات السليمة بس، هتفوّت تكلفة الطلبات الناقصة والتكرار. جرّب أسبوع يشمل يوم ضغط. سجّل وقت المراجعة، وعدد الحالات اللي رجعت لموظف، والوقت اللي أخده إصلاح الأخطاء. قارن نفس عدد الطلبات قبل الربط وبعده.</p>
+<h3>أول تجربة قبل التشغيل</h3>
+<p>ابدأ بنسخة تجريبية فيها طلب جديد وإشعار مكرر وتأكيد دفع. اتأكد إن المبيعات شايفة طلب واحد مدفوع. لو مش عارف تحدّد مين يتصرف في الطلب الناقص، اتفق مع الفريق على المسؤول قبل ما توسّع الربط.</p>
+<p><a href="https://abdullahzordok.com/ar/insights/first-n8n-workflow#estimate">احسب الوقت بأرقام فريقك وجرّب قوالب n8n</a></p>
+</article>
+<article data-label="٤ · n8n Community" dir="ltr" lang="en">
+<h2>Two manual test workflows for CRM event retries and quote routing</h2>
+<p>I put together two small examples that run on synthetic data with a manual trigger and two Code nodes. They require no credentials and make no external calls.</p>
+<p>The first processes a new order, a retry, a payment update and a malformed event. Expected actions are create, skip, update and review. In the second, change contactReady for Q3 to true and check that it moves to the web queue.</p>
+<p>The maps only live for one batch. I’m interested in how other teams test a payment that arrives before the order exists. Do you reconcile from the store immediately or hold the event for a later retry? What failure case should the sample cover next?</p>
+<a href="https://abdullahzordok.com/insights/first-n8n-workflow#templates">Sample JSON files and instructions</a>
+</article>
+<article data-label="٥ · YouTube">
+<h2>إزاي تمنع تكرار طلبات متجرك في n8n؟</h2>
+<h3>نص الفيديو القصير</h3>
+<p>شايف الطلب ده؟ اتبعت ٣ مرات، بس المفروض يظهر مرة واحدة عند المبيعات.</p>
+<p>افتح معايا Sample data. عندي طلب رقمه A17. أول رسالة رقمها E1 بتقول إن الطلب اتعمل. الرسالة التانية نفس الرقم ونفس التفاصيل، فهنتجاهلها.</p>
+<p>التالتة رقمها E2. دي بتقول إن العميل دفع. لو تجاهلناها عشان رقم الطلب متكرر، العميل هيكون دفع وعندنا الطلب لسه مفتوح.</p>
+<p>بص على النتيجة. طلب واحد وحالته مدفوع. التجربة هنا على دفعة واحدة. عشان تشتغل بين تشغيل والتاني، محتاج تحفظ حالة الإشعارات في قاعدة بيانات.</p>
+<p>نزّل القالب من الوصف وجرّب تحرّك رسالة الدفع للأول. هتروح فين؟</p>
+<h3>الوصف المقترح</h3>
+<p>تجربة لمعالجة إشعارات المتجر في n8n ببيانات افتراضية ومن غير حسابات. حمّل القالب من هنا.</p>
+<a href="https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates">https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates</a>
+</article>
+<article data-label="٦ · طلب مراجعة">
+<h2>رسالة مقترحة لمحرّر دليل تقني</h2>
+<p>أهلًا، أنا عبدالله زردق، مهندس برمجيات. جهزت مثالين مجانيين بالعربي والإنجليزي لتجربة n8n من غير حساب متجر أو بيانات عملاء. الأول بيوضح الفرق بين إشعار طلب مكرر وتأكيد دفع جديد، والتاني بيوزّع طلبات عروض الأسعار وبيحوّل الحالات الناقصة للمراجعة.</p>
+<p>لو الموضوع مناسب لقرّائكم، يهمني رأيكم في التجربة، خصوصًا حالة وصول تأكيد الدفع قبل تسجيل الطلب. لو فيه نقطة ناقصة أحب أعرفها وأحسّن المثال.</p>
+<a href="https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates">https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates</a>
+</article>
+</main>
+<script>
+const articles=[...document.querySelectorAll('article')],nav=document.querySelector('nav');
+function show(index){articles.forEach((el,i)=>{el.hidden=i!==index;nav.children[i].setAttribute('aria-pressed',String(i===index))})}
+articles.forEach((a,i)=>{
+ const b=document.createElement('button');b.textContent=a.dataset.label;b.onclick=()=>show(i);nav.append(b);
+ const f=document.createElement('footer'),c=document.createElement('button'),s=document.createElement('span');
+ f.dir='rtl';c.textContent='نسخ المسودة';s.setAttribute('role','status');f.append(c,s);a.append(f);
+ c.onclick=async()=>{try{const text=[...a.children].filter(n=>n!==f).map(n=>n.innerText+(n.querySelector('a')?'\n'+n.querySelector('a').href:n.href&&n.innerText!==n.href?'\n'+n.href:'')).join('\n\n');await navigator.clipboard.writeText(text);s.textContent='تم النسخ فقط'}catch{s.textContent='حدّد النص وانسخه يدويًا'}};
+});
+show(0);
+</script></html>

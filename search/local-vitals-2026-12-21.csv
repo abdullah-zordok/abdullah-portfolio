@@ -1,0 +1,9 @@
+path,device,before_LCP_ms,before_CLS,before_theme_click_ms,before_transfer_bytes,after_LCP_ms,after_CLS,after_theme_click_ms,after_transfer_bytes
+/ar,mobile,920,0,144,454627,880,0,136,309320
+/,mobile,816,0,144,453396,776,0,136,308095
+/ar/services,mobile,1728,0,80,258945,796,0,72,259062
+/ar/services/n8n-automation,mobile,700,0,64,248687,624,0,64,248683
+/ar,desktop,244,0,32,454627,216,0,32,309320
+/,desktop,200,0,32,453396,216,0,32,308095
+/ar/services,desktop,152,0,32,258945,156,0,32,259062
+/ar/services/n8n-automation,desktop,132,0,32,248687,136,0,32,248683

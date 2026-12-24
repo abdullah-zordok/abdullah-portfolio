@@ -1,0 +1,22 @@
+# Request counts can be sampled. Filter to known crawler categories when reporting.
+query CrawlerActivity($zone: String!, $from: Time!, $until: Time!) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      httpRequestsAdaptiveGroups(limit: 500, filter: {
+        datetime_geq: $from, datetime_lt: $until,
+        clientRequestHTTPHost: "abdullahzordok.com",
+        OR: [
+          {userAgent_like: "%OAI-SearchBot%"}
+          {userAgent_like: "%ChatGPT-User%"}
+          {userAgent_like: "%PerplexityBot%"}
+          {userAgent_like: "%Perplexity-User%"}
+          {userAgent_like: "%Googlebot%"}
+          {userAgent_like: "%bingbot%"}
+        ]
+      }) {
+        count
+        dimensions {userAgent verifiedBotCategory clientRequestPath edgeResponseStatus}
+      }
+    }
+  }
+}

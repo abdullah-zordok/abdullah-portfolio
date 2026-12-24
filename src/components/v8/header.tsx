@@ -92,6 +92,7 @@ export function V8Header({ locale, prefix, switchHref, active, localContact }: H
   const items = [...t.nav.slice(0, -1), { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)]
     .filter(item => showSection(item.id));
   const href = (id: string) => {
+    if (id === 'services' && prefix) return active === 'services' ? '#services' : locale === 'ar' ? '/ar/services' : '/services';
     if (id === 'cv') return locale === 'ar' ? '/ar/cv' : '/cv';
     if (id === 'contact' && localContact) return '#contact';
     return prefix + '#' + id;

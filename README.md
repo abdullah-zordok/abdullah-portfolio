@@ -28,7 +28,9 @@ Run `npm test` and `npm run typecheck`. With the production server running, use 
 
 The CV is available in preview and public mode. Setting `NEXT_PUBLIC_PORTFOLIO_MODE=public` hides draft feedback. The CV uses the role, LinkedIn and optional contact email from `src/data/profile.ts`. Set `NEXT_PUBLIC_PORTFOLIO_EMAIL` only for an address intended to appear on the website and in generated PDFs.
 
-Set `PORTFOLIO_SITE_URL` before building to generate absolute canonical, language and social preview links. Without an origin the build omits absolute links. Only HTTPS and local loopback origins are accepted. The root metadata and `next.config.ts` keep indexing disabled, including in the public layout.
+Set `PORTFOLIO_SITE_URL` before building to generate absolute canonical, language and social preview links. Without an origin the build omits absolute links. Preview builds default to noindex. Only production builds with an HTTPS origin, `NEXT_PUBLIC_PORTFOLIO_MODE=public` and `PORTFOLIO_INDEXING=enabled` expose the 26 approved search pages. Project and CV pages retain their indexing restrictions.
+
+`npm run build:cloudflare` prepares the Pages export in `.cache/cloudflare-build/out` for abdullahzordok.com without deploying. See [search operations](search/README.md) for validation, reporting and the optional n8n workflow.
 
 For a local design build in PowerShell, use Node 24 with the project's Playwright browsers installed.
 

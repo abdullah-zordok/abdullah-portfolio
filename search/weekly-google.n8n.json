@@ -1,0 +1,181 @@
+{
+  "name": "Abdullah Zordok | Google Search Console | n8n",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460000",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460001",
+      "name": "Weekly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460002",
+      "name": "Questions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function windowFor(now) {\n  const daysBack=days=>new Date(now-days*86400000).toISOString().slice(0,10);\n  return [{json:{startDate:daysBack(10),endDate:daysBack(4),type:'web',dataState:'final',\n    dimensions:['page','query'],rowLimit:1000,dimensionFilterGroups:[{filters:[{\n      dimension:'page',operator:'includingRegex',expression:'/(services/n8n-automation|insights/first-n8n-workflow)$'\n    }]}]}}];\n}\nreturn windowFor(Date.now());"
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460003",
+      "name": "Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aabdullahzordok.com/searchAnalytics/query",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460004",
+      "name": "Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        710,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function report(response,dates){\n  if(response.error)throw Error('Search Console request failed');\n  const period={from:dates.startDate,to:dates.endDate};\n  if(!response.rows?.length)return [{json:{...period,status:'no rows returned'}}];\n  return response.rows.map(({keys,clicks,impressions,ctr,position})=>({json:{\n    ...period,status:'reported',page:keys[0],query:\"'\"+keys[1],clicks,impressions,ctr,position\n  }}));\n}\nreturn report($input.first().json,$('Questions').first().json);"
+      }
+    },
+    {
+      "id": "a331b901-3684-497a-af1a-6cc1f4460005",
+      "name": "Append observations",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        950,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "google_n8n"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly": {
+      "main": [
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions": {
+      "main": [
+        [
+          {
+            "node": "Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        [
+          {
+            "node": "Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evidence": {
+      "main": [
+        [
+          {
+            "node": "Append observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Riyadh"
+  }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متابعة الظهور في إجابات البحث · عبدالله زردق</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f8fc;color:#193451;font:16px/1.8 system-ui;margin:0;border-top:4px solid #086bc8}main{max-width:1100px;padding:28px;margin:auto}
+header,.row,.stats{display:flex;flex-wrap:wrap;gap:16px;align-items:center}header{justify-content:space-between}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.45;margin:10px 0}h2{font-size:20px;margin:0 0 10px}
+p{color:#48647e}label,button,select,input{font:inherit}button,select,input{padding:6px 10px;border:1px solid #aec6de;border-radius:8px;background:white;color:#135895}
+button,.upload{background:#0867bf;color:white;cursor:pointer;padding:10px 17px;border-radius:10px;border:0}.upload:focus-within{outline:3px solid #75b7ee}
+.upload input{position:absolute;width:1px;height:1px;opacity:0}
+section,.stats div{background:white;border-radius:14px;border:1px solid #d6e3f2;padding:18px;overflow:auto;margin:12px 0}.stats div{flex:1;min-width:146px}
+b{display:block;color:#0864bf;font-size:29px}table{width:100%;text-align:start;border-collapse:collapse}th,td{text-align:start;padding:10px;vertical-align:top;border-bottom:1px solid #dfebf6}td{min-width:90px;max-width:430px;overflow-wrap:anywhere}summary{cursor:pointer;color:#0864bf}progress{display:block;max-width:130px;accent-color:#1574cb}small{color:#52657a}
+@media print{.row,.upload,button{display:none}section{overflow:visible}main{padding:0}}
+</style>
+<main>
+<header><div><small>عبدالله زردق · abdullahzordok.com</small><h1>ظهور الموقع في إجابات البحث</h1></div><label class="upload">استيراد ملف CSV<input type="file" id="file" accept=".csv"></label></header>
+<p id="note" role="status">اختر ملف القياس. التحليل بيتم على جهازك، والملف مش بيترفع لأي جهة.</p>
+<div class="row"><select id="platform" aria-label="المنصة"><option value="">كل المنصات</option></select>
+<select id="lang" aria-label="اللغة"><option value="">اللغتين</option><option value="ar">العربية</option><option value="en">English</option></select>
+<label>من <input type="date" id="from"></label><label>إلى <input type="date" id="to"></label><button onclick="window.print()">طباعة التقرير</button><button id="export" disabled>حفظ المراجعة CSV</button></div>
+<div id="stats" class="stats"></div>
+<section><h2>النتائج حسب الخدمة</h2><div id="groups"></div></section>
+<section><h2>أكثر المواقع استشهادًا في العينة</h2><div id="sites"></div></section>
+<section><h2>مراجعة الإجابات</h2><p>سجّل «ترشيح» لو الإجابة اقترحت عبدالله لتنفيذ الخدمة المطلوبة. ذكر الاسم أو رابط الدليل لوحده مش كفاية. في سؤال الاسم، راجع صحة الوصف. احفظ الملف بعد المراجعة قبل ما تقفل الصفحة.</p><div id="evidence"></div></section>
+<p>نسب الذكر والاستشهاد مبنية على الإجابات الصالحة للأسئلة اللي ما فيهاش اسم عبدالله. دقة وصف الهوية مبنية على أسئلة الاسم اللي اتراجعت يدويًا. النسب تخص العيّنة المحددة فقط.</p>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+let rows=[]
+function parse(text){
+  const records=[];let cell='',row=[],quoted=false
+  const s=text.replace(/^\uFEFF/,'')+'\n'
+  for(let i=0;i<s.length;i++){
+    const c=s[i]
+    if(c==='"'){
+      if(quoted&&s[i+1]==='"'){cell+='"';i++}else quoted=!quoted
+    }else if(!quoted&&(c===','||c==='\n')){
+      row.push(cell.trim());cell=''
+      if(c==='\n'){if(row.some(Boolean))records.push(row);row=[]}
+    }else cell+=c
+  }
+  const head=records.shift()||[]
+  if(quoted||!['date','platform','topic','language','question','valid','mention','citation','accuracy'].every(k=>head.includes(k)))throw Error()
+  return records.map(r=>Object.fromEntries(head.map((h,i)=>[h,r[i]||''])))
+}
+function add(parent,type,txt){const a=document.createElement(type);a.textContent=txt;parent.append(a);return a}
+const pct=(r,k)=>r.length?Math.round(r.filter(x=>x[k]==='1').length*100/r.length)+'%':'—'
+function table(id,titles,records){
+ const box=el(id);box.replaceChildren()
+ if(!records.length)return add(box,'small','لا توجد بيانات للعرض')
+ const t=add(box,'table',''),h=add(t,'tr','')
+ titles.forEach(v=>add(h,'th',v))
+ for(const cells of records){
+  const row=add(t,'tr','')
+  for(const v of cells){const c=add(row,'td','');if(typeof v==='function')v(c);else c.textContent=v}
+ }
+}
+function review(cell,r){
+ if(r.valid!=='1')return add(cell,'small','إجابة غير صالحة')
+ const brand=r.topic==='brand',key=brand?'accuracy':'recommendation'
+ const select=add(cell,'select','')
+ select.setAttribute('aria-label',r.question)
+ select.append(new Option('لم تُراجع',''),new Option(brand?'وصف دقيق':'ترشيح','1'),new Option(brand?'وصف غير دقيق':'بدون ترشيح','0'))
+ select.value=r[key]||''
+ select.onchange=()=>{r[key]=select.value;draw(false)}
+}
+el('export').onclick=()=>{
+ const keys=[...new Set([...Object.keys(rows[0]),'recommendation'])]
+ const quote=value=>{
+   const text=String(value??'').trim()
+   return '"'+(/^[=+@-]/.test(text)?"'":'')+text.replaceAll('"','""')+'"'
+ }
+ const csv=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(quote).join(',')).join('\r\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ link.download='reviewed-observations.csv';link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function draw(renderEvidence=true){
+ el('export').disabled=!rows.length
+ const shown=rows.filter(x=>(!el('platform').value||x.platform===el('platform').value)&&(!el('lang').value||x.language===el('lang').value)&&(!el('from').value||x.date>=el('from').value)&&(!el('to').value||x.date<=el('to').value))
+ const ok=shown.filter(x=>x.valid==='1'), valid=ok.filter(x=>x.topic!=='brand'&&['0','1'].includes(x.mention)&&['0','1'].includes(x.citation))
+ const brand=ok.filter(x=>x.topic==='brand'&&['0','1'].includes(x.accuracy))
+ const reviewed=valid.filter(x=>['0','1'].includes(x.recommendation))
+ const stats=el('stats');stats.replaceChildren()
+ for(const [label,value] of [['إجابات الاكتشاف',valid.length],['ذكر الاسم',pct(valid,'mention')],['رابط الموقع',pct(valid,'citation')],['دقة الهوية ('+brand.length+')',pct(brand,'accuracy')]])add(add(stats,'div',label),'b',value)
+ add(add(stats,'div','الترشيح من الإجابات المراجَعة ('+reviewed.length+')'),'b',pct(reviewed,'recommendation'))
+ const names={automation:'أتمتة وn8n',web:'مواقع وتطبيقات',systems:'أنظمة',search:'تحسين الظهور',consultation:'استشارات · الحجز قريبًا'}
+ table('groups',['الخدمة','الإجابات','الذكر','الاستشهاد','المراجَعة','الترشيح'],Object.keys(names).map(k=>{const a=valid.filter(r=>r.topic===k),b=reviewed.filter(r=>r.topic===k);return [names[k],a.length,pct(a,'mention'),pct(a,'citation'),b.length,pct(b,'recommendation')]}))
+ const sites=new Map()
+ for(const r of valid) for(const domain of new Set((r.domains||'').split('|').map(s=>s.trim()).filter(Boolean)))sites.set(domain,(sites.get(domain)||0)+1)
+ table('sites',['الدومين','عدد الإجابات'],[...sites].sort((a,b)=>b[1]-a[1]).slice(0,10))
+ if(renderEvidence)table('evidence',['التاريخ','المنصة','السؤال والإجابة','رابط المصدر','مراجعة'],shown.map(r=>[r.date,r.platform,c=>{const d=add(c,'details','');add(d,'summary',r.question);add(d,'p',r.answer||'—')},r.source||'—',c=>review(c,r)]))
+}
+el('file').onchange=async e=>{
+ if(!e.target.files[0])return
+ try{rows=parse(await e.target.files[0].text());el('note').textContent='عدد السجلات المستوردة '+rows.length}
+ catch{rows=[];el('note').textContent='راجع أسماء الأعمدة وصيغة CSV'}
+ el('platform').replaceChildren(new Option('كل المنصات',''))
+ for(const p of new Set(rows.map(r=>r.platform)))el('platform').append(new Option(p,p))
+ draw()
+}
+for(const id of ['platform','lang','from','to'])el(id).onchange=draw
+draw()
+</script></html>

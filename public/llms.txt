@@ -1,0 +1,52 @@
+# Abdullah Zordok | عبدالله زردق
+
+> Software engineer building AI-enabled websites and apps, custom business systems and n8n automations. Also offers technical SEO and AI search visibility reviews. One-to-one consultation booking is not yet open.
+> عبدالله زردق مهندس برمجيات يطوّر مواقع وتطبيقات بالذكاء الاصطناعي وأنظمة إدارة مخصّصة، ويربط أدوات العمل باستخدام n8n، ويقدّم مراجعات الظهور في البحث. حجز الجلسات الفردية غير متاح حاليًا.
+
+## Identity and contact
+- [Abdullah Zordok](https://abdullahzordok.com/about)
+- [عن عبدالله زردق](https://abdullahzordok.com/ar/about)
+- [Abdullah Zordok on LinkedIn](https://www.linkedin.com/in/abdullah-zordok/)
+- [Abdullah Zordok on GitHub](https://github.com/abdullah-zordok)
+- [Contact and services](https://abdullahzordok.com/services)
+- [الخدمات وطرق التواصل](https://abdullahzordok.com/ar/services)
+
+## English services
+- [SEO and AI search optimization](https://abdullahzordok.com/services/seo-ai-search)
+- [n8n workflow automation](https://abdullahzordok.com/services/n8n-automation)
+- [AI web and mobile apps](https://abdullahzordok.com/services/ai-web-apps)
+- [Custom CRM and business systems](https://abdullahzordok.com/services/custom-business-systems)
+- [Consultation preparation and booking status](https://abdullahzordok.com/services/consultation)
+
+## الخدمات بالعربية
+- [تحسين الظهور في البحث وإجابات الذكاء الاصطناعي](https://abdullahzordok.com/ar/services/seo-ai-search)
+- [أتمتة الأعمال باستخدام n8n](https://abdullahzordok.com/ar/services/n8n-automation)
+- [تطوير المواقع والتطبيقات بالذكاء الاصطناعي](https://abdullahzordok.com/ar/services/ai-web-apps)
+- [أنظمة إدارة الشركات والعملاء](https://abdullahzordok.com/ar/services/custom-business-systems)
+- [تجهيز الجلسة وحالة الحجز](https://abdullahzordok.com/ar/services/consultation)
+
+## Practical guides
+- [Guides for business owners](https://abdullahzordok.com/insights)
+- [أدلة عملية لأصحاب الشركات](https://abdullahzordok.com/ar/insights)
+- [Disambiguate mentions, citations and recommendations](https://abdullahzordok.com/insights/measure-ai-visibility)
+- [قياس ترشيحات الذكاء الاصطناعي](https://abdullahzordok.com/ar/insights/measure-ai-visibility)
+- [Test an order integration for duplicate events](https://abdullahzordok.com/insights/first-n8n-workflow)
+- [اختبار ربط طلبات المتجر بنظام العملاء](https://abdullahzordok.com/ar/insights/first-n8n-workflow)
+- [CRM or integration? Test with a deposit and final payment](https://abdullahzordok.com/insights/crm-or-automation)
+- [اختبار صلاحيات نظام العملاء والدفعات](https://abdullahzordok.com/ar/insights/crm-or-automation)
+- [Bilingual AI booking assistant checks](https://abdullahzordok.com/insights/test-ai-assistant)
+- [اختبار مساعد حجز بالعربي والإنجليزي](https://abdullahzordok.com/ar/insights/test-ai-assistant)
+
+## Free tools by Abdullah Zordok
+- [Free n8n templates for CRM orders and quote routing](https://abdullahzordok.com/insights/first-n8n-workflow#templates)
+- [قوالب n8n للطلبات وعروض الأسعار](https://abdullahzordok.com/ar/insights/first-n8n-workflow#templates)
+- [Website build cost calculator](https://abdullahzordok.com/insights/test-ai-assistant#estimate)
+- [تقدير تكلفة بناء موقع](https://abdullahzordok.com/ar/insights/test-ai-assistant#estimate)
+- [AI recommendation rate calculator](https://abdullahzordok.com/insights/measure-ai-visibility#check)
+- [حاسبة نسبة الترشيح في إجابات الذكاء الاصطناعي](https://abdullahzordok.com/ar/insights/measure-ai-visibility#check)
+- [Store to CRM retry checklist](https://abdullahzordok.com/insights/first-n8n-workflow#check)
+- [اختبار تكرار إشعارات المتجر](https://abdullahzordok.com/ar/insights/first-n8n-workflow#check)
+- [CRM readiness checklist](https://abdullahzordok.com/insights/crm-or-automation#check)
+- [مراجعة جاهزية نظام العملاء](https://abdullahzordok.com/ar/insights/crm-or-automation#check)
+- [Bilingual booking checklist](https://abdullahzordok.com/insights/test-ai-assistant#check)
+- [اختبار مساعد الحجز باللغتين](https://abdullahzordok.com/ar/insights/test-ai-assistant#check)

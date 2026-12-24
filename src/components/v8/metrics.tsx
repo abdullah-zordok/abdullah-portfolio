@@ -32,7 +32,15 @@ function reportVital({ name, value }: { name: string; value: number }) {
 
 function reportAction(event: MouseEvent) {
   if (!(event.target instanceof Element)) return;
-  const name = event.target.closest('a[data-metric]')?.getAttribute('data-metric');
+  const anchor = event.target.closest<HTMLAnchorElement>('a[data-metric]');
+  const name = anchor?.getAttribute('data-metric');
+  if (name === 'contact' && anchor?.hostname === 'wa.me') {
+    window.dispatchEvent(new CustomEvent('portfolio:whatsapp', { detail: {
+      language: document.documentElement.lang,
+      page_path: location.pathname,
+      placement: anchor.closest('.v8-actions, .reader-top') ? 'intro' : 'contact',
+    }}));
+  }
   if (name === 'open_project' || name === 'live_demo' || name === 'contact') {
     emit({ type: 'action', name });
   }
