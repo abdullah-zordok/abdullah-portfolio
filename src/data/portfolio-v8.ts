@@ -10,6 +10,9 @@ export const v8Base: Record<Locale, string> = { en: '/', ar: '/ar' };
 export const workIndex = { en: '/work', ar: '/ar/work' };
 export const v8WorkHref = (locale: Locale, id: string) => `${workIndex[locale]}/${id}`;
 
+// Arabic counts 3 to 10 with a plural noun and 11 to 99 with a singular one.
+const arabicCount = `${v8Projects.length.toLocaleString('ar-EG')} ${v8Projects.length > 10 ? 'مشروعًا' : 'مشاريع'}`;
+
 export const v8Copy = {
   en: {
     nav: [{ id: 'work', label: 'Work' }, { id: 'feedback', label: 'Feedback' }, { id: 'services', label: 'Services' }, { id: 'contact', label: 'Contact' }],
@@ -50,9 +53,9 @@ export const v8Copy = {
     linksPending: 'روابط تُضاف لاحقًا', linkSlot: (n: number) => `رابط ${n}، يُضاف لاحقًا`, linkSlots: 'أماكن روابط التواصل',
     portraitAlt: 'صورة صاحب البورتفوليو',
     workEyebrow: 'الأعمال', workTitle: ['مشاريع ', 'مختارة', ''] as const,
-    workNote: `${selectedProjects.length.toLocaleString('ar-EG')} من ${v8Projects.length.toLocaleString('ar-EG')} مشاريع`,
+    workNote: `${selectedProjects.length.toLocaleString('ar-EG')} من ${arabicCount}`,
     allWork: 'كل المشاريع', allTitle: ['كل ', 'المشاريع', ''] as const,
-    count: `${v8Projects.length.toLocaleString('ar-EG')} مشاريع`, home: 'العودة للرئيسية',
+    count: arabicCount, home: 'العودة للرئيسية',
     feedbackEyebrow: 'الآراء', feedbackTitle: ['آراء ', 'العملاء', ''] as const, feedbackNote: 'لا توجد ملفات بعد',
     feedback: [
       { kind: 'image', tag: 'صورة', title: 'لقطة شاشة', note: 'مكان مؤقت للصورة' },

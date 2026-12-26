@@ -1,6 +1,6 @@
 # Bilingual project portfolio
 
-Next.js portfolio with ten project showcases and an interactive sample CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. The personal bio, services, contact links and feedback still use placeholders.
+Next.js portfolio with eleven project showcases and an interactive sample CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. The personal bio, services, contact links and feedback still use placeholders.
 
 ## Run
 
@@ -9,6 +9,8 @@ Next.js portfolio with ten project showcases and an interactive sample CV. Open 
 Production: `npm run build`, then `npm start`.
 
 Run `npm test` and `npm run typecheck`. With the production server running, use `npm run test:ui` for the homepage and `npm run test:owner-preview` for board playback. Run `node tests/ui-review.cjs` for the additional bilingual layout and navigation checks.
+
+The pictures in `public/work/zurqa` show photographs by Diego Delso and others, CC BY-SA 4.0. See the asset credits in the zurqa repository.
 
 ## Replace content later
 

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
-const ids = ['veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
+const ids = ['veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'zurqa', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
 
 async function verify() {
   const browser = await chromium.launch();
@@ -36,9 +36,9 @@ async function verify() {
       await page.waitForFunction(() => getComputedStyle(document.querySelector('#project-veloce .v8-preview')).opacity === '0');
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.v8-all-work').click();
-      await grid(10);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '10 / 10');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-aura');
+      await grid(ids.length);
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '11 / 11');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-zurqa');
       await page.locator('#project-aura').click();
       await page.waitForURL(/work\/aura$/);
       await page.locator('.v8-back').click();
@@ -49,7 +49,7 @@ async function verify() {
       });
       await page.locator('.v8-all-work').click();
       await grid(6);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 10');
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 11');
       const preview = page.locator('#project-veloce .v8-preview');
       await page.mouse.move(0, 0);
       await preview.evaluate(img => img.decode());
@@ -58,7 +58,7 @@ async function verify() {
       assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '1');
       assert.equal(await preview.evaluate(img => getComputedStyle(img).transform), 'none');
       await page.goto(base + prefix + '/work');
-      await grid(10);
+      await grid(ids.length);
       await fit();
       await page.locator('#project-daar').click();
       await page.waitForURL(/daar\?from=work$/);
