@@ -1,6 +1,6 @@
 # Bilingual project portfolio
 
-Next.js portfolio with eleven project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
+Next.js portfolio with twelve project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
 
 The bilingual Masarifi phone demo at /work/masarifi#demo and /ar/work/masarifi#demo shares one sample ledger across ten interactive screens. The demo stores amounts, categories and the savings goal in session storage for the current tab. Use More → Reset demo to start over. Voice input is simulated and chat replies use local rules and demo totals. No questions are stored, no microphone access is requested and no real payments are made. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections.
 
@@ -14,10 +14,12 @@ Production: `npm run build`, then `npm start`.
 
 Run `npm test` and `npm run typecheck`. With the production server running, use `npm run test:ui` for the homepage and `npm run test:owner-preview` for board playback. Run `node tests/ui-review.cjs` for the additional bilingual layout and navigation checks.
 
+The pictures in `public/work/zurqa` show photographs by Diego Delso and others, CC BY-SA 4.0. See the asset credits in the zurqa repository.
+
 ## Replace content later
 
 - After replacing `public/media/owner-portrait/portrait-cutout-full.png`, run `node scripts/prepare-portrait.cjs` and include the new WebP sizes in `src/assets/portrait`. The homepage serves these directly from the static build.
-- Edit bilingual labels in `src/data/portfolio-v8.ts` and project data in `src/data/work.ts`. The first six projects appear on the homepage. Run `npm run test:work` against a running server to check the archive and both languages.
+- Edit bilingual labels in `src/data/portfolio-v8.ts` and project data in `src/data/work.ts`. The first seven projects appear on the homepage. Run `npm run test:work` against a running server to check the archive and both languages.
 - Cards and detail banners share `public/work/<id>/detail.svg` and the colors in `src/components/v8/project-palette.css`. The gallery keeps original resolution for the zoom dialog.
 - The site uses a variable Alexandria subset for Arabic and Latin. To rebuild from the original with FontTools and Brotli, run `python -m fontTools.subset public/fonts/alexandria/alexandria.ttf --unicodes=U+0020-007E,U+00A0-00FF,U+0600-0671,U+06F0-06F9,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF --flavor=woff2 --output-file=public/fonts/alexandria/alexandria.woff2`.
 - The homepage and project components live in `src/components/v8`. Styles live in `src/app/(site)/v8.css`.

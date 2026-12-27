@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 196" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#b9f3f2"/><stop offset=".3" stop-color="#3fc0d2"/><stop offset=".68" stop-color="#0d7ea1"/><stop offset="1" stop-color="#074a6b"/></linearGradient>
+<linearGradient id="frame" x2=".3" y2="1"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#dcecee"/><stop offset="1" stop-color="#8fb3bd"/></linearGradient>
+<linearGradient id="tube" x2="1" y2="0"><stop stop-color="#ff9a7a"/><stop offset=".5" stop-color="#ff6a47"/><stop offset="1" stop-color="#d9452a"/></linearGradient>
+<linearGradient id="ray" x2="0" y2="1"><stop stop-color="#8fe6ee" stop-opacity=".26"/><stop offset="1" stop-color="#8fe6ee" stop-opacity="0"/></linearGradient>
+<clipPath id="lens"><path d="M98 67H198c11 0 17 6 17 16v20c0 17-9 28-23 28-14 0-22-16-44-16s-30 16-44 16c-14 0-23-11-23-28V83c0-10 6-16 17-16Z"/></clipPath>
+<g id="fish"><path d="M0 0q8-8 19-1l7-5-2 6 2 6-7-5q-11 7-19-1Z" fill="#ff8a4c"/><path d="M5-3q6-4 12-1" stroke="#ffd0a0" stroke-width="1.500"/><circle cx="4.500" cy="-.500" r="1.100" fill="#4a1a10"/></g>
+</defs>
+<g stroke="#8fe3ec" stroke-width="2" opacity=".42"><path d="M8 30q13-10 26 0t26 0 26 0 26 0 26 0 26 0 26 0"/><path d="M262 30q13-10 26 0t26 0"/><path d="M22 43q11-8 22 0t22 0 22 0"/></g>
+<path d="M48 38h24L44 180H8Zm50 0h17L96 180H66Zm152 0h18l22 142h-30Z" fill="url(#ray)"/>
+<g opacity=".72"><path d="M20 190c-2-20-12-22-12-36m12 36c0-24 8-26 10-44m-10 44c6-14 18-14 22-28" stroke="#f08a78" stroke-width="7"/><path d="M296 190c0-20 10-22 10-38m-10 38c0-22-9-24-11-38m11 38c-6-10-14-12-20-20" stroke="#e7b75f" stroke-width="7"/></g>
+<path d="M72 84Q36 84 14 108l6 12q22-20 52-16Z" fill="#0c2c3b" stroke="#2f6476" stroke-width="1.500"/>
+<path d="M224 84q14 0 24 5v18q-10-6-24-3Z" fill="#0c2c3b" stroke="#2f6476" stroke-width="1.500"/>
+<path d="M255 20v86c0 29-16 47-46 47h-16" stroke="#8f2a17" stroke-width="18"/>
+<path d="M255 20v86c0 29-16 47-46 47h-16" stroke="url(#tube)" stroke-width="14"/>
+<path d="M251 24v80c0 25-13 43-40 45" stroke="#ffd3c2" stroke-width="2.500" opacity=".8"/>
+<path d="M246 40h18m-18 8h18" stroke="#fff4ec" stroke-width="4"/>
+<path d="M182 146h14v14h-14c-5 0-7-3-7-7s2-7 7-7Z" fill="#0c2c3b" stroke="#2f6476" stroke-width="1.500"/>
+<path d="M96 56H200c16 0 26 10 26 26v22c0 23-14 38-34 38-18 0-24-16-44-16s-26 16-44 16c-20 0-34-15-34-38V82c0-16 10-26 26-26Z" fill="url(#frame)" stroke="#5b8593" stroke-width="2"/>
+<g clip-path="url(#lens)">
+<path d="M76 62h144v74H76Z" fill="url(#sea)"/>
+<path d="m112 62 16 0-26 74H76Zm44 0h12l-6 74h-26Z" fill="#e8ffff" opacity=".2"/>
+<path d="M76 136v-20q10-9 18-2 6-12 16-4 9-6 14 6l10 20Zm86 0q4-20 15-18 5-14 17-7 10-10 26 4v21Z" fill="#0a5a6e"/>
+<path d="M92 132v-13m0 6-6-6m6 3 6-6m92 16v-14m0 7-6-6m6 3 7-7" stroke="#ff8f7d" stroke-width="3.500"/>
+<path d="M106 130q-1-9 5-13m66 13q0-8-5-11" stroke="#f4cf6a" stroke-width="3.500"/>
+<use href="#fish" x="164" y="88"/><use href="#fish" transform="translate(140 101) scale(.72)"/><use href="#fish" transform="translate(186 103) scale(.6)"/>
+</g>
+<path d="M98 67H198c11 0 17 6 17 16v20c0 17-9 28-23 28-14 0-22-16-44-16s-30 16-44 16c-14 0-23-11-23-28V83c0-10 6-16 17-16Z" stroke="#0b3a4c" stroke-width="3"/>
+<path d="M91 98V86q0-9 9-9h20Z" fill="#fff" opacity=".62"/><path d="M128 77h7l-34 32q-5-1-7-5Z" fill="#fff" opacity=".34"/>
+<path d="M103 60h92" stroke="#fff" stroke-width="2.500"/>
+<g stroke="#d5fbff" stroke-width="1.800"><circle cx="279" cy="58" r="6"/><circle cx="291" cy="40" r="4"/><circle cx="276" cy="80" r="3.500"/><circle cx="293" cy="74" r="2.500"/></g>
+<use href="#fish" x="36" y="146"/><use href="#fish" transform="translate(70 162) scale(.8)"/><use href="#fish" transform="translate(236 172) scale(.7)"/>
+</svg>

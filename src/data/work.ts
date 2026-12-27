@@ -14,7 +14,7 @@ function project<Id extends string>(
   };
 }
 
-// The first six appear on the homepage. IDs are also the public URL slugs.
+// The first seven appear on the homepage. IDs are also the public URL slugs.
 export const projects = [
   {
     kind: 'app' as const, id: 'masarifi' as const, name: pair('مصاريفي', 'Masarifi'),
@@ -87,6 +87,18 @@ export const projects = [
       'Compare Naskh and Kufi. Look at the marks above and below the letters.'),
     pair('عدّل وزن الخط، وبعدها انسخ كود CSS أو نزّل العيّنة كصورة.',
       'Adjust the weight, then copy the CSS or download a PNG.')),
+  project('zurqa', pair('زُرقة', 'ZURQA'), '#0a6078', 'zurqa', ['Three.js', 'TypeScript', 'WebGL'],
+    pair('رحلة غوص تفاعلية', 'Interactive Red Sea dive'),
+    pair('صور الغوص مش بتوضّح البحر بيتغيّر إزاي كل ما تنزل. بنيت غطسة تفاعلية في البحر الأحمر بتنزل فيها بالسكرول لحد ٤٠ متر، فتشوف الألوان بتختفي مع العمق وتعرف أنهي رحلة تناسب رخصتك.',
+      'Dive photos rarely show how the sea changes on the way down. I built an interactive Red Sea dive that scrolls to 40 meters, so divers can watch the colors fade and see which trips fit their license.'),
+    pair('المرجان شكله إيه على عمق ٣٠ متر؟',
+      'What does coral look like at 30 meters?'),
+    pair('انزل لعمق مترين واضغط على السلحفاة عشان تسجّلها في دفترك.',
+      'Scroll down to 2 meters and select the turtle to add it to your log.'),
+    pair('على عمق ٣٠ متر شغّل الكشاف وشوف ألوان المرجان وهي بترجع.',
+      'At 30 meters, switch on the torch and watch the coral’s colors come back.'),
+    pair('افتح صفحة الحجز واختار مستواك عشان تعرف الرحلات المتاحة ليك.',
+      'Open the booking page and choose your level to see which trips you can join.')),
   project('orbit', pair('ORBIT'), '#07273e', 'orbit-az', ['Three.js', 'TypeScript', 'WebGL'],
     pair('مرصد فضائي تفاعلي', 'Solar system explorer'),
     pair('صعب تتخيّل طول السنة على زحل من رقم في جدول. بنيت محاكاة بتعرض حركة الأرض وزحل مع بعض، فتقدر تشوف الأرض بتلف حوالين الشمس كام مرة في سنة واحدة على زحل.',
@@ -182,6 +194,11 @@ export const projectContacts = {
     title: pair('بتصمّم خطوط؟', 'Designing type?'),
     note: pair('ورّيني خط من شغلك. نعمل له معاينة تفاعلية يقدر فيها عميلك يكتب نصّه ويقارن الأوزان والتشكيل قبل الشراء.',
       'Show me one of your typefaces. Let’s give buyers a place to try their own text, compare weights and check vowel marks before licensing it.'),
+  },
+  zurqa: {
+    title: pair('عندك مركز غوص؟', 'Running dive trips?'),
+    note: pair('قولّي إيه الرحلات اللي عندك وكل رحلة محتاجة أنهي رخصة. نخلّي الغوّاص يستكشف المكان على كل عمق ويعرف الرحلات اللي تناسب مستواه قبل الحجز.',
+      'Tell me which trips you run and the license each one needs. We can let divers explore the site by depth and see which trips fit their level before they book.'),
   },
   orbit: {
     title: pair('بتشرح فكرة؟', 'Hard to explain?'),

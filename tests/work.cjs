@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
-const ids = ['masarifi', 'veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
+const ids = ['masarifi', 'veloce', 'daar', 'atlas', 'roast', 'khatt', 'zurqa', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
 
 async function verify() {
   const browser = await chromium.launch();
@@ -32,7 +32,7 @@ async function verify() {
         if (lang === 'ar') await page.setViewportSize({ width: 390, height: 844 });
       };
       await page.goto(base + prefix + '/');
-      await grid(6);
+      await grid(7);
       assert.equal(await page.locator('.v8-preview').count(), 0, 'Previews load only on interaction');
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const tile = page.locator('#project-masarifi');
@@ -44,7 +44,7 @@ async function verify() {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.v8-all-work').click();
       await grid(ids.length);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '11 / 11');
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '12 / 12');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'project-orbit');
       await page.locator('#project-orbit').click();
       await page.waitForURL(/work\/orbit$/);
@@ -55,8 +55,8 @@ async function verify() {
         return rect.top >= 0 && rect.bottom <= innerHeight;
       });
       await page.locator('.v8-all-work').click();
-      await grid(6);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 11');
+      await grid(7);
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '07 / 12');
       const preview = page.locator('#project-masarifi .v8-preview');
       await page.mouse.move(0, 0);
       if (await preview.count()) assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '0');

@@ -67,11 +67,11 @@ async function verify() {
       await page.goto(base + '/');
       await checkLanguage(page, 'en');
       const tiles = page.locator('.v8-grid .v8-tile');
-      assert.equal(await tiles.count(), 6);
+      assert.equal(await tiles.count(), 7);
       assert.equal(await page.locator('.v8-archive-link').getAttribute('href'), '/work');
       await page.locator('.v8-all-work').click();
       await switchAt(page, '#project-aura', '/ar');
-      assert.equal(await tiles.count(), 11);
+      assert.equal(await tiles.count(), 12);
       assert.equal(new URL(page.url()).searchParams.get('projects'), 'all');
       assert.equal(await page.locator('.v8-all-work').getAttribute('aria-expanded'), 'true');
       assert.equal(await page.locator('.v8-archive-link').getAttribute('href'), '/ar/work');
@@ -81,10 +81,10 @@ async function verify() {
       await page.waitForURL(url => url.pathname === '/work/aura');
       await page.locator('.v8-back').click();
       await page.waitForFunction(() => document.activeElement?.id === 'project-aura');
-      assert.equal(await tiles.count(), 11);
+      assert.equal(await tiles.count(), 12);
       await switchAt(page, '#project-aura', '/ar');
       await switchAt(page, '.v8-fb:nth-child(2)', '/');
-      assert.equal(await tiles.count(), 11);
+      assert.equal(await tiles.count(), 12);
       await switchAt(page, '.offer-web', '/ar');
       await switchAt(page, '.offer-web', '/');
       await switchAt(page, '#contact', '/ar');
@@ -92,7 +92,7 @@ async function verify() {
       await page.goto(base + '/ar/work');
       await checkLanguage(page, 'ar');
       await switchAt(page, '#project-khatt', '/work');
-      assert.equal(await tiles.count(), 11);
+      assert.equal(await tiles.count(), 12);
 
       await page.goto(base + '/work/veloce?from=work');
       await checkLanguage(page, 'en');

@@ -16,7 +16,7 @@ async function check() {
       await page.goto(base + prefix + '/');
       await page.waitForSelector('[data-sketch=on]');
       assert.equal(await page.locator('.pm-star,.pm-dot,.pm-plus').count(), 0);
-      assert.equal(await page.locator('.v8-tile .art-box img').count(), 6);
+      assert.equal(await page.locator('.v8-tile .art-box img').count(), 7);
       for (const width of [390, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         const backgrounds = await page.locator('.art-box').evaluateAll(async tiles => Promise.all(tiles.map(async tile => {
@@ -25,7 +25,7 @@ async function check() {
           if (!logo.naturalWidth || logo.clientHeight > tile.clientHeight) throw Error('Invalid project logo');
           return getComputedStyle(tile).backgroundColor;
         })));
-        assert.equal(new Set(backgrounds).size, 6);
+        assert.equal(new Set(backgrounds).size, 7);
       }
       await page.click('#project-roast');
       await page.waitForSelector('.v8-gallery[data-sketch=on]');
