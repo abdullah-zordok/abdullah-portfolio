@@ -20,3 +20,4 @@ docs/*
 docs/prototypes/*
 !docs/prototypes/board-sequence.mjs
 !docs/prototypes/board-sequence.test.mjs
+.wrangler/

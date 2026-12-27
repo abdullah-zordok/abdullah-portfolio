@@ -32,7 +32,7 @@ The CV is available in preview and public mode. Setting `NEXT_PUBLIC_PORTFOLIO_M
 
 Set `PORTFOLIO_SITE_URL` before building to generate absolute canonical, language and social preview links. Without an origin the build omits absolute links. Preview builds default to noindex. Only production builds with an HTTPS origin, `NEXT_PUBLIC_PORTFOLIO_MODE=public` and `PORTFOLIO_INDEXING=enabled` expose the 26 approved search pages. Project and CV pages retain their indexing restrictions.
 
-`npm run build:cloudflare` prepares the Pages export in `.cache/cloudflare-build/out` for abdullahzordok.com without deploying. See [search operations](search/README.md) for validation, reporting and the optional n8n workflow.
+`npm run build:cloudflare` prepares the Pages export in `.cache/cloudflare-build/out` for abdullahzordok.com without deploying. Pushing `main` runs `.github/workflows/deploy-cloudflare.yml`, which builds the same export and uploads it to the Cloudflare Pages project `abdullahzordok` (secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`); `npx wrangler pages deploy .cache/cloudflare-build/out --project-name abdullahzordok --branch main` does the same by hand. The site is not hosted on Vercel; `vercel.json` only keeps the old Vercel link from building. See [search operations](search/README.md) for validation, reporting and the optional n8n workflow.
 
 For a local design build in PowerShell, use Node 24 with the project's Playwright browsers installed.
 
