@@ -14,7 +14,7 @@ function project<Id extends string>(
   };
 }
 
-// The first seven appear on the homepage. IDs are also the public URL slugs.
+// The first six appear on the homepage. IDs are also the public URL slugs.
 export const projects = [
   {
     kind: 'app' as const, id: 'masarifi' as const, name: pair('مصاريفي', 'Masarifi'),
@@ -75,18 +75,6 @@ export const projects = [
       'Set a 1 to 16 ratio. The guide calculates 320 g of water.'),
     pair('تابع توقيت كل صبّة وسجّل ملاحظاتك على الطعم للمرة الجاية.',
       'Follow the timer for each pour and save tasting notes for your next brew.')),
-  project('khatt', pair('خَطّ', 'KHATT'), '#ffe1da', 'khatt-az', ['React', 'TypeScript', 'Fontkit'],
-    pair('مختبر الخط العربي', 'Arabic type studio'),
-    pair('عيّنة الخط مش دايمًا بتبيّن شكل التشكيل على كلماتك. بنيت محرّر تقارن فيه الخطوط على نفس النص وتنسخ إعدادات الخط اللي اخترته مباشرة لموقعك.',
-      'Font samples rarely show how vowel marks sit on your own Arabic text. I built an editor to compare fonts on the same phrase and copy the CSS straight into a site.'),
-    pair('أنهي خط أوضح مع التشكيل؟',
-      'Which font keeps vowel marks clear?'),
-    pair('اكتب «مَدِينَةُ الحُرُوفِ» في المحرّر.',
-      'Type “مَدِينَةُ الحُرُوفِ” in the editor.'),
-    pair('قارن النسخ بالكوفي وركّز على مكان التشكيل فوق الحروف وتحتها.',
-      'Compare Naskh and Kufi. Look at the marks above and below the letters.'),
-    pair('عدّل وزن الخط، وبعدها انسخ كود CSS أو نزّل العيّنة كصورة.',
-      'Adjust the weight, then copy the CSS or download a PNG.')),
   project('zurqa', pair('زُرقة', 'ZURQA'), '#0a6078', 'zurqa', ['Three.js', 'TypeScript', 'WebGL'],
     pair('رحلة غوص تفاعلية', 'Interactive Red Sea dive'),
     pair('صور الغوص مش بتوضّح البحر بيتغيّر إزاي كل ما تنزل. بنيت غطسة تفاعلية في البحر الأحمر بتنزل فيها بالسكرول لحد ٤٠ متر، فتشوف الألوان بتختفي مع العمق وتعرف أنهي رحلة تناسب رخصتك.',
@@ -99,6 +87,18 @@ export const projects = [
       'At 30 meters, switch on the torch and watch the coral’s colors come back.'),
     pair('افتح صفحة الحجز واختار مستواك عشان تعرف الرحلات المتاحة ليك.',
       'Open the booking page and choose your level to see which trips you can join.')),
+  project('khatt', pair('خَطّ', 'KHATT'), '#ffe1da', 'khatt-az', ['React', 'TypeScript', 'Fontkit'],
+    pair('مختبر الخط العربي', 'Arabic type studio'),
+    pair('عيّنة الخط مش دايمًا بتبيّن شكل التشكيل على كلماتك. بنيت محرّر تقارن فيه الخطوط على نفس النص وتنسخ إعدادات الخط اللي اخترته مباشرة لموقعك.',
+      'Font samples rarely show how vowel marks sit on your own Arabic text. I built an editor to compare fonts on the same phrase and copy the CSS straight into a site.'),
+    pair('أنهي خط أوضح مع التشكيل؟',
+      'Which font keeps vowel marks clear?'),
+    pair('اكتب «مَدِينَةُ الحُرُوفِ» في المحرّر.',
+      'Type “مَدِينَةُ الحُرُوفِ” in the editor.'),
+    pair('قارن النسخ بالكوفي وركّز على مكان التشكيل فوق الحروف وتحتها.',
+      'Compare Naskh and Kufi. Look at the marks above and below the letters.'),
+    pair('عدّل وزن الخط، وبعدها انسخ كود CSS أو نزّل العيّنة كصورة.',
+      'Adjust the weight, then copy the CSS or download a PNG.')),
   project('orbit', pair('ORBIT'), '#07273e', 'orbit-az', ['Three.js', 'TypeScript', 'WebGL'],
     pair('مرصد فضائي تفاعلي', 'Solar system explorer'),
     pair('صعب تتخيّل طول السنة على زحل من رقم في جدول. بنيت محاكاة بتعرض حركة الأرض وزحل مع بعض، فتقدر تشوف الأرض بتلف حوالين الشمس كام مرة في سنة واحدة على زحل.',

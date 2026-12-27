@@ -14,7 +14,7 @@ export function WorkSection({ locale, archive = false }: { locale: Locale; archi
   }));
   const t = v8Copy[locale];
   return <WorkGrid eyebrow={t.workEyebrow} title={<MarkedTitle parts={t.workTitle} />}
-    allTitle={<MarkedTitle parts={t.allTitle} />} projects={projects} archive={archive} locale={locale} selected={7} />;
+    allTitle={<MarkedTitle parts={t.allTitle} />} projects={projects} archive={archive} locale={locale} selected={6} />;
 }
 
 export function V8WorkIndex({ locale }: { locale: Locale }) {

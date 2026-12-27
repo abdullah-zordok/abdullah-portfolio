@@ -22,7 +22,7 @@ async function verify() {
     const covers = page.locator('.art-box');
     const coverColors = () => covers.evaluateAll(items => items.map(el => getComputedStyle(el).backgroundColor));
     const darkCovers = await coverColors();
-    assert.equal(new Set(darkCovers).size, 7);
+    assert.equal(new Set(darkCovers).size, 6);
     for (const color of darkCovers) {
       const [r, g, b] = color.match(/\d+/g).map(Number);
       assert(0.2126*r + 0.7152*g + 0.0722*b < 100, 'Bright cover in dark mode: ' + color);

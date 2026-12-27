@@ -19,7 +19,7 @@ The pictures in `public/work/zurqa` show photographs by Diego Delso and others, 
 ## Replace content later
 
 - After replacing `public/media/owner-portrait/portrait-cutout-full.png`, run `node scripts/prepare-portrait.cjs` and include the new WebP sizes in `src/assets/portrait`. The homepage serves these directly from the static build.
-- Edit bilingual labels in `src/data/portfolio-v8.ts` and project data in `src/data/work.ts`. The first seven projects appear on the homepage. Run `npm run test:work` against a running server to check the archive and both languages.
+- Edit bilingual labels in `src/data/portfolio-v8.ts` and project data in `src/data/work.ts`. The first six projects appear on the homepage. Run `npm run test:work` against a running server to check the archive and both languages.
 - Cards and detail banners share `public/work/<id>/detail.svg` and the colors in `src/components/v8/project-palette.css`. The gallery keeps original resolution for the zoom dialog.
 - The site uses a variable Alexandria subset for Arabic and Latin. To rebuild from the original with FontTools and Brotli, run `python -m fontTools.subset public/fonts/alexandria/alexandria.ttf --unicodes=U+0020-007E,U+00A0-00FF,U+0600-0671,U+06F0-06F9,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF --flavor=woff2 --output-file=public/fonts/alexandria/alexandria.woff2`.
 - The homepage and project components live in `src/components/v8`. Styles live in `src/app/(site)/v8.css`.

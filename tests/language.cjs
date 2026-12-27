@@ -67,7 +67,7 @@ async function verify() {
       await page.goto(base + '/');
       await checkLanguage(page, 'en');
       const tiles = page.locator('.v8-grid .v8-tile');
-      assert.equal(await tiles.count(), 7);
+      assert.equal(await tiles.count(), 6);
       assert.equal(await page.locator('.v8-archive-link').getAttribute('href'), '/work');
       await page.locator('.v8-all-work').click();
       await switchAt(page, '#project-aura', '/ar');
