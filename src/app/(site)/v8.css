@@ -487,6 +487,8 @@ body:has(.v8) .skip-link:not(:focus){clip-path:inset(100%)}
 #work-title,.v8-tile{scroll-margin-top:100px}
 .v8-work-heading small{font-variant-numeric:tabular-nums}
 .v8-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0}
+/* The seven home cards leave one alone in the last row: keep it at card width, in the middle. */
+.v8-grid>li:nth-child(7):last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 2*24px)/3)}
 .v8-tile-wrap{display:block;height:100%;perspective:800px}
 .v8-grid .v8-tile{
   display:flex;flex-direction:column;height:100%;padding:6px;background:var(--surface);
@@ -528,6 +530,7 @@ body:has(.v8) .skip-link:not(:focus){clip-path:inset(100%)}
 @media(max-width:819px){
   #work{padding-top:20px}
   .v8-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
+  .v8-grid>li:nth-child(7):last-child{width:calc((100% - 13px)/2)}
   .v8-grid .v8-tile{padding:4px}
   .v8-tile-name{font-size:clamp(13px,3.6vw,17px)}
   .v8-caption{padding:6px 4px 3px;gap:3px;line-height:1.3}

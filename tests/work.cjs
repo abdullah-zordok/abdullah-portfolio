@@ -26,7 +26,7 @@ async function verify() {
         if (lang === 'ar') await page.setViewportSize({ width: 390, height: 844 });
       };
       await page.goto(base + prefix + '/');
-      await grid(6);
+      await grid(7);
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       const tile = page.locator('#project-veloce');
       await tile.hover();
@@ -38,7 +38,7 @@ async function verify() {
       await page.locator('.v8-all-work').click();
       await grid(ids.length);
       assert.equal(await page.locator('.v8-work-heading small').innerText(), '11 / 11');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-zurqa');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-aura');
       await page.locator('#project-aura').click();
       await page.waitForURL(/work\/aura$/);
       await page.locator('.v8-back').click();
@@ -48,8 +48,8 @@ async function verify() {
         return rect.top >= 0 && rect.bottom <= innerHeight;
       });
       await page.locator('.v8-all-work').click();
-      await grid(6);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 11');
+      await grid(7);
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '07 / 11');
       const preview = page.locator('#project-veloce .v8-preview');
       await page.mouse.move(0, 0);
       await preview.evaluate(img => img.decode());

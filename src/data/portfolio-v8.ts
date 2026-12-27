@@ -2,7 +2,7 @@ import { projects as v8Projects } from './work';
 
 export { v8Projects };
 export type WorkProject = (typeof v8Projects)[number];
-export const selectedProjects = v8Projects.slice(0, 6);
+export const selectedProjects = v8Projects.slice(0, 7);
 export type Locale = 'en' | 'ar';
 export type MarkKind = 'browser' | 'phone' | 'bulb' | 'rocket' | 'chart' | 'pencil';
 

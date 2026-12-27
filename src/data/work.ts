@@ -14,7 +14,7 @@ function project(
   };
 }
 
-// The first six appear on the homepage. IDs are also the public URL slugs.
+// The first seven appear on the homepage. IDs are also the public URL slugs.
 export const projects = [
   project('veloce', pair('VÉLOCE'), '#e6ebef', 'veloce-az', ['TypeScript', 'Three.js', 'PostgreSQL'],
     pair('معرض سيارات تفاعلي', '3D car configurator'),
