@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3000';
-const ids = ['masarifi', 'veloce', 'daar', 'atlas', 'roast', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
+const ids = ['masarifi', 'veloce', 'daar', 'atlas', 'roast', 'zurqa', 'khatt', 'orbit', 'aura', 'forma-studio', 'storepilot', 'flowdesk'];
 
 async function verify() {
   const browser = await chromium.launch();
@@ -44,8 +44,8 @@ async function verify() {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.locator('.v8-all-work').click();
       await grid(ids.length);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '11 / 11');
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-orbit');
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '12 / 12');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'project-khatt');
       await page.locator('#project-orbit').click();
       await page.waitForURL(/work\/orbit$/);
       await page.locator('.v8-back').click();
@@ -56,7 +56,7 @@ async function verify() {
       });
       await page.locator('.v8-all-work').click();
       await grid(6);
-      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 11');
+      assert.equal(await page.locator('.v8-work-heading small').innerText(), '06 / 12');
       const preview = page.locator('#project-masarifi .v8-preview');
       await page.mouse.move(0, 0);
       if (await preview.count()) assert.equal(await preview.evaluate(img => getComputedStyle(img).opacity), '0');

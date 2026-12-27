@@ -1,6 +1,6 @@
 # Bilingual project portfolio
 
-Next.js portfolio with eleven project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
+Next.js portfolio with twelve project showcases and an interactive bilingual CV. Open / for English or /ar for Arabic. The project archive is available at /work and /ar/work. Feedback entries are still samples.
 
 The bilingual Masarifi phone demo at /work/masarifi#demo and /ar/work/masarifi#demo shares one sample ledger across ten interactive screens. The demo stores amounts, categories and the savings goal in session storage for the current tab. Use More → Reset demo to start over. Voice input is simulated and chat replies use local rules and demo totals. No questions are stored, no microphone access is requested and no real payments are made. The Redmi timing compares test builds 19 and 20 on the return-home route after visiting other sections.
 
@@ -13,6 +13,8 @@ Run `node tests/masarifi.cjs` against the local server to test both languages. A
 Production: `npm run build`, then `npm start`.
 
 Run `npm test` and `npm run typecheck`. With the production server running, use `npm run test:ui` for the homepage and `npm run test:owner-preview` for board playback. Run `node tests/ui-review.cjs` for the additional bilingual layout and navigation checks.
+
+The pictures in `public/work/zurqa` show photographs by Diego Delso and others, CC BY-SA 4.0. See the asset credits in the zurqa repository.
 
 ## Replace content later
 

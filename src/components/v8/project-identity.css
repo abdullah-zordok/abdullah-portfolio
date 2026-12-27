@@ -52,7 +52,7 @@
 .v8-detail .project-summary { grid-area: 1 / 1; min-width: 0 }
 .v8-detail .v8-project-links { margin-top: 18px; gap: 10px }
 .v8-detail .v8-project-links .v8-btn { min-height: 45px; padding-inline: 17px; font-size: 14px }
-.v8-detail[data-project]:is([data-project="orbit"], [data-project="aura"]) .v8-project-links {
+.v8-detail[data-project]:is([data-project="zurqa"], [data-project="orbit"], [data-project="aura"]) .v8-project-links {
   --action-bg: var(--bright);
   --on-action: #0d2026;
   --pressed: color-mix(in srgb, var(--action-bg) 55%, black);

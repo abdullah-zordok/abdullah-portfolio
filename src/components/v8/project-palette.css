@@ -24,6 +24,10 @@
   --accent: #ab1e17; --bright: #ff9686; --banner: #fff2ea; --heading: #341a1a;
   --radius: 3px; --glow: #f4c0ac;
 }
+[data-project="zurqa"] {
+  --accent: #0a5a7c; --bright: #74d9ec; --banner: #053c52; --heading: #f1fcfd;
+  --radius: 12px; --glow: #13859d;
+}
 [data-project="orbit"] {
   --accent: #006079; --bright: #66e2fc; --banner: #071727; --heading: #edfcff;
   --radius: 7px; --glow: #0c5573;
