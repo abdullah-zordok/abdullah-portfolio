@@ -89,12 +89,13 @@ export function V8Header({ locale, prefix, switchHref, active, localContact }: H
   }, [prefix, localContact, t, open]);
 
   const home = prefix || v8Base[locale];
-  const items = [...t.nav.slice(0, -1), { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)]
+  const items = [...t.nav.slice(0, -1), { id: 'insights', label: locale === 'ar' ? 'المصادر' : 'Resources' }, { id: 'cv', label: locale === 'ar' ? 'السيرة الذاتية' : 'CV' }, ...t.nav.slice(-1)]
     .filter(item => showSection(item.id));
   const href = (id: string) => {
     if (id === 'services' && prefix) return active === 'services' ? '#services' : locale === 'ar' ? '/ar/services' : '/services';
     if (id === 'cv') return locale === 'ar' ? '/ar/cv' : '/cv';
-    if (id === 'contact' && localContact) return '#contact';
+    if (id === 'insights') return locale === 'ar' ? '/ar/insights' : '/insights';
+    if (id === 'contact') return locale === 'ar' ? '/ar/contact' : '/contact';
     return prefix + '#' + id;
   };
   return <header className="v8-header" ref={header}>
@@ -103,7 +104,7 @@ export function V8Header({ locale, prefix, switchHref, active, localContact }: H
     <div className="v8-bar">
       <Link prefetch={false} href={prefix ? home : '#top'} className="v8-mark" onClick={() => setOpen(false)} aria-label={t.homeLabel}><V8Icon name="brand" size={29} />Portfolio<span>.</span></Link>
       <nav className="v8-nav" aria-label={t.mainNav}>
-        {items.map(item => <a key={item.id} href={href(item.id)} aria-current={(section || active) === item.id ? 'true' : undefined}>{item.label}</a>)}
+        {items.map(item => <a key={item.id} href={href(item.id)} className={item.id === 'contact' ? 'v8-nav-cta' : undefined} aria-current={(section || active) === item.id ? 'true' : undefined}>{item.label}</a>)}
       </nav>
       <Link prefetch={false} className="v8-lang" href={languageHref} scroll={false} onNavigate={() => rememberPlace(switchHref)}
         lang={locale === 'en' ? 'ar' : 'en'} hrefLang={locale === 'en' ? 'ar' : 'en'}>

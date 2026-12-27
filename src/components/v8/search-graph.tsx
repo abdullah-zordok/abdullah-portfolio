@@ -22,13 +22,13 @@ export function SearchGraph({locale, path, title, service, guide, summary}: {
   const active = offers.filter(o=>o.id!=='consultation');
   const subject = guide && { '@id':base+servicePath(guide.topic)+'#main' };
   const guideForService = service && guides.find(g=>g.topic===service.id);
-  const profile = path === '/about';
+  const profile = path === '/contact';
   const list = path === '/services' || path === '/insights';
   const entity = profile || !path ? person : { '@id': url + '#main' };
   const graph: object[] = [
     { '@type':'Person', ...person, name:identity.footerName, alternateName:identities[ar ? 'en' : 'ar'].footerName,
       givenName:identity.first, familyName:identity.last, jobTitle:identity.role,
-      url:base+'/about', image:root+portrait.src, sameAs:professionalProfiles.map(p=>p.url),
+      url:base+'/contact', image:root+portrait.src, sameAs:professionalProfiles.map(p=>p.url),
       knowsAbout:active.map(o=>answers[o.id][locale].title),
       ...(profile && { description:summary, mainEntityOfPage:page,
         makesOffer:active.map(o=>({'@type':'Offer',url:base+servicePath(o.id),
@@ -53,7 +53,7 @@ export function SearchGraph({locale, path, title, service, guide, summary}: {
     ...(guideForService && {subjectOf:{'@id':base+guidePath(guideForService)+'#page','@type':'WebPage',
       name:guideForService[locale].title,url:base+guidePath(guideForService)}}),
     serviceType:service[locale].name, description: service.id === 'consultation'
-      ? ar ? 'الحجز قريبًا' : 'Booking coming soon' : decisions[service.id][locale].answer });
+      ? service[locale].summary : decisions[service.id][locale].answer });
   if (guide) graph.push({ '@type':'Article', ...entity, headline:title, description:guide[locale].summary,
     author:person, publisher:person, inLanguage:locale, mainEntityOfPage:page, url,
     about:{...subject, '@type':'Service',name:answers[guide.topic][locale].title,provider:person,url:base+servicePath(guide.topic)},

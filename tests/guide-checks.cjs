@@ -11,8 +11,8 @@ const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4897';
       const errors=[];
       p.on('pageerror', e=>errors.push(e.message));
       await p.route('**/*',route=>new URL(route.request().url()).origin===base ? route.continue() : route.abort());
-      await p.goto(base+prefix+'/about');
-      const guides=await p.locator('main a[href$="#check"]').evaluateAll(links=>links.map(a=>a.href));
+      await p.goto(base+prefix+'/insights');
+      const guides=await p.locator('main .reader-grid a[href]').evaluateAll(links=>links.map(a=>a.href.split('#')[0]+'#check'));
       assert.equal(new Set(guides).size,4);
       for(const url of guides){
         await p.goto(url);

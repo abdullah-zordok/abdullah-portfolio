@@ -40,10 +40,10 @@ async function verifyHomepage() {
     assert.equal(response.status(), 200, 'Homepage must serve');
     await page.getByRole('heading', { level: 1, name: /abdullah.*zordok/i }).waitFor();
     for (const id of ['work', 'feedback', 'services', 'contact']) assert.equal(await page.locator('#' + id).count(), 1, 'Missing section: ' + id);
-    assert.equal(await page.locator('video, iframe, audio').count(), 5);
+    assert.equal(await page.locator('video, iframe, audio').count(), 6);
     assert.deepEqual(await page.locator('#feedback video[preload="none"]:not([autoplay])').evaluateAll(
       videos => videos.map(video => video.getAttribute('src'))
-    ), ['/reviews/expense-ai.mp4', '/reviews/dashboard-original.mp4', '/reviews/speed.mp4', '/reviews/marketing.mp4', '/reviews/delivery.mp4']);
+    ), ['/reviews/ai-recommendation.mp4', '/reviews/expense-ai.mp4', '/reviews/dashboard-original.mp4', '/reviews/speed.mp4', '/reviews/marketing.mp4', '/reviews/delivery.mp4']);
     const primary = page.locator('.v8-btn--primary[href="#work"]');
     assert.equal(await primary.evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)', 'Primary button text must be visible');
     assert.equal(await page.locator('.v8-nav a[href="#services"]').count(), 1, 'Services must be in the header');

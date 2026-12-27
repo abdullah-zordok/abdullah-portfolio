@@ -74,24 +74,19 @@ for(let i=0;i<durations.length;i++){
 }
 await media.last().evaluate(el=>el.pause());
 async function checkSession(){
+  // The consultation card books through WhatsApp: the trigger is a link and the whole card leads to it.
   const card=p.locator('.offer-consultation');
-  const trigger=card.locator('.session-trigger');
-  const dialog=card.locator('dialog');
-  const url=p.url();
+  const trigger=card.locator('a.session-trigger');
+  const href=await trigger.getAttribute('href');
+  assert.match(href,/^https:\/\/wa\.me\/\d+\?text=/);
+  assert.match(decodeURIComponent(href),prefix?/جلسة استشارية/:/consultation/);
+  assert.equal(await trigger.getAttribute('target'),'_blank');
   const picture=card.locator('.offer-art');
   await picture.scrollIntoViewIfNeeded();
   const box=await picture.boundingBox();
-  if(width<820)await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
-  else await p.mouse.click(box.x+box.width/2,box.y+box.height/2);
-  await dialog.waitFor({state:'visible'});
-  assert.equal(await dialog.locator('h2').textContent(),prefix?'قريبًا':'Coming soon');
-  await p.keyboard.press('Escape');
-  await dialog.waitFor({state:'hidden'});
-  await trigger.focus();
-  await p.keyboard.press('Enter');
-  await dialog.locator('form button').click();
-  assert(await trigger.evaluate(el=>el===document.activeElement));
-  assert.equal(p.url(),url);
+  const hit=await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('.session-trigger')?.tagName,[box.x+box.width/2,box.y+box.height/2]);
+  assert.equal(hit,'A');
+  assert.equal(await card.locator('dialog').count(),0);
 }
 assert.equal(await p.locator('#services .offer').count(),5);
 assert.equal(await p.locator('#services a[href*="/work/"]').count(),0);

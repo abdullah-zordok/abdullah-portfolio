@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
           permanent: false,
         })),
       ),
+      { source: '/about', destination: '/contact', permanent: true },
+      { source: '/ar/about', destination: '/ar/contact', permanent: true },
       { source: '/preview/v8', destination: '/', permanent: false },
       { source: '/preview/v8/ar', destination: '/ar', permanent: false },
       { source: '/preview/v8/work/:id', destination: '/work/:id', permanent: false },

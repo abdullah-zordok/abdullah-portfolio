@@ -26,7 +26,10 @@ export function V8Home({ locale }: { locale: Locale }) {
               <span><bdi>{identity.role}</bdi> · {identity.experience}</span>
             </p>
             <h1 className="v8-name">{identity.first}{rtl ? ' ' : <br />}<span className="v8-last">{identity.last}<Scribble flip={rtl} /></span></h1>
-            <p className="v8-bio">{identity.bio.map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</p>
+            <div className="v8-bio">
+              <p className="v8-bio-lead">{identity.bio.lead}</p>
+              <ul>{identity.bio.items.map(item => <li key={item.icon}><strong>{item.name}</strong> {item.text}</li>)}</ul>
+            </div>
             <div className="v8-actions">
               <a className="v8-btn v8-btn--primary" href="#work">{t.viewWork}<V8Icon name="arrow" className="v8-flip" /></a>
               {showSection('contact') && <WhatsAppLink locale={locale} compact />}

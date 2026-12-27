@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!site || !indexable) return [];
-  const paths = ['', '/about', '/services', '/insights',
+  const paths = ['', '/contact', '/services', '/insights',
     ...offers.map(o => servicePath(o.id)), ...guides.map(guidePath)];
   return paths.flatMap(path => {
     const en = site + (path || '/');

@@ -3,7 +3,7 @@ const {chromium} = require('playwright');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4886';
 const origin = process.env.SEARCH_EXPECT_ORIGIN || '';
 const live = process.env.SEARCH_EXPECT_PUBLIC === 'yes';
-const paths = ['', '/about','/services','/insights',
+const paths = ['', '/contact','/services','/insights',
   ...['consultation','ai-web-apps','custom-business-systems','n8n-automation','seo-ai-search'].map(s=>'/services/'+s),
   ...['measure-ai-visibility','first-n8n-workflow','crm-or-automation','test-ai-assistant'].map(s=>'/insights/'+s)];
 const routes = paths.flatMap(p=>[p||'/','/ar'+p]);
@@ -37,7 +37,7 @@ const routes = paths.flatMap(p=>[p||'/','/ar'+p]);
       assert.equal(await page.locator('h1').count(),1,route);
       const localePrefix=lang==='ar'?'/ar':'';
       if(route==='/'||route==='/ar'){
-        const templates=page.locator('main a[href="'+localePrefix+'/insights/first-n8n-workflow"]');
+        const templates=page.locator('a[href^="'+localePrefix+'/insights/first-n8n-workflow"]').first();
         assert.match(await templates.innerText(),/n8n/i);
       }
       if(route.includes('/services/')||route.includes('/insights/')){
@@ -65,7 +65,7 @@ const routes = paths.flatMap(p=>[p||'/','/ar'+p]);
       assert.deepEqual(person.sameAs,['https://www.linkedin.com/in/abdullah-zordok/','https://github.com/abdullah-zordok']);
       assert.equal(person.knowsAbout.length,4);
       assert.equal(person['@id'],origin+'/#abdullah');
-      if(route.endsWith('/about')){
+      if(route.endsWith('/contact')){
         assert.deepEqual(await page.locator('main a[rel~=me]').evaluateAll(as=>as.map(a=>a.href)),person.sameAs);
         assert.equal(person.makesOffer.length,4);
         assert(!person.makesOffer.some(o=>o.url.includes('consultation')));
@@ -95,7 +95,7 @@ const routes = paths.flatMap(p=>[p||'/','/ar'+p]);
         if(!route.endsWith('consultation'))assert((await page.locator('a[href^="https://wa.me/"]').first().getAttribute('href')).startsWith('https://wa.me/966544069689?text='));
       }
       if(route.includes('/insights/'))assert(types.includes('Article'));
-      if(route.includes('/about'))assert(types.includes('ProfilePage'));
+      if(route.includes('/contact'))assert(types.includes('ProfilePage'));
       if(route!=='/' && route!=='/ar')assert(types.includes('BreadcrumbList'));
       const paths=await page.locator('main a[href^="/"]').evaluateAll(a=>a.map(el=>el.getAttribute('href').split('#')[0]));
       outgoing.set(route,new Set(paths.filter(path=>routes.includes(path))));

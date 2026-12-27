@@ -25,7 +25,7 @@ export function Services({locale, full=false}:{locale:Locale; full?:boolean}) {
       <Title id="services-title"><MarkedTitle parts={full
         ? ar ? ['خدمات البرمجة والأتمتة و', 'تحسين الظهور', ''] : ['Development, automation & ', 'AI search', '']
         : ar?['استشارة ولا ', 'تنفيذ', '؟']:['Advice or ', 'development', '?']}/></Title>
-      {full && <p>{ar?'اختار الخدمة الأقرب لاحتياجك وشوف إيه اللي ممكن نعمله سوا. الجلسات الفردية هتكون متاحة قريبًا.':'Choose a service to see what’s included. One-to-one consultations are coming soon.'}</p>}
+      {full && <p>{ar?'اختار الخدمة الأقرب لاحتياجك وشوف إيه اللي ممكن نعمله سوا. ولو مش متأكد تبدأ منين، ابدأ بجلسة استشارية.':'Choose a service to see what’s included. Not sure where to start? Begin with a consultation.'}</p>}
     </div>
     {full && <nav className="offer-links" aria-label={t.servicesEyebrow}>
       {offers.map(o=><a key={o.id} href={'#'+o.id}>{o[locale].link} ↓</a>)}
@@ -46,7 +46,10 @@ export function Services({locale, full=false}:{locale:Locale; full?:boolean}) {
             {full && <>
               <ul>{copy.points.map(point=><li key={point}>{point}</li>)}</ul>
             </>}
-            {!('action' in copy) ? <ConsultationNotice locale={locale}/> : full
+            {!('action' in copy) ? <>
+              <ConsultationNotice locale={locale}/>
+              <a className="offer-more" href={(ar?'/ar':'')+servicePath(o.id)}>{ar?'تفاصيل الجلسة والأسئلة الشائعة':'Session details & FAQs'} <V8Icon name="arrow" className="v8-flip" /></a>
+            </> : full
               ? <div className="offer-actions"><ServiceRequest title={copy.action} note={copy.prompt}/>
                   <a href={(ar?'/ar':'')+servicePath(o.id)}>{copy.link} · {ar?'مثال وأسئلة':'Example & FAQs'} <V8Icon name="arrow" className="v8-flip" /></a>
                 </div>
@@ -57,19 +60,9 @@ export function Services({locale, full=false}:{locale:Locale; full?:boolean}) {
         </article>;
       })}
     </div>
-    {full && <nav className="offer-resources">
-      <a href={url+'/consultation'}>{ar?'إيه اللي نجهّزه قبل الجلسة؟':'Preparing for a consultation'}</a>
-      <a href={(ar?'/ar':'')+'/insights'}>{ar?'أدلة عملية':'Practical guides'}</a>
-      <a href={(ar?'/ar':'')+'/about'}>{ar?'عن عبدالله':'About Abdullah'}</a>
-    </nav>}
     {!full && <div className="offer-all"><a className="v8-btn v8-btn--secondary" href={url}>
       {ar?'كل الخدمات':'All services'} <V8Icon name="arrow" className="v8-flip"/>
     </a></div>}
-    {!full && <nav className="offer-resources">
-      <a href={(ar?'/ar':'')+'/insights/first-n8n-workflow'}>{ar?'قوالب n8n مجانية':'Free n8n templates'}</a>
-      <a href={(ar?'/ar':'')+'/insights'}>{ar?'أدلة عملية':'Practical guides'}</a>
-      <a href={(ar?'/ar':'')+'/about'}>{ar?'عن عبدالله':'About Abdullah'}</a>
-    </nav>}
   </section>;
 }
 

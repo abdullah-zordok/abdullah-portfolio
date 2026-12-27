@@ -43,10 +43,10 @@ async function check() {
           type, touchPoints: y ? [{ x: 190, y }] : []
         });
         await touch('touchStart', 680);
-        for (let y = 640; y >= 320; y -= 40) await touch('touchMove', y);
+        for (let y = 640; y >= 240; y -= 40) await touch('touchMove', y);
         await touch('touchEnd');
       } else {
-        await page.mouse.wheel(0, 440);
+        await page.mouse.wheel(0, 560);
       }
       // Check a row that starts below the initial viewport.
       const next = mobile ? 'project-roast' : 'project-atlas';
@@ -64,7 +64,7 @@ async function check() {
       assert.deepEqual(await portrait.boundingBox(), initial);
       assert.deepEqual(await page.evaluate(() => window.heroAnimations), intro);
       assert.deepEqual(await idleAnimations(), []);
-      await jump(440);
+      await jump(560);
       await page.waitForFunction(id => window.reveals.filter(item => item === id).length === 2, next);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await jump(10000);

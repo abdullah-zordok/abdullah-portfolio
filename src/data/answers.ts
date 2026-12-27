@@ -110,7 +110,7 @@ export const answers: Record<Offer['id'], Record<Locale, Copy>> = {
       title:'جلسة استشارية فردية لتخطيط مشروعك التقني',
       example:'لو الطلبات بتضيع بين الرسائل والجداول، نرسم رحلة طلب واحد ونشوف هل المشكلة في خطوة نقل البيانات ولا في غياب مسؤول واضح للمتابعة. كل سبب منهم محتاج حل مختلف.',
       questions:[
-        ['هل الحجز متاح حاليًا؟','الحجز لسه ما فتحش. لما الجلسات تتاح هتلاقي طريقة الحجز هنا.'],
+        ['هل الحجز متاح حاليًا؟','أيوه. ابعت رسالة على واتساب ونتفق على الميعاد والتفاصيل في الشات.'],
         ['أجهّز إيه قبل الجلسة؟','وصف قصير للمشكلة ومثال واحد من غير معلومات شخصية وقائمة بالأدوات اللي بتستخدمها والقرار اللي محتاج تاخده.'],
       ],
     },
@@ -118,7 +118,7 @@ export const answers: Record<Offer['id'], Record<Locale, Copy>> = {
       title:'One-to-one technical project consultation',
       example:'If orders get lost between chats and spreadsheets, trace one request. A missing data transfer and a missing follow-up owner call for different solutions.',
       questions:[
-        ['Are bookings open?', 'Booking is coming soon. Instructions will appear here when sessions become available.'],
+        ['Are bookings open?', 'Yes. Send a WhatsApp message and we agree the time and details in the chat.'],
         ['How should I prepare?', 'Bring a short description, one anonymized example, the tools you use and the decision you need to make.'],
       ],
     },

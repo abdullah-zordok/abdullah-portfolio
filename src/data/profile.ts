@@ -5,7 +5,7 @@ type Identity = {
   last: string;
   role: string;
   experience: string;
-  bio: string[];
+  bio: { lead: string; items: { icon: 'site' | 'system'; name: string; text: string }[] };
   footerName: string;
 };
 
@@ -15,21 +15,25 @@ export const identities: Record<Locale, Identity> = {
     first: 'عبدالله', last: 'زردق', footerName: 'عبدالله زردق',
     role: 'مهندس برمجيات',
     experience: 'أكتر من ٥ سنين خبرة',
-    bio: [
-      'ببني مواقع وتطبيقات تساعد شركتك ',
-      'توفّر وقت وفلوس وتبيع أكتر',
-      '. بسرّع متجرك وبربط أنظمتك بالذكاء الاصطناعي لأتمتة المهام وتحليل البيانات.',
-    ],
+    bio: {
+      lead: 'بساعدك تبني حضور قوي على الإنترنت',
+      items: [
+        { icon: 'site', name: 'موقع', text: 'يليق باسمك ويكسب ثقة عملاءك' },
+        { icon: 'system', name: 'أنظمة مدعومة بالذكاء الاصطناعي', text: 'تفتحلك فرص بيع أكتر، وتوفّر وقتك ووقت فريقك' },
+      ],
+    },
   },
   en: {
     first: 'Abdullah', last: 'Zordok', footerName: 'Abdullah Zordok',
     role: 'Software Engineer',
     experience: '5+ years',
-    bio: [
-      'I help businesses ',
-      'save time, cut costs and sell more',
-      '. I build fast websites and apps, connect systems and use AI to automate tasks and analyze data.',
-    ],
+    bio: {
+      lead: 'I help you build a strong online presence',
+      items: [
+        { icon: 'site', name: 'A website', text: 'worthy of your name that earns your customers’ trust' },
+        { icon: 'system', name: 'AI-powered systems', text: 'that open up more sales and save you and your team time' },
+      ],
+    },
   },
 };
 export const projectRoles: Record<string, Partial<Record<Locale, string>>> = {};
@@ -47,5 +51,5 @@ export const showDrafts = process.env.NEXT_PUBLIC_PORTFOLIO_MODE !== 'public';
 
 export function showSection(id: string) {
   if (showDrafts) return true;
-  return ['work', 'feedback', 'services', 'cv', 'contact'].includes(id);
+  return ['work', 'feedback', 'services', 'insights', 'cv', 'contact'].includes(id);
 }

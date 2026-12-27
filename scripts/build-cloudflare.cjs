@@ -24,7 +24,7 @@ const build=spawnSync(process.execPath,[require.resolve('next/dist/bin/next'),'b
 if(build.status!==0) process.exit(1);
 const out=path.join(stage,'out');
 const read=name=>fs.readFileSync(path.join(out,name),'utf8');
-const redirects=[];
+const redirects=['/about /contact 301','/ar/about /ar/contact 301'];
 for(const lang of ['ar','en']) redirects.push('/cv/sample-'+lang+'.pdf /cv/abdullah-zordok-cv-'+lang+'.pdf 302');
 for (const prefix of ['','/ar']) {
   redirects.push('/preview/v8'+prefix+' '+(prefix||'/')+' 302');

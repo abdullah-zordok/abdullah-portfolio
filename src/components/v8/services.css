@@ -4,10 +4,8 @@
 .offer-list { display:grid;gap:22px }
 .offer-summary .offer-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
 .offer-search {--accent:#075ca8;--bright:#9ad6ff;--offer-paper:#e8f5ff;--night:#10283e;--wash:#5bbafb}
-.offer-actions,.offer-resources {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
-.offer-resources {margin-top:28px;justify-content:center}
-.v8 .offer-resources a {display:flex;align-items:center;min-height:44px;color:var(--blue-text);font-weight:650}
-.v8 .offer-resources a:hover,.v8 .offer-actions a:not(.v8-btn):hover {text-decoration:underline;text-underline-offset:5px}
+.offer-actions {display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.v8 .offer-actions a:not(.v8-btn):hover {text-decoration:underline;text-underline-offset:5px}
 .offer {
   --outline:var(--edge);--sk-shadow:3px;--sk-fill:var(--surface);
   position:relative;isolation:isolate;
@@ -26,6 +24,9 @@
 .offer-summary .offer:has(a:focus-visible){outline:3px solid var(--blue-text);outline-offset:3px}
 
 .offer-all {display:flex;justify-content:center;margin-top:26px}
+/* The consultation card books on WhatsApp; the quieter link opens the session page without taking over the card. */
+.v8 .offer-copy a.offer-more {font-size:.9rem;font-weight:650;min-height:40px;margin-top:8px}
+.offer-summary .offer-copy a.offer-more::after {content:none}
 
 .offer-consultation { grid-column:1/-1;--accent:#3157b7;--bright:#a4bdff;--offer-paper:#e6edff;--night:#142550;--wash:#5475e3 }
 .offer-web {--accent:#0b60b3;--bright:#94caff;--offer-paper:#e0eeff;--night:#132543;--wash:#3f83ee}
@@ -72,7 +73,8 @@
 .offer-copy li::before {content:'✓';color:var(--brand);font-weight:800}
 .v8 .offer .v8-btn {font-size:.97rem;min-height:44px;white-space:normal;text-align:center}
 @media(prefers-reduced-motion:no-preference){
- .flow-path{stroke-dasharray:5 8;animation:service-flow 1.6s linear infinite}
+ .flow-path{stroke-dasharray:5 8}
+ .offer-details .flow-path,.offer:hover .flow-path{animation:service-flow 1.6s linear infinite}
  @keyframes service-flow{to{stroke-dashoffset:-26}}
  .offer-summary .offer-art>svg {transition:transform .24s ease-out}
  @media(hover:hover){.offer-summary .offer:hover .offer-art>svg{transform:translateY(-3px) rotate(-2deg)}}
@@ -137,21 +139,3 @@
 .session-trigger::after {content:"";position:absolute;inset:0;z-index:2;border-radius:16px}
 .session-trigger:hover {background:var(--brand);color:var(--surface)}
 .session-trigger:active {box-shadow:none}
-.session-notice {
-  width:min(390px,calc(100vw - 36px));max-height:calc(100dvh - 36px);margin:auto;
-  padding:0;color:var(--ink);background:var(--surface);text-align:center;
-  border:1.5px solid var(--edge);box-shadow:0 4px var(--depth);border-radius:20px;
-}
-.session-notice::backdrop {background:#071526a6;backdrop-filter:blur(4px)}
-html:has(.session-notice[open]) {overflow:hidden}
-.session-notice>div {padding:32px 24px;position:relative}
-.session-close {position:absolute;top:10px;inset-inline-end:10px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;color:var(--blue-text);background:transparent}
-.session-close:hover {background:var(--blue-tint)}
-.session-notice bdi {display:inline-block;position:relative;background:var(--blue-tint);color:var(--blue-text);border-radius:15px;font-size:1.55rem;font-weight:800;transform:rotate(-6deg);padding:7px 15px;margin-bottom:13px}
-.session-notice bdi::after {content:'';position:absolute;bottom:-7px;left:16px;border-inline-end:12px solid transparent;border-top:10px solid var(--blue-tint)}
-.session-notice .v8-btn {width:100%;margin-top:6px}
-.offer-copy .session-notice p {margin:8px 0 16px}
-@media(prefers-reduced-motion:no-preference){
-  .session-notice[open]{animation:session-open .18s ease-out}
-  @keyframes session-open{from{opacity:0;translate:0 8px}}
-}

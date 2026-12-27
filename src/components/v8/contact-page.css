@@ -1,0 +1,55 @@
+/* Contact page: a short introduction, then the ways to reach the owner. Colours come from the .v8 tokens so dark mode follows. */
+.contact-page{padding-bottom:12px}
+.contact-intro{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center;margin-top:22px;padding:clamp(22px,3.2vw,42px);background:var(--blue-tint);border:1.5px solid color-mix(in srgb,var(--blue) 22%,var(--surface));border-radius:24px}
+.contact-photo{position:relative;width:200px;aspect-ratio:1;border-radius:50%;background:#1288f3;overflow:hidden;box-shadow:0 0 0 4px var(--surface),0 0 0 5.5px var(--outline);justify-self:center}
+.contact-photo img{position:absolute;top:-44%;left:-22%;width:151%;height:auto;max-width:none}
+.contact-copy .v8-eyebrow{margin-bottom:14px}
+.v8 .contact-copy h1{font-size:clamp(32px,4.2vw,50px);line-height:1.25;letter-spacing:-.02em;margin-bottom:14px}
+.v8[lang=ar] .contact-copy h1{letter-spacing:0;line-height:1.4}
+.contact-bio{max-width:62ch;color:var(--ink);font-size:17px;line-height:1.75;text-wrap:pretty}
+.contact-facts{display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0;padding:0;list-style:none}
+.contact-facts li{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1.5px solid var(--outline);border-radius:999px;background:var(--surface);font-size:13.5px;font-weight:650;color:var(--ink)}
+.v8 .contact-facts a{color:var(--blue-text)}
+.v8 .contact-facts a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.contact-ways{margin-top:34px}
+.v8 .contact-h2{font-size:clamp(20px,2.2vw,26px);line-height:1.4;margin-bottom:16px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.v8 .contact-card{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;min-height:196px;padding:20px;border:2px solid var(--outline);border-radius:18px;background:var(--surface);box-shadow:0 4px 0 var(--depth);color:var(--ink);transition:transform .16s ease-out,box-shadow .16s ease-out}
+.v8 .contact-card:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--depth)}
+.v8 .contact-card:active{transform:none;box-shadow:0 1px 0 var(--depth)}
+.contact-mark{display:grid;place-items:center;width:46px;height:46px;margin-bottom:8px;border-radius:12px;background:var(--blue-tint);color:var(--blue-text)}
+.contact-card strong{font-size:18px;font-weight:700}
+.contact-note{color:var(--muted);font-size:14.5px;line-height:1.6;text-wrap:pretty}
+.contact-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--blue-text);font-weight:700;font-size:15px}
+.v8 .contact-card--primary{background:#096bcf;border-color:#0a5db3;color:#fff;box-shadow:0 4px 0 #044f9b}
+.v8 .contact-card--primary:hover{background:#0b74dd;box-shadow:0 6px 0 #044f9b}
+.v8 .contact-card--primary:active{box-shadow:0 1px 0 #044f9b}
+.contact-card--primary .contact-mark{background:#ffffff26;color:#fff}
+.contact-card--primary .contact-note{color:#e3efff}
+.contact-card--primary .contact-go{color:#fff}
+
+.contact-brief{margin-top:34px}
+.contact-brief-in{padding:clamp(20px,2.6vw,32px);border:1.5px solid var(--line);border-radius:20px;background:var(--surface)}
+.contact-brief ol{margin:0;padding-inline-start:0;list-style:none;counter-reset:brief;display:grid;gap:10px}
+.contact-brief li{position:relative;padding-inline-start:40px;font-size:15.5px;line-height:1.7;counter-increment:brief}
+.contact-brief li::before{content:counter(brief);position:absolute;inset-inline-start:0;top:2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue-tint);color:var(--blue-text);font-size:13.5px;font-weight:800}
+.v8 .contact-brief p{margin-top:16px;color:var(--muted);font-size:14.5px;line-height:1.7}
+
+@media(max-width:819px){
+  .contact-intro{grid-template-columns:1fr;gap:18px;text-align:center;padding:24px 18px;border-radius:20px}
+  .contact-photo{width:150px}
+  .contact-copy{display:flex;flex-direction:column;align-items:center}
+  .contact-bio{font-size:15.5px;text-wrap:balance}
+  .contact-facts{justify-content:center}
+  .contact-ways,.contact-brief{margin-top:26px}
+  .v8 .contact-card{min-height:0;padding:16px}
+  .contact-brief li{font-size:14.5px}
+}
+@media(max-width:520px){
+  .contact-grid{grid-template-columns:1fr}
+  .v8 .contact-card{grid-template-columns:46px 1fr;grid-template-rows:auto auto;gap:4px 14px;align-items:start}
+  .contact-mark{grid-row:1/-1;margin:0}
+  .contact-note{grid-column:2}
+  .contact-go{grid-column:2;margin-top:4px}
+}
